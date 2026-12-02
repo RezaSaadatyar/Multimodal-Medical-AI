@@ -26,6 +26,8 @@ An educational and reproducible research programme in multimodal medical AI, fro
 
 ## Learning roadmap
 
+Scientific development of MMAI begins only after Medical Image Processing is completed and its final scientific and repository review is performed. The roadmap below describes the approved future learning order, not current implementation or permission to start. Reuse compatible validated imaging methods and artefacts where appropriate; no speculative integration pipeline is implemented.
+
 Begin with MMAI01 (data foundations), MMAI02 (representations) and MMAI03 (alignment and fusion). Clinical prediction (MMAI04), longitudinal modelling (MMAI05) and spatial omics (MMAI06) form distinct research branches. MMAI07 develops language foundations; MMAI08 combines visual and language information; MMAI09 focuses on retrieval, graphs and evidence; MMAI10 and MMAI11 develop bounded agents and adaptation. MMAI12 develops assurance methods that apply across the programme from the beginning.
 
 The numbered sequence is pedagogical, not a mandatory linear execution chain. Each independent task uses its own valid data, targets and evaluation protocol; compatible upstream artefacts are reused only where needed.
@@ -37,7 +39,7 @@ The numbered sequence is pedagogical, not a mandatory linear execution chain. Ea
 - [Tests](tests/): reserved for focused infrastructure and scientific tests as implemented.
 - Each study has a README, a companion scientific methods and evidence document, and reserved notebook, source, image and output directories.
 
-Google Colab is the primary runtime, including VS Code connected to Colab. [Common dependencies](requirements.txt) are a minimal starting specification; specialised packages and exact compatible versions are selected during study development. All new trainable deep learning components use PyTorch. Classical, statistical and data-engineering methods use appropriate native libraries.
+Google Colab is the primary runtime, including VS Code connected to Colab. Select CPU or GPU according to the actual computational requirements. [Common dependencies](requirements.txt) are shared with MIP; specialised packages and exact compatible versions are selected during study development. Preserve compatible Colab PyTorch/CUDA and torchvision installations; install only missing compatible packages needed by the current stage, without routine upgrades. All new trainable deep learning components use PyTorch. Classical, statistical and data-engineering methods use appropriate native libraries.
 
 ## Related research and boundaries
 
@@ -45,4 +47,4 @@ Google Colab is the primary runtime, including VS Code connected to Colab. [Comm
 
 The shared infrastructure is reused from [Eye-Tracking-Neurocognitive-Intelligence](https://github.com/RezaSaadatyar/Eye-Tracking-Neurocognitive-Intelligence/tree/a65444782cf109d041eebadd7a364aa703f34ab2/python_modules/core) and is intended to remain identical to the [Medical Image Processing scaffold](https://github.com/RezaSaadatyar/Medical-Image-Processing/tree/2693cdc46c7741739522c1186767ba1f3d6d5a2f/python_modules/core). No scientific data or results are transferred.
 
-The programme is for education and research, not clinical deployment. The [MIT licence](LICENSE) applies to repository code, not third-party datasets, model weights or restricted artefacts. Verify provider permissions and publication eligibility before acquiring or sharing data.
+The programme is for education and research, not clinical deployment. The [MIT licence](LICENSE) applies to repository code, not third-party datasets, model weights or restricted artefacts. Verify provider permissions and publication eligibility before acquiring or sharing data. Acquire original datasets in an authorised Colab runtime from verified and permitted sources. Keep lowercase `data/` for data documentation and ignored runtime caches; see the [data guide](data/README.md). Review eligible figures, tables, metrics and derived features for permission, privacy, relevance and actual size before committing; every newly committed or updated file must be at most **50,000,000 bytes** (inclusive). Original datasets, restricted data, credentials, temporary ZIPs and caches remain outside Git. The study output directories are not blanket-ignored.

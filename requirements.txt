@@ -1,5 +1,7 @@
-# Common scientific and notebook environment; select compatible versions per study.
-# Preserve an already compatible Colab PyTorch/CUDA installation.
+# Common scientific and notebook environment for MIP and MMAI.
+# Use the existing compatible Colab PyTorch/CUDA and torchvision installation.
+# This is a dependency specification, not an instruction to reinstall or upgrade.
+# Install only missing, compatible dependencies required by the current stage.
 numpy
 pandas
 scipy
@@ -8,5 +10,7 @@ matplotlib
 ipython
 psutil
 torch
+torchvision
+Pillow
 pyarrow
 pytest

@@ -1,5 +1,6 @@
-# Runtime-only data and caches
-/data/*
+# Runtime-only data and caches. Track only the reviewed data guide.
+# The case-insensitive pattern also protects any obsolete local Data directory.
+/[Dd]ata/*
 !/data/README.md
 **/data/raw/
 **/data/processed/
@@ -11,6 +12,7 @@
 **/lightning_logs/
 **/restricted/
 **/private/
+
 # Credentials and local configuration
 .env
 .env.*
@@ -22,7 +24,8 @@ secrets*
 *.key
 *.p12
 *.token
-# Python, notebook and environment files
+
+# Python, notebook and environment caches
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -32,7 +35,8 @@ __pycache__/
 .venv/
 venv/
 .envrc
-# Weights, archives and temporary files
+
+# Model weights, local serialised models, transfer archives and temporary files
 *.pt
 *.pth
 *.ckpt
@@ -50,8 +54,8 @@ venv/
 *.swp
 .DS_Store
 Thumbs.db
-# Study outputs are local by default; whitelist specific reviewed public
-# aggregate results by adding exact negation rules here after review.
-/*/output/*
-!/*/output/.gitkeep
-# Track only the necessary empty directory markers.
+
+# Study output/ directories are not blanket-ignored.
+# Track only reviewed, permitted, relevant artefacts <= 50,000,000 bytes.
+# File size, licensing, privacy and content require explicit pre-commit review.
+# Keep directory markers trackable; do not force-add excluded data.
