@@ -1,2 +1,48 @@
-# Multimodal-Medical-AI
-Reproducible multimodal medical AI for medical image analysis, clinical data fusion, vision-language modelling and trustworthy evaluation.
+# Multimodal Medical AI
+
+Presented by Reza Saadatyar (2026).
+
+An educational and reproducible research programme in multimodal medical AI, from mathematical, biomedical and computational foundations to clinical prediction, medical language and vision-language models, evidence-grounded AI, agents and trustworthy evaluation.
+
+**Status:** Repository scaffold with 12 planned subprojects and 79 planned notebooks. Scientific implementations, datasets, experiments, figures and findings are not yet available in this repository.
+
+## Research programme
+
+| ID | Subproject | Planned notebooks | Status |
+| --- | --- | ---: | --- |
+| MMAI01 | [Multimodal Medical Data Foundations](multimodal_medical_data_foundations/README.md) | 6 | Planned |
+| MMAI02 | [Biomedical Representation Learning](biomedical_representation_learning/README.md) | 6 | Planned |
+| MMAI03 | [Cross-modal Learning, Alignment & Fusion](cross_modal_learning_alignment_fusion/README.md) | 6 | Planned |
+| MMAI04 | [Multimodal Clinical Prediction & Decision Modelling](multimodal_clinical_prediction_decision_modelling/README.md) | 7 | Planned |
+| MMAI05 | [Longitudinal AI, World Models & Virtual Patients](longitudinal_ai_world_models_virtual_patients/README.md) | 7 | Planned |
+| MMAI06 | [Spatial Intelligence & Multimodal Omics](spatial_intelligence_multimodal_omics/README.md) | 7 | Planned |
+| MMAI07 | [Medical Natural Language Processing & Large Language Models](medical_nlp_large_language_models/README.md) | 6 | Planned |
+| MMAI08 | [Medical Vision-Language Models & Multimodal Generative AI](medical_vision_language_models_multimodal_generative_ai/README.md) | 6 | Planned |
+| MMAI09 | [Medical RAG, Knowledge Graphs & Evidence-grounded AI](medical_rag_knowledge_graphs_evidence_grounded_ai/README.md) | 7 | Planned |
+| MMAI10 | [Agentic & Multiagent Medical AI](agentic_multiagent_medical_ai/README.md) | 6 | Planned |
+| MMAI11 | [Advanced Agent Intelligence, Memory & Adaptation](advanced_agent_intelligence_memory_adaptation/README.md) | 7 | Planned |
+| MMAI12 | [Trustworthy, Explainable & Causal Medical AI](trustworthy_explainable_causal_medical_ai/README.md) | 8 | Planned |
+| | **Total** | **79** | |
+
+## Learning roadmap
+
+Begin with MMAI01 (data foundations), MMAI02 (representations) and MMAI03 (alignment and fusion). Clinical prediction (MMAI04), longitudinal modelling (MMAI05) and spatial omics (MMAI06) form distinct research branches. MMAI07 develops language foundations; MMAI08 combines visual and language information; MMAI09 focuses on retrieval, graphs and evidence; MMAI10 and MMAI11 develop bounded agents and adaptation. MMAI12 develops assurance methods that apply across the programme from the beginning.
+
+The numbered sequence is pedagogical, not a mandatory linear execution chain. Each independent task uses its own valid data, targets and evaluation protocol; compatible upstream artefacts are reused only where needed.
+
+## Development and navigation
+
+- [Data access and storage](data/README.md): candidate sources, permissions and local cache organisation.
+- [Shared Python utilities](python_modules/core/): Colab setup, non-destructive synchronisation, device inspection, plotting and stage output packaging/restoration.
+- [Tests](tests/): reserved for focused infrastructure and scientific tests as implemented.
+- Each study has a README, a companion scientific methods and evidence document, and reserved notebook, source, image and output directories.
+
+Google Colab is the primary runtime, including VS Code connected to Colab. [Common dependencies](requirements.txt) are a minimal starting specification; specialised packages and exact compatible versions are selected during study development. All new trainable deep learning components use PyTorch. Classical, statistical and data-engineering methods use appropriate native libraries.
+
+## Related research and boundaries
+
+[Medical Image Processing](https://github.com/RezaSaadatyar/Medical-Image-Processing) owns image formation, image-only encoders and processing, reconstruction, geometry and quantitative imaging. This programme owns genuinely paired non-image fusion, clinical outcomes and patient-state modelling, language, evidence and agents. A proposed versioned MIP-to-MMAI exchange covers visual features, geometry, biomarkers, sample keys, timing, provenance, quality and uncertainty. It is not an implemented interface or a compulsory dependency for independent educational tasks.
+
+The shared infrastructure is reused from [Eye-Tracking-Neurocognitive-Intelligence](https://github.com/RezaSaadatyar/Eye-Tracking-Neurocognitive-Intelligence/tree/a65444782cf109d041eebadd7a364aa703f34ab2/python_modules/core) and is intended to remain identical to the [Medical Image Processing scaffold](https://github.com/RezaSaadatyar/Medical-Image-Processing/tree/2693cdc46c7741739522c1186767ba1f3d6d5a2f/python_modules/core). No scientific data or results are transferred.
+
+The programme is for education and research, not clinical deployment. The [MIT licence](LICENSE) applies to repository code, not third-party datasets, model weights or restricted artefacts. Verify provider permissions and publication eligibility before acquiring or sharing data.

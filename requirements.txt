@@ -1,0 +1,12 @@
+# Common scientific and notebook environment; select compatible versions per study.
+# Preserve an already compatible Colab PyTorch/CUDA installation.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+ipython
+psutil
+torch
+pyarrow
+pytest

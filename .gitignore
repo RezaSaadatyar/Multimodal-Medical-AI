@@ -1,0 +1,57 @@
+# Runtime-only data and caches
+/data/*
+!/data/README.md
+**/data/raw/
+**/data/processed/
+**/.cache/
+**/checkpoints/
+**/models/
+**/wandb/
+**/runs/
+**/lightning_logs/
+**/restricted/
+**/private/
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.netrc
+credentials*
+secrets*
+*.pem
+*.key
+*.p12
+*.token
+# Python, notebook and environment files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.envrc
+# Weights, archives and temporary files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.pickle
+*.joblib
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+# Study outputs are local by default; whitelist specific reviewed public
+# aggregate results by adding exact negation rules here after review.
+/*/output/*
+!/*/output/.gitkeep
+# Track only the necessary empty directory markers.
