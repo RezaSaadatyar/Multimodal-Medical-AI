@@ -4,13 +4,13 @@ Presented by Reza Saadatyar (2026).
 
 An educational and reproducible research programme in multimodal medical AI, from mathematical, biomedical and computational foundations to clinical prediction, medical language and vision-language models, evidence-grounded AI, agents and trustworthy evaluation.
 
-**Status:** Repository scaffold with 12 planned subprojects and 79 planned notebooks. Scientific implementations, datasets, experiments, figures and findings are not yet available in this repository.
+**Status:** Approved programme of 12 subprojects and 79 planned notebooks. MMAI01 has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. The remaining studies are planned. No clinical results are claimed.
 
 ## Research programme
 
 | ID | Subproject | Planned notebooks | Status |
 | --- | --- | ---: | --- |
-| MMAI01 | [Multimodal Medical Data Foundations](multimodal_medical_data_foundations/README.md) | 6 | Planned |
+| MMAI01 | [Multimodal Medical Data Foundations](multimodal_medical_data_foundations/README.md) | 6 | Initial implementation; execution pending |
 | MMAI02 | [Biomedical Representation Learning](biomedical_representation_learning/README.md) | 6 | Planned |
 | MMAI03 | [Cross-modal Learning, Alignment & Fusion](cross_modal_learning_alignment_fusion/README.md) | 6 | Planned |
 | MMAI04 | [Multimodal Clinical Prediction & Decision Modelling](multimodal_clinical_prediction_decision_modelling/README.md) | 7 | Planned |
@@ -26,7 +26,7 @@ An educational and reproducible research programme in multimodal medical AI, fro
 
 ## Learning roadmap
 
-Scientific development of MMAI begins only after Medical Image Processing is completed and its final scientific and repository review is performed. The roadmap below describes the approved future learning order, not current implementation or permission to start. Reuse compatible validated imaging methods and artefacts where appropriate; no speculative integration pipeline is implemented.
+Initial MMAI01 development is independent of completion of the Medical Image Processing scientific review. Compatible visual methods and artefacts may be reused only through verified interfaces; independent educational tasks have no mandatory MIP dependency.
 
 Begin with MMAI01 (data foundations), MMAI02 (representations) and MMAI03 (alignment and fusion). Clinical prediction (MMAI04), longitudinal modelling (MMAI05) and spatial omics (MMAI06) form distinct research branches. MMAI07 develops language foundations; MMAI08 combines visual and language information; MMAI09 focuses on retrieval, graphs and evidence; MMAI10 and MMAI11 develop bounded agents and adaptation. MMAI12 develops assurance methods that apply across the programme from the beginning.
 

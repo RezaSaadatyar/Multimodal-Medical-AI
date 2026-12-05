@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">PATIENT-LEVEL LINKAGE, TEMPORAL ALIGNMENT AND MISSING DATA</title>
+  <desc id="desc">MMAI01.05 | Deterministic selection using verified synthetic source keys and availability boundaries. Conceptual educational figure, not empirical results.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/>
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD"/>
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">PATIENT-LEVEL LINKAGE, TEMPORAL ALIGNMENT AND MISSING DATA</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">MMAI01.05 | Deterministic selection using verified synthetic source keys and availability boundaries</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <g id="source-data-schematic" stroke="#7298B0" stroke-width="2.5"><rect x="63" y="129" width="71" height="31" rx="5" fill="#D9E7F1"/><rect x="63" y="176" width="71" height="31" rx="5" fill="#FFFFFF"/><path d="M98 160 V176 M75 141 H122 M75 150 H112 M75 188 H122 M75 197 H112" fill="none"/></g>
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">STAGE 03 INPUT</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Fictional cohort</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Candidate event rows</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">Common simulation IDs</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">Identity boundary</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Namespace, patient, encounter</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">No row-order matching</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Reject wrong source or patient</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Time boundary</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">Event and available-at time</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Six-hour lookback example</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">No post-index predictors</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Deterministic choice</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Latest eligible acquisition</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Earliest availability, stable ID</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Audit competing candidates</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Missingness</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Candidate vs selected mask</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">Artificial dropout separated</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">Unknown outcome not negative</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">LINKAGE / TIME</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Analysis focus</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Verify composite identity</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Apply availability cutoff</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Resolve ties deterministically</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">Retain rejection reasons</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">Synthetic metadata pairs</text>
+    </g>
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70"/>
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">Identity isolation</text>
+      <g id="evidence-content-1" data-slot="scientific-content"><rect x="389" y="327" width="130" height="29" rx="5" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2"/><text x="454" y="346" class="card-body" text-anchor="middle">Verified encounter</text><path d="M454 357 L384 387" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><rect x="322" y="390" width="124" height="29" rx="5" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2"/><text x="384" y="409" class="card-body" text-anchor="middle">Matching event</text><path d="M454 357 L524 387" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><rect x="462" y="390" width="124" height="29" rx="5" fill="#FCEEEF" stroke="#B6CFDE" stroke-width="1.2"/><text x="524" y="409" class="card-body" text-anchor="middle">Wrong source</text><text x="454" y="477" class="card-body" text-anchor="middle">Use namespace + person + encounter</text><text x="454" y="500" class="card-body" text-anchor="middle">Reject unresolved identities</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70"/>
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Prediction-time eligibility</text>
+      <g id="evidence-content-2" data-slot="scientific-content"><path d="M661 377 L926 377" fill="none" stroke="#66879D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><path d="M681 351 L681 397" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round"/><circle cx="681" cy="377" r="4" fill="#236CDE" stroke="#FFFFFF" stroke-width="1"/><text x="681" y="338" class="chart-label" text-anchor="middle">Lookback start</text><path d="M793.5 351 L793.5 397" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round"/><circle cx="793.5" cy="377" r="4" fill="#236CDE" stroke="#FFFFFF" stroke-width="1"/><text x="793.5" y="338" class="chart-label" text-anchor="middle">Eligible event</text><path d="M906 351 L906 397" fill="none" stroke="#934C4C" stroke-width="1.8" stroke-linecap="round"/><circle cx="906" cy="377" r="4" fill="#236CDE" stroke="#FFFFFF" stroke-width="1"/><text x="906" y="338" class="chart-label" text-anchor="middle">Index</text><text x="792" y="420" class="chart-label" text-anchor="middle">Conceptual time axis</text><text x="792" y="477" class="card-body" text-anchor="middle">event ≤ available ≤ index</text><text x="792" y="500" class="card-body" text-anchor="middle">Reject unknown or post-index</text></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Deterministic candidate ranking</text>
+      <g id="evidence-content-3" data-slot="scientific-content"><rect x="1013" y="326" width="234" height="29" rx="5" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2"/><text x="1130" y="345" class="card-body" text-anchor="middle">Eligible candidates</text><path d="M1130 356 L1130 367" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><rect x="1013" y="369" width="234" height="29" rx="5" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2"/><text x="1130" y="388" class="card-body" text-anchor="middle">Time order + stable ID</text><path d="M1130 399 L1130 410" fill="none" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><rect x="1013" y="412" width="234" height="29" rx="5" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2"/><text x="1130" y="431" class="card-body" text-anchor="middle">Selected event</text><text x="1130" y="477" class="card-body" text-anchor="middle">Retain nonselected candidates</text><text x="1130" y="500" class="card-body" text-anchor="middle">Check known synthetic edge cases</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Missingness vs dropout</text>
+      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1326" y="341" width="80" height="64" rx="5" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1338" y="355" width="15" height="15" rx="2" fill="#168C5B" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1357" y="355" width="15" height="15" rx="2" fill="#168C5B" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1376" y="355" width="15" height="15" rx="2" fill="#168C5B" stroke="#B6CFDE" stroke-width="1.2"/><text x="1366" y="394" class="chart-label" text-anchor="middle">Present</text><rect x="1431.3333333333333" y="341" width="80" height="64" rx="5" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1443.3333333333333" y="355" width="15" height="15" rx="2" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1462.3333333333333" y="355" width="15" height="15" rx="2" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1481.3333333333333" y="355" width="15" height="15" rx="2" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.2"/><text x="1471.3333333333333" y="394" class="chart-label" text-anchor="middle">Unavailable</text><rect x="1536.6666666666667" y="341" width="80" height="64" rx="5" fill="#FCEEEF" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1548.6666666666667" y="355" width="15" height="15" rx="2" fill="#E7CCCC" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1567.6666666666667" y="355" width="15" height="15" rx="2" fill="#E7CCCC" stroke="#B6CFDE" stroke-width="1.2"/><rect x="1586.6666666666667" y="355" width="15" height="15" rx="2" fill="#E7CCCC" stroke="#B6CFDE" stroke-width="1.2"/><text x="1576.6666666666667" y="394" class="chart-label" text-anchor="middle">Dropped</text><text x="1484" y="435" class="chart-label" text-anchor="middle">Explicit validity state</text><text x="1484" y="477" class="card-body" text-anchor="middle">Original availability retained</text><text x="1484" y="500" class="card-body" text-anchor="middle">Artificial dropout never adds data</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+      <circle cx="324" cy="552" r="9" fill="#23749A"/>
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">A selected event represents eligible metadata, not proof that a corresponding image or waveform array is available.</text>
+    </g>
+  </g>
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/><g id="workflow-node-0"><rect x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/><text x="142" y="636" class="terminal-id" text-anchor="middle">INPUT</text><text x="142" y="662" class="terminal-heading" text-anchor="middle">03 current files</text><text x="142" y="684" class="terminal-body" text-anchor="middle">Cohort + events</text><text x="142" y="704" class="terminal-body" text-anchor="middle">Synthetic IDs</text></g><path d="M252 679 L266 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-1"><rect x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/><text x="378" y="636" class="workflow-id" text-anchor="middle">01</text><text x="378" y="662" class="workflow-heading" text-anchor="middle">Identity</text><text x="378" y="684" class="workflow-body" text-anchor="middle">Composite keys</text><text x="378" y="704" class="workflow-body" text-anchor="middle">Reject orphans</text></g><path d="M488 679 L502 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-2"><rect x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/><text x="614" y="636" class="workflow-id" text-anchor="middle">02</text><text x="614" y="662" class="workflow-heading" text-anchor="middle">Eligibility</text><text x="614" y="684" class="workflow-body" text-anchor="middle">Event / available time</text><text x="614" y="704" class="workflow-body" text-anchor="middle">Lookback + cutoff</text></g><path d="M724 679 L738 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-3"><rect x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/><text x="850" y="636" class="workflow-id" text-anchor="middle">03</text><text x="850" y="662" class="workflow-heading" text-anchor="middle">Select</text><text x="850" y="684" class="workflow-body" text-anchor="middle">Deterministic ties</text><text x="850" y="704" class="workflow-body" text-anchor="middle">One per modality</text></g><path d="M960 679 L974 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-4"><rect x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/><text x="1086" y="636" class="workflow-id" text-anchor="middle">04</text><text x="1086" y="662" class="workflow-heading" text-anchor="middle">Masks</text><text x="1086" y="684" class="workflow-body" text-anchor="middle">Presence and dropout</text><text x="1086" y="704" class="workflow-body" text-anchor="middle">Rejection reasons</text></g><path d="M1196 679 L1210 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-5"><rect x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/><text x="1322" y="636" class="workflow-id" text-anchor="middle">05</text><text x="1322" y="662" class="workflow-heading" text-anchor="middle">Verify</text><text x="1322" y="684" class="workflow-body" text-anchor="middle">Known edge cases</text><text x="1322" y="704" class="workflow-body" text-anchor="middle">Permutation check</text></g><path d="M1432 679 L1446 679" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/><g id="workflow-node-6"><rect x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/><text x="1558" y="636" class="terminal-id" text-anchor="middle">OUTPUT</text><text x="1558" y="662" class="terminal-heading" text-anchor="middle">Pair registry</text><text x="1558" y="684" class="terminal-body" text-anchor="middle">05 pairs + masks</text><text x="1558" y="704" class="terminal-body" text-anchor="middle">Input to stage 06</text></g>
+  </g>
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">Valid linkage requires both source identity and prediction-time eligibility; unknown availability is conservatively rejected.</text>
+  </g>
+</svg>
