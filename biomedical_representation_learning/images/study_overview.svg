@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">BIOMEDICAL REPRESENTATION LEARNING</title>
+  <desc id="desc">Six independent learning stages; conceptual programme, not empirical results; conceptual schematic, not empirical findings.</desc>
+  
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D" />
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" />
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">BIOMEDICAL REPRESENTATION LEARNING</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">Six independent learning stages; conceptual programme, not empirical results</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" />
+    
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">SOURCE SCHEMATIC</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Independent sources</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Synthetic references</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">No patient pairing</text>
+    <g id="source-domain-schematic"><rect x="48" y="125" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="62" y="125" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="76" y="125" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="48" y="139" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="62" y="139" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="76" y="139" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="104" y="125" width="24" height="26" rx="5" fill="#FFFFFF" stroke="#7298B0" stroke-width="1.2" /><polyline points="48.00,171.50 49.04,173.46 50.08,175.38 51.11,177.20 52.15,178.87 53.19,180.35 54.23,181.62 55.27,182.63 56.30,183.35 57.34,183.78 58.38,183.90 59.42,183.70 60.46,183.20 61.49,182.40 62.53,181.33 63.57,180.00 64.61,178.47 65.65,176.75 66.68,174.91 67.72,172.98 68.76,171.01 69.80,169.05 70.84,167.16 71.87,165.37 72.91,163.74 73.95,162.31 74.99,161.10 76.03,160.17 77.06,159.51 78.10,159.16 79.14,159.12 80.18,159.40 81.22,159.97 82.25,160.84 83.29,161.98 84.33,163.36 85.37,164.95 86.41,166.70 87.44,168.57 88.48,170.51 89.52,172.49 90.56,174.43 91.59,176.30 92.63,178.05 93.67,179.64 94.71,181.02 95.75,182.16 96.78,183.03 97.82,183.60 98.86,183.88 99.90,183.84 100.94,183.49 101.97,182.83 103.01,181.90 104.05,180.69 105.09,179.26 106.13,177.63 107.16,175.84 108.20,173.95 109.24,171.99 110.28,170.02 111.32,168.09 112.35,166.25 113.39,164.53 114.43,163.00 115.47,161.67 116.51,160.60 117.54,159.80 118.58,159.30 119.62,159.10 120.66,159.22 121.70,159.65 122.73,160.37 123.77,161.38 124.81,162.65 125.85,164.13 126.89,165.80 127.92,167.62 128.96,169.54 130.00,171.50" fill="none" stroke="#245E9D" stroke-width="1.7" stroke-linejoin="round" /><line x1="48" y1="217.0" x2="70.5" y2="203.5" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><line x1="70.5" y1="203.5" x2="97.5" y2="215.2" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><line x1="97.5" y1="215.2" x2="121.8" y2="194.5" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><circle cx="48" cy="217.0" r="3.6" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="70.5" cy="203.5" r="3.6" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="97.5" cy="215.2" r="3.6" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="121.8" cy="194.5" r="3.6" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /></g></g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">Foundations</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Classical features</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Scaling and projection</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Training-only fit</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Modality encoders</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">Image and text</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Signal and motion</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">Structured / assay</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Self-supervision</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Reconstruction</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Contrastive objectives</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Frozen and supervised probes</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Scientific limits</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Source-specific splits</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">No clinical claims</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">No common cohort</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5" />
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5" />
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">SCIENTIFIC REPRESENTATION</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5" />
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Learning roadmap</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Classical to neural</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Separate modality tasks</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Versioned interfaces</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">Pending execution</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">Conceptual; not results</text>
+    </g>
+    
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70" />
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">Classical and visual</text>
+      <g id="evidence-content-1" data-slot="scientific-content">
+        <text id="text-031" x="454.0" y="417" class="card-body" text-anchor="middle" data-container="evidence-card-1">01: features and PCA</text>
+        <text id="text-032" x="454.0" y="451" class="card-body" text-anchor="middle" data-container="evidence-card-1">02: CNN / ViT</text>
+        <text id="text-033" x="454.0" y="485" class="card-body" text-anchor="middle" data-container="evidence-card-1">Physical geometry</text>
+      <rect x="354.0" y="333" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="368.0" y="333" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="382.0" y="333" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="396.0" y="333" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="354.0" y="347" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="368.0" y="347" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="382.0" y="347" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="396.0" y="347" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="354.0" y="361" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="368.0" y="361" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="382.0" y="361" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="396.0" y="361" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><line x1="414.0" y1="353" x2="443.0" y2="353" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" /><rect x="458.0" y="329" width="70" height="46" rx="5" fill="#EDF6FB" stroke="#7298B0" stroke-width="1.2" /><ellipse cx="493.0" cy="352" rx="22" ry="14" fill="#D9E7F1" stroke="#245E9D" /><text x="454.0" y="389" text-anchor="middle" class="chart-label">Features and image grid</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70" />
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Text and signal</text>
+      <g id="evidence-content-2" data-slot="scientific-content">
+        <text id="text-035" x="792.0" y="417" class="card-body" text-anchor="middle" data-container="evidence-card-2">03: token embeddings</text>
+        <text id="text-036" x="792.0" y="451" class="card-body" text-anchor="middle" data-container="evidence-card-2">04: temporal / graph</text>
+        <text id="text-037" x="792.0" y="485" class="card-body" text-anchor="middle" data-container="evidence-card-2">Mask and context</text>
+      <rect x="689.0" y="326" width="62" height="27" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="720.0" y="343" text-anchor="middle" class="chart-label">tokens</text><rect x="755.0" y="326" width="62" height="27" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="786.0" y="343" text-anchor="middle" class="chart-label">mask</text><polyline points="834.00,341.50 834.86,343.08 835.72,344.63 836.58,346.09 837.44,347.44 838.30,348.64 839.16,349.66 840.03,350.47 840.89,351.06 841.75,351.40 842.61,351.50 843.47,351.34 844.33,350.93 845.19,350.29 846.05,349.42 846.91,348.36 847.77,347.12 848.63,345.74 849.49,344.25 850.35,342.69 851.22,341.10 852.08,339.52 852.94,338.00 853.80,336.56 854.66,335.24 855.52,334.09 856.38,333.12 857.24,332.36 858.10,331.83 858.96,331.55 859.82,331.52 860.68,331.74 861.54,332.21 862.41,332.91 863.27,333.83 864.13,334.94 864.99,336.22 865.85,337.63 866.71,339.14 867.57,340.71 868.43,342.29 869.29,343.86 870.15,345.37 871.01,346.78 871.87,348.06 872.73,349.17 873.59,350.09 874.46,350.79 875.32,351.26 876.18,351.48 877.04,351.45 877.90,351.17 878.76,350.64 879.62,349.88 880.48,348.91 881.34,347.76 882.20,346.44 883.06,345.00 883.92,343.48 884.78,341.90 885.65,340.31 886.51,338.75 887.37,337.26 888.23,335.88 889.09,334.64 889.95,333.58 890.81,332.71 891.67,332.07 892.53,331.66 893.39,331.50 894.25,331.60 895.11,331.94 895.97,332.53 896.84,333.34 897.70,334.36 898.56,335.56 899.42,336.91 900.28,338.37 901.14,339.92 902.00,341.50" fill="none" stroke="#245E9D" stroke-width="1.7" stroke-linejoin="round" /><line x1="764.0" y1="381.5" x2="782.75" y2="370.25" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><line x1="782.75" y1="370.25" x2="805.25" y2="380.0" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><line x1="805.25" y1="380.0" x2="825.5" y2="362.75" stroke="#245E9D" stroke-width="1.8" stroke-linecap="round" /><circle cx="764.0" cy="381.5" r="3.0" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="782.75" cy="370.25" r="3.0" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="805.25" cy="380.0" r="3.0" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /><circle cx="825.5" cy="362.75" r="3.0" fill="#245E9D" stroke="#FFFFFF" stroke-width="1" /></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70" />
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Structured inputs</text>
+      <g id="evidence-content-3" data-slot="scientific-content">
+        <text id="text-039" x="1130.0" y="417" class="card-body" text-anchor="middle" data-container="evidence-card-3">05: table / assay</text>
+        <text id="text-040" x="1130.0" y="451" class="card-body" text-anchor="middle" data-container="evidence-card-3">Separate vocabularies</text>
+        <text id="text-041" x="1130.0" y="485" class="card-body" text-anchor="middle" data-container="evidence-card-3">No fictitious pairing</text>
+      <rect x="1026.0" y="328" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1040.0" y="328" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1054.0" y="328" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1068.0" y="328" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1026.0" y="342" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1040.0" y="342" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1054.0" y="342" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1068.0" y="342" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1026.0" y="356" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1040.0" y="356" width="11" height="11" rx="2" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1054.0" y="356" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1068.0" y="356" width="11" height="11" rx="2" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" /><rect x="1131.0" y="336" width="33" height="27" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="1147.5" y="353" text-anchor="middle" class="chart-label">g1</text><rect x="1168.0" y="336" width="33" height="27" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="1184.5" y="353" text-anchor="middle" class="chart-label">g2</text><rect x="1205.0" y="336" width="33" height="27" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="1221.5" y="353" text-anchor="middle" class="chart-label">g3</text><text x="1130.0" y="386" text-anchor="middle" class="chart-label">Separate table and assay</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70" />
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Representation benchmark</text>
+      <g id="evidence-content-4" data-slot="scientific-content">
+        <text id="text-043" x="1484.0" y="417" class="card-body" text-anchor="middle" data-container="evidence-card-4">06: self-supervision</text>
+        <text id="text-044" x="1484.0" y="451" class="card-body" text-anchor="middle" data-container="evidence-card-4">Nested label budgets</text>
+        <text id="text-045" x="1484.0" y="485" class="card-body" text-anchor="middle" data-container="evidence-card-4">Shift and collapse controls</text>
+      <rect x="1382.0" y="332" width="93" height="26" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.2" /><text x="1428.5" y="349" text-anchor="middle" class="chart-label">Train</text><rect x="1479.0" y="332" width="49" height="26" rx="5" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.2" /><text x="1503.5" y="349" text-anchor="middle" class="chart-label">Val</text><rect x="1532.0" y="332" width="54" height="26" rx="5" fill="#F7FAFD" stroke="#7298B0" stroke-width="1.2" /><text x="1559.0" y="349" text-anchor="middle" class="chart-label">Test</text><text x="1484.0" y="385" text-anchor="middle" class="chart-label">Unimodal training and evaluation</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5" />
+      <circle cx="324" cy="552" r="9" fill="#23749A" />
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">Conceptual scientific workflow; no measured performance, patient pairs or experimental results are shown.</text>
+    </g>
+  </g>
+  
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" />
+    <g id="workflow-input">
+      <rect id="workflow-node-0" x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8" />
+      <text id="text-048" x="142" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-0">INPUT</text>
+      <text id="text-049" x="142" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-0">Learning inputs</text>
+      <text id="text-050" x="142" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Source-specific records</text>
+      <text id="text-051" x="142" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Known synthetic origin</text>
+      <text id="text-052" x="142" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Independent groups</text>
+    </g>
+    <path id="workflow-connector-0" d="M252 679 H266" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-process-1">
+      <rect id="workflow-node-1" x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+      <text id="text-053" x="378" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-1">01</text>
+      <text id="text-054" x="378" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-1">01 Classical</text>
+      <text id="text-055" x="378" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Separate partitions</text>
+      <text id="text-056" x="378" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Train / validation / test</text>
+      <text id="text-057" x="378" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">No group overlap</text>
+    </g>
+    <path id="workflow-connector-1" d="M488 679 H502" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-process-2">
+      <rect id="workflow-node-2" x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+      <text id="text-058" x="614" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-2">02</text>
+      <text id="text-059" x="614" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-2">02 Visual</text>
+      <text id="text-060" x="614" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Training fit</text>
+      <text id="text-061" x="614" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Task-specific method</text>
+      <text id="text-062" x="614" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">No test fitting</text>
+    </g>
+    <path id="workflow-connector-2" d="M724 679 H738" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-process-3">
+      <rect id="workflow-node-3" x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+      <text id="text-063" x="850" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-3">03</text>
+      <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">03 Text</text>
+      <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Alternative methods</text>
+      <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Not serial models</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Same task only</text>
+    </g>
+    <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-process-4">
+      <rect id="workflow-node-4" x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+      <text id="text-068" x="1086" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-4">04</text>
+      <text id="text-069" x="1086" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-4">04 Signal / motion</text>
+      <text id="text-070" x="1086" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Numeric features</text>
+      <text id="text-071" x="1086" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Explicit shape and units</text>
+      <text id="text-072" x="1086" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">No invented pairs</text>
+    </g>
+    <path id="workflow-connector-4" d="M1196 679 H1210" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-process-5">
+      <rect id="workflow-node-5" x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+      <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
+      <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">05 Structured</text>
+      <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Task-specific metrics</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Fixed held-out role</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Pending execution</text>
+    </g>
+    <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)" />
+    <g id="workflow-output">
+      <rect id="workflow-node-6" x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8" />
+      <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
+      <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">06 Benchmark</text>
+      <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Stage-owned outputs</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Versioned provenance</text>
+      <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">No clinical claims</text>
+    </g>
+  </g>
+  
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">Scientific teaching and reproducible interfaces; unimodal representation evidence does not establish multimodal complementarity.</text>
+  </g>
+</svg>

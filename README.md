@@ -4,14 +4,14 @@ Presented by Reza Saadatyar (2026).
 
 An educational and reproducible research programme in multimodal medical AI, from mathematical, biomedical and computational foundations to clinical prediction, medical language and vision-language models, evidence-grounded AI, agents and trustworthy evaluation.
 
-**Status:** Approved programme of 12 subprojects and 79 planned notebooks. MMAI01 has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. The remaining studies are planned. No clinical results are claimed.
+**Status:** Approved programme of 12 subprojects and 79 planned notebooks. MMAI01 has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. MMAI02 also has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. The remaining studies are planned. No clinical results are claimed.
 
 ## Research programme
 
 | ID | Subproject | Planned notebooks | Status |
 | --- | --- | ---: | --- |
 | MMAI01 | [Multimodal Medical Data Foundations](multimodal_medical_data_foundations/README.md) | 6 | Initial implementation; execution pending |
-| MMAI02 | [Biomedical Representation Learning](biomedical_representation_learning/README.md) | 6 | Planned |
+| MMAI02 | [Biomedical Representation Learning](biomedical_representation_learning/README.md) | 6 | Initial implementation; execution pending |
 | MMAI03 | [Cross-modal Learning, Alignment & Fusion](cross_modal_learning_alignment_fusion/README.md) | 6 | Planned |
 | MMAI04 | [Multimodal Clinical Prediction & Decision Modelling](multimodal_clinical_prediction_decision_modelling/README.md) | 7 | Planned |
 | MMAI05 | [Longitudinal AI, World Models & Virtual Patients](longitudinal_ai_world_models_virtual_patients/README.md) | 7 | Planned |
@@ -43,7 +43,7 @@ Google Colab is the primary runtime, including VS Code connected to Colab. Selec
 
 ## Related research and boundaries
 
-[Medical Image Processing](https://github.com/RezaSaadatyar/Medical-Image-Processing) owns image formation, image-only encoders and processing, reconstruction, geometry and quantitative imaging. This programme owns genuinely paired non-image fusion, clinical outcomes and patient-state modelling, language, evidence and agents. A proposed versioned MIP-to-MMAI exchange covers visual features, geometry, biomarkers, sample keys, timing, provenance, quality and uncertainty. It is not an implemented interface or a compulsory dependency for independent educational tasks.
+[Medical Image Processing](https://github.com/RezaSaadatyar/Medical-Image-Processing) owns image formation, image-only encoders and processing, reconstruction, geometry and quantitative imaging. This programme owns genuinely paired non-image fusion, clinical outcomes and patient-state modelling, language, evidence and agents. A proposed versioned MIP-to-MMAI exchange covers visual features, geometry, biomarkers, sample keys, timing, provenance, quality and uncertainty. MMAI02 includes an initial consumer-side validator; a verified producer-to-consumer exchange remains pending, and the exchange is not a compulsory dependency for independent educational tasks.
 
 The shared infrastructure is reused from [Eye-Tracking-Neurocognitive-Intelligence](https://github.com/RezaSaadatyar/Eye-Tracking-Neurocognitive-Intelligence/tree/a65444782cf109d041eebadd7a364aa703f34ab2/python_modules/core) and is intended to remain identical to the [Medical Image Processing scaffold](https://github.com/RezaSaadatyar/Medical-Image-Processing/tree/2693cdc46c7741739522c1186767ba1f3d6d5a2f/python_modules/core). No scientific data or results are transferred.
 

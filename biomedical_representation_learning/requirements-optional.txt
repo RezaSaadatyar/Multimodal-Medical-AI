@@ -1,0 +1,6 @@
+# Optional source-specific branches only. Preserve the existing Colab PyTorch stack.
+# Notebook 04: WFDB records from PTB-XL
+wfdb>=4.1,<5
+# Notebook 03: frozen BiomedBERT; pinned model revision in source_interfaces.py
+transformers>=4.40,<5
+safetensors>=0.4,<1
