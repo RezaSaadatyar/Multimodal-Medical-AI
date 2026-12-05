@@ -2,51 +2,59 @@
 
 MMAI03 | Presented by Reza Saadatyar (2026).
 
-**Status:** Planned; the study scaffold and initial documentation are present. No scientific implementation or experiment has been executed.
+This study introduces governed cross-modal correspondence, common embedding spaces, retrieval and supervised fusion, followed by availability-aware robustness assessment. It is a runnable educational implementation using simulated paired representations. Full notebook execution, real-data compatibility and scientific validation remain pending. No clinical result is claimed.
 
-[Research Methods and Evidence](RESEARCH_METHODS_AND_EVIDENCE.md) · [Programme overview](../README.md)
+![Six-stage conceptual cross-modal learning and fusion programme](images/study_overview.svg)
+
+*Conceptual workflow. The alignment/retrieval and supervised prediction branches use distinct objectives.*
+
+[Research methods and evidence](RESEARCH_METHODS_AND_EVIDENCE.md) · [Programme overview](../README.md)
 
 ## 1. Dataset and Experimental Protocol
 
-Candidate data: Matched image/report (MIMIC-CXR with access), genuine ECG/clinical cohort, HEST-1k matched spots; synthetic pair controls.
+The default source is `synthetic.mmai03.latent` release `1.0`, task `complementary_binary_reference`. It simulates shared latent factors, private modality information, repeated observations per group, a binary reference outcome and baseline availability. There are no patient records. Train/Validation/Test groups are disjoint; learned scaling and model fitting use Train only. Validation selects configurations and calibrates scores; Test is a fixed held-out comparison. All primary fusion models use the same complete-case cohort. Stage 06 separately evaluates available-input populations and controlled perturbations.
 
-Planned evaluation: Recall@K, matching accuracy, fusion incremental performance, calibration, wrong-pair and modality ablation. Source releases, access, eligibility, analytical units and split design will be confirmed before the relevant experiments.
+Candidate medical sources are MIMIC-CXR 2.1.0, MIMIC-IV-ECG 1.0 linked to an eligible clinical cohort, and HEST-1k. None has been downloaded or used. Optional read-only adapters inspect authorised existing MMAI01/02, MIP or prepared pair exchanges, but do not manufacture pairs or automatically substitute these for the default synthetic task. See the companion document for access requirements.
 
 ## 2. Experimental Programme
 
-The approved learning sequence comprises 6 planned notebooks. These are planned filenames, not existing notebook links.
-
-| ID | Scientific title | Planned filename (under `code/notebooks/`) |
+| Stage | Notebook | Required upstream stage |
 | --- | --- | --- |
-| MMAI03.01 | Cross-modal Learning Foundations and Paired Data Representation | `01_cross_modal_foundations_paired_data.ipynb` |
-| MMAI03.02 | Contrastive Learning, Joint Embeddings and Cross-modal Alignment | `02_contrastive_learning_joint_embeddings.ipynb` |
-| MMAI03.03 | Multimodal Retrieval and Cross-modal Matching | `03_multimodal_retrieval_matching.ipynb` |
-| MMAI03.04 | Early, Intermediate and Late Fusion Architectures | `04_early_intermediate_late_fusion.ipynb` |
-| MMAI03.05 | Attention, Gated Fusion, Graph Networks and Multiple Kernel Learning | `05_attention_gated_graph_kernel_fusion.ipynb` |
-| MMAI03.06 | Missing-modalities, Adaptive Fusion and Comparative Evaluation | `06_missing_modalities_adaptive_fusion.ipynb` |
+| 01 | [Cross-modal Learning Foundations and Paired Data Representation](code/notebooks/01_cross_modal_foundations_paired_data.ipynb) | Independent synthetic data |
+| 02 | [Contrastive Learning, Joint Embeddings and Cross-modal Alignment](code/notebooks/02_contrastive_learning_joint_embeddings.ipynb) | 01 |
+| 03 | [Multimodal Retrieval and Cross-modal Matching](code/notebooks/03_multimodal_retrieval_matching.ipynb) | 01 split and 02 embeddings |
+| 04 | [Early, Intermediate and Late Fusion Architectures](code/notebooks/04_early_intermediate_late_fusion.ipynb) | 01 |
+| 05 | [Attention, Gated Fusion, Graph Networks and Multiple Kernel Learning](code/notebooks/05_attention_gated_graph_kernel_fusion.ipynb) | 01 and 04 predictions |
+| 06 | [Missing-modalities, Adaptive Fusion and Comparative Evaluation](code/notebooks/06_missing_modalities_adaptive_fusion.ipynb) | 01, 04 and 05 states/predictions |
+
+Stages 02–03 examine alignment and retrieval; stages 04–06 examine supervised fusion and robustness. Stage 04 does not require stages 02 or 03. All deep-learning components use PyTorch. Classical projections, retrieval and kernels use NumPy, SciPy and scikit-learn.
 
 ## 3. Main Results
 
-No results have been generated. No performance or clinical claims are supported by the scaffold.
+No complete notebook run, final experiment or medical-data evaluation has been performed. Local component tests verify selected mathematics and interfaces only. The numerical results, plots and interpretation must be obtained from the actual Colab runs; no placeholder performance values are supplied.
 
 ## 4. Running and Reviewing the Study
 
-Begin with the [companion scientific document](RESEARCH_METHODS_AND_EVIDENCE.md) and [data guidance](../data/README.md). Learning prerequisites: MMAI01/02; MMAI06 specialised spatial tasks.
+Open the notebooks in Google Colab (or VS Code connected to Colab) in the learning order 01–06. Each notebook clones the repository if needed and uses the existing shared `setup_colab` helper. Use a compatible environment with the [common dependencies](../requirements.txt), particularly `pyarrow` for Parquet and PyTorch for the small neural models. Install missing compatible packages only (for example `%pip install pyarrow` if it is absent); restart the runtime if an imported dependency changes. The default small synthetic experiment uses CPU; a GPU is not required. Do not update the repository or change model settings mid-run; record the actual commit and configuration. In a separate runtime, upload the required stage ZIPs into `/content` before running the consumer. The ZIP filename is `cross_modal_learning_alignment_fusion_Notebook_XX_Outputs.zip`. The helper does not recover incomplete output sets by overwriting files; inspect partial sets first.
 
-Development will use Google Colab or VS Code connected to Colab, the shared setup and PyTorch for trainable deep learning. The sequence is a learning roadmap; only compatible required artefacts become computational dependencies. There are no runnable notebooks yet.
+[Colab starting notebook](https://colab.research.google.com/github/RezaSaadatyar/Multimodal-Medical-AI/blob/main/cross_modal_learning_alignment_fusion/code/notebooks/01_cross_modal_foundations_paired_data.ipynb). Full execution remains unverified. Run focused tests from the repository root using `python -m pytest tests/test_mmai03_alignment_fusion.py`. No medical downloads or expensive notebook runs occur in these tests.
 
 ## 5. Files and Saved Outputs
 
-| Location | Purpose and current availability |
-| --- | --- |
-| [code/notebooks/](code/notebooks/) | Reserved for planned notebooks |
-| [code/src/](code/src/) | Reserved for reusable study code |
-| [images/](images/) | Reserved for explanatory figures |
-| [output/](output/) | Reserved for current stage outputs |
-| [RESEARCH_METHODS_AND_EVIDENCE.md](RESEARCH_METHODS_AND_EVIDENCE.md) | Planned scientific scope and future evidence |
+- [Notebooks](code/notebooks/), [scientific modules](code/src/), [editable SVGs](images/), [current outputs](output/).
+- [Focused tests](../tests/test_mmai03_alignment_fusion.py).
 
-No scientific outputs or datasets are distributed.
+| Producer | Expected current files under `output/` |
+| --- | --- |
+| 01 | `01_pair_manifest.parquet`, `01_pair_split.parquet`, `01_paired_features.npz`, `01_alignment_baselines.csv`, `01_data_config.json` |
+| 02 | `02_joint_embeddings.npz`, `02_embedding_keys.parquet`, `02_matching_metrics.csv`, `02_alignment_config.json` |
+| 03 | `03_retrieval_rankings.parquet`, `03_retrieval_metrics.csv`, `03_retrieval_errors.parquet` |
+| 04 | `04_fusion_predictions.parquet`, `04_fusion_metrics.csv`, `04_fusion_config.json`, `04_model_state.pt` |
+| 05 | `05_advanced_predictions.parquet`, `05_graph_kernel_metrics.csv`, `05_advanced_config.json`, `05_model_state.pt` |
+| 06 | `06_missingness_predictions.parquet`, `06_fusion_comparison.csv`, `06_missingness_ablation.csv`, `06_adaptive_config.json`, `06_model_state.pt`, `06_paired_differences.csv` |
+
+Additional stage-prefixed plots are generated by notebook execution. The `.pt` files are Git-ignored, trusted synthetic checkpoints; retain them in the stage ZIP or authorised local storage. Do not commit them or restricted data. Reruns replace owned current files. See [data guidance](../data/README.md) for storage and permission restrictions.
 
 ## 6. Interpretation and Scope
 
-Ensure no same-patient leakage in retrieval; missing modalities and graph construction are evaluated explicitly. The study is intended for education and research; feasibility and claims depend on actual data, methods and evaluation.
+Retrieval relevance is not clinical accuracy. Same-cohort fusion differences do not establish clinical utility, causality or modality importance. Graph and attention weights do not establish faithful explanations. The synthetic missingness and budget scenarios illustrate mechanisms rather than clinical acquisition policies. Validation reuse, small configured models, and simulated labels limit generalisation. Real paired studies require an independent, eligible, licensed cohort and a validated interface; spatial analysis belongs to MMAI06 and image processing to MIP.

@@ -4,7 +4,7 @@ Presented by Reza Saadatyar (2026).
 
 An educational and reproducible research programme in multimodal medical AI, from mathematical, biomedical and computational foundations to clinical prediction, medical language and vision-language models, evidence-grounded AI, agents and trustworthy evaluation.
 
-**Status:** Approved programme of 12 subprojects and 79 planned notebooks. MMAI01 has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. MMAI02 also has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. The remaining studies are planned. No clinical results are claimed.
+**Status:** Approved programme of 12 subprojects and 79 planned notebooks. MMAI01 has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. MMAI02 also has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. MMAI03 also has an initial scientific implementation comprising six notebooks; full execution and scientific validation are pending. The remaining studies are planned. No clinical results are claimed.
 
 ## Research programme
 
@@ -12,7 +12,7 @@ An educational and reproducible research programme in multimodal medical AI, fro
 | --- | --- | ---: | --- |
 | MMAI01 | [Multimodal Medical Data Foundations](multimodal_medical_data_foundations/README.md) | 6 | Initial implementation; execution pending |
 | MMAI02 | [Biomedical Representation Learning](biomedical_representation_learning/README.md) | 6 | Initial implementation; execution pending |
-| MMAI03 | [Cross-modal Learning, Alignment & Fusion](cross_modal_learning_alignment_fusion/README.md) | 6 | Planned |
+| MMAI03 | [Cross-modal Learning, Alignment & Fusion](cross_modal_learning_alignment_fusion/README.md) | 6 | Initial implementation; execution pending |
 | MMAI04 | [Multimodal Clinical Prediction & Decision Modelling](multimodal_clinical_prediction_decision_modelling/README.md) | 7 | Planned |
 | MMAI05 | [Longitudinal AI, World Models & Virtual Patients](longitudinal_ai_world_models_virtual_patients/README.md) | 7 | Planned |
 | MMAI06 | [Spatial Intelligence & Multimodal Omics](spatial_intelligence_multimodal_omics/README.md) | 7 | Planned |
