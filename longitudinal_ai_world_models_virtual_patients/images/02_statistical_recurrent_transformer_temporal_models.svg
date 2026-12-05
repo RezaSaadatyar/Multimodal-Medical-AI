@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#245E9D"/></marker></defs>
+<rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0"/>
+<rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+<rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<text x="30" y="38" font-size="23" font-weight="700" text-anchor="start" fill="#173453">STATISTICAL, RECURRENT AND TRANSFORMER TEMPORAL MODELS</text>
+<text x="30" y="67" font-size="15" font-weight="400" text-anchor="start" fill="#54738A">Matched direct multi-horizon forecasts with past-only features and Validation selection</text>
+<rect x="61" y="118" width="76" height="104" rx="8" fill="#FFFFFF" stroke="#7298B0" stroke-width="2.5"/>
+<line x1="73" y1="136" x2="124" y2="136" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="79" cy="136" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="155" x2="124" y2="155" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="87" cy="155" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="174" x2="124" y2="174" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="95" cy="174" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="193" x2="124" y2="193" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="103" cy="193" r="3" fill="#245E9D" stroke="none"/>
+<text x="153" y="110" font-size="11.5" font-weight="700" text-anchor="start" fill="#53738A">SOURCE CONTEXT</text>
+<text x="153" y="157" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Stage 01 state arrays</text>
+<text x="153" y="182" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Three proxies with gaps</text>
+<text x="153" y="207" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Continuous reference</text>
+<text x="358" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Statistical baselines</text>
+<text x="358" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Persistence and trend</text>
+<text x="358" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Mixed effects</text>
+<text x="358" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Ridge</text>
+<text x="690" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Neural predictors</text>
+<text x="690" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">GRU-D and LSTM</text>
+<text x="690" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Causal transformer</text>
+<text x="690" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Direct horizon heads</text>
+<text x="1020" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Quantile prediction</text>
+<text x="1020" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Gradient boosting</text>
+<text x="1020" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Rearranged bounds</text>
+<text x="1020" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Pinball loss</text>
+<text x="1360" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Comparison</text>
+<text x="1360" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Same patient roles</text>
+<text x="1360" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">MAE / RMSE</text>
+<text x="1360" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Stress conditions</text>
+<rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="157" y="293" font-size="13.2" font-weight="700" text-anchor="middle" fill="#FFFFFF">FORECAST COMPARISON</text>
+<rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+<text x="54" y="344" font-size="16.5" font-weight="700" text-anchor="start" fill="#173453">Analysis focus</text>
+<text x="54" y="389" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Matched information</text>
+<text x="54" y="416" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Past-only random effects</text>
+<text x="54" y="443" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Mask-aware networks</text>
+<text x="54" y="470" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Validation selection</text>
+<text x="54" y="508" font-size="11.5" font-weight="700" text-anchor="start" fill="#506C7E">Conceptual design</text>
+<rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M304 272 H604 Q616 272 616 284 V305 H292 V284 Q292 272 304 272 Z" fill="#174B70"/>
+<text x="454.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Persistence and trend</text>
+<line x1="316.0" y1="401" x2="594.0" y2="401" stroke="#506C7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="462.0" y1="334" x2="462.0" y2="429" stroke="#173453" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="462.0" y="333" font-size="11.8" font-weight="700" text-anchor="middle" fill="#173453">origin</text>
+<polyline points="324.0,388 357.0,374 394.0,381 437.0,361" stroke="#174B70" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="437.0" cy="361" r="4" fill="#174B70" stroke="none"/>
+<line x1="462.0" y1="359" x2="497.0" y2="351" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="497.0" cy="351" r="4" fill="#176363" stroke="none"/>
+<line x1="462.0" y1="359" x2="537.0" y2="364" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="537.0" cy="364" r="4" fill="#176363" stroke="none"/>
+<line x1="462.0" y1="359" x2="572.0" y2="377" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="572.0" cy="377" r="4" fill="#176363" stroke="none"/>
+<text x="376.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Observed history</text>
+<text x="541.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Future queries</text>
+<text x="454.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Last eligible measurement</text>
+<text x="454.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">No future interpolation</text>
+<rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M642 272 H942 Q954 272 954 284 V305 H630 V284 Q630 272 642 272 Z" fill="#174B70"/>
+<text x="792.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Decay and recurrence</text>
+<rect x="650.0" y="352" width="75.0" height="39" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="687.5" y="375.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">GRU cell</text>
+<text x="687.0" y="344" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Δt1</text>
+<line x1="687.0" y1="396" x2="687.0" y2="420" stroke="#245E9D" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="751.0" y="352" width="75.0" height="39" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="788.5" y="375.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">GRU cell</text>
+<text x="788.0" y="344" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Δt2</text>
+<line x1="788.0" y1="396" x2="788.0" y2="420" stroke="#245E9D" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="852.0" y="352" width="75.0" height="39" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="889.5" y="375.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">GRU cell</text>
+<text x="889.0" y="344" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Δt3</text>
+<line x1="889.0" y1="396" x2="889.0" y2="420" stroke="#245E9D" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="725.0" y1="371" x2="750.0" y2="371" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="826.0" y1="371" x2="851.0" y2="371" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="792.0" y="434" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Elapsed-time dependent decay</text>
+<text x="792.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Input and hidden decay</text>
+<text x="792.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Training-derived mean</text>
+<rect x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M980 272 H1280 Q1292 272 1292 284 V305 H968 V284 Q968 272 980 272 Z" fill="#174B70"/>
+<text x="1130.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Causal attention</text>
+<rect x="1054.0" y="328" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="328" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="328" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="328" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="328" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="328" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1054.0" y="345" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="345" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="345" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="345" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="345" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="345" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1054.0" y="362" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="362" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="362" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="362" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="362" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="362" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1054.0" y="379" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="379" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="379" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="379" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="379" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="379" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1054.0" y="396" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="396" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="396" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="396" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="396" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="396" width="22.0" height="15" rx="2" fill="#F4F9FD" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1054.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1079.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1104.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1129.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1154.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<rect x="1179.0" y="413" width="22.0" height="15" rx="2" fill="#174B70" stroke="#B6CFDE" stroke-width="0.8"/>
+<text x="1129.0" y="440" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Query can attend only to past keys</text>
+<text x="1130.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Lower triangular eligibility</text>
+<text x="1130.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">No future tokens</text>
+<rect x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M1318 272 H1650 Q1662 272 1662 284 V305 H1306 V284 Q1306 272 1318 272 Z" fill="#174B70"/>
+<text x="1484.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Point and quantile output</text>
+<line x1="1336.7654320987654" y1="422" x2="1636.7283950617284" y2="422" stroke="#506C7E" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="1336.7654320987654" y1="422" x2="1336.7654320987654" y2="330" stroke="#506C7E" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="1398.2962962962963" y1="367" x2="1398.2962962962963" y2="409" stroke="#245E9D" stroke-width="2"/>
+<line x1="1392.8024691358025" y1="367" x2="1403.79012345679" y2="367" stroke="#245E9D" stroke-width="1.4"/>
+<line x1="1392.8024691358025" y1="409" x2="1403.79012345679" y2="409" stroke="#245E9D" stroke-width="1.4"/>
+<circle cx="1398.2962962962963" cy="388" r="4" fill="#176363" stroke="none"/>
+<line x1="1505.9753086419753" y1="346" x2="1505.9753086419753" y2="388" stroke="#245E9D" stroke-width="2"/>
+<line x1="1500.4814814814815" y1="346" x2="1511.469135802469" y2="346" stroke="#245E9D" stroke-width="1.4"/>
+<line x1="1500.4814814814815" y1="388" x2="1511.469135802469" y2="388" stroke="#245E9D" stroke-width="1.4"/>
+<circle cx="1505.9753086419753" cy="367" r="4" fill="#176363" stroke="none"/>
+<line x1="1613.6543209876543" y1="328" x2="1613.6543209876543" y2="370" stroke="#245E9D" stroke-width="2"/>
+<line x1="1608.1604938271605" y1="328" x2="1619.1481481481483" y2="328" stroke="#245E9D" stroke-width="1.4"/>
+<line x1="1608.1604938271605" y1="370" x2="1619.1481481481483" y2="370" stroke="#245E9D" stroke-width="1.4"/>
+<circle cx="1613.6543209876543" cy="349" r="4" fill="#176363" stroke="none"/>
+<text x="1487.2962962962963" y="436" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Horizon-specific intervals</text>
+<text x="1484.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Direct horizon predictions</text>
+<text x="1484.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Calibration is downstream</text>
+<rect x="301" y="540" width="1064" height="25" rx="13" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+<circle cx="324" cy="552.5" r="9" fill="#23749A" stroke="none"/>
+<text x="324" y="557" font-size="12" font-weight="700" text-anchor="middle" fill="white">i</text>
+<text x="342" y="557" font-size="12.1" font-weight="700" text-anchor="start" fill="#173453">Schematic scientific design; no experimental results or clinical validation are represented.</text>
+<rect x="38" y="613" width="208" height="132" rx="16" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="142.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">INPUT</text>
+<text x="142.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">State history</text>
+<text x="142.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Values, masks, gaps</text>
+<text x="142.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Stage 01 keys</text>
+<line x1="251" y1="679" x2="269" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="274" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="378.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">01</text>
+<text x="378.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Fit transforms</text>
+<text x="378.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Training values</text>
+<text x="378.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">No future scaling</text>
+<line x1="487" y1="679" x2="505" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="510" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="614.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">02</text>
+<text x="614.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Fit baselines</text>
+<text x="614.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Ridge / mixed</text>
+<text x="614.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Persistence</text>
+<line x1="723" y1="679" x2="741" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="746" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="850.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">03</text>
+<text x="850.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Train networks</text>
+<text x="850.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">GRU-D / LSTM</text>
+<text x="850.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Transformer</text>
+<line x1="959" y1="679" x2="977" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="982" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1086.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">04</text>
+<text x="1086.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Select</text>
+<text x="1086.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Validation error</text>
+<text x="1086.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Fixed settings</text>
+<line x1="1195" y1="679" x2="1213" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1218" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1322.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">05</text>
+<text x="1322.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Stress test</text>
+<text x="1322.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Modality removal</text>
+<text x="1322.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Parameter shift</text>
+<line x1="1431" y1="679" x2="1449" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1454" y="613" width="208" height="132" rx="16" fill="#176363" stroke="#176363" stroke-width="1.5"/>
+<text x="1558.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">OUTPUT</text>
+<text x="1558.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Predictions</text>
+<text x="1558.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Patient and horizon</text>
+<text x="1558.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Point / quantile</text>
+<text x="30" y="792" font-size="13.3" font-weight="400" text-anchor="start" fill="#54738A">Candidate models are alternatives on matched histories; intervals are calibrated on a separate patient role.</text>
+</svg>

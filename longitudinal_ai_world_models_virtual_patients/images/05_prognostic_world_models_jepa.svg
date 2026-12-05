@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#245E9D"/></marker></defs>
+<rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0"/>
+<rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+<rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<text x="30" y="38" font-size="23" font-weight="700" text-anchor="start" fill="#173453">PROGNOSTIC WORLD MODELS AND JEPA-INSPIRED LEARNING</text>
+<text x="30" y="67" font-size="15" font-weight="400" text-anchor="start" fill="#54738A">Past-only context, training-only future targets and decoded horizon forecasts</text>
+<rect x="61" y="118" width="76" height="104" rx="8" fill="#FFFFFF" stroke="#7298B0" stroke-width="2.5"/>
+<line x1="73" y1="136" x2="124" y2="136" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="79" cy="136" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="155" x2="124" y2="155" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="87" cy="155" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="174" x2="124" y2="174" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="95" cy="174" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="193" x2="124" y2="193" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="103" cy="193" r="3" fill="#245E9D" stroke="none"/>
+<text x="153" y="110" font-size="11.5" font-weight="700" text-anchor="start" fill="#53738A">SOURCE CONTEXT</text>
+<text x="153" y="157" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Stage 01 histories</text>
+<text x="153" y="182" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Stage 02 baseline</text>
+<text x="153" y="207" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Simulated future targets</text>
+<text x="358" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Context encoder</text>
+<text x="358" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">GRU masked history</text>
+<text x="358" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Elapsed time</text>
+<text x="358" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">No future tokens</text>
+<text x="690" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Target pathway</text>
+<text x="690" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Online target encoder</text>
+<text x="690" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">EMA target network</text>
+<text x="690" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Stop-gradient</text>
+<text x="1020" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Prediction</text>
+<text x="1020" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Horizon-conditioned P</text>
+<text x="1020" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Latent forecast</text>
+<text x="1020" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Decoded scalar</text>
+<text x="1360" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Evidence</text>
+<text x="1360" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Variance and rank</text>
+<text x="1360" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Held-out target MAE</text>
+<text x="1360" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Regulariser ablation</text>
+<rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="157" y="293" font-size="13.2" font-weight="700" text-anchor="middle" fill="#FFFFFF">LATENT FORECASTING</text>
+<rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+<text x="54" y="344" font-size="16.5" font-weight="700" text-anchor="start" fill="#173453">Analysis focus</text>
+<text x="54" y="389" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Future target is loss only</text>
+<text x="54" y="416" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Inference: history + horizon</text>
+<text x="54" y="443" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Monitor latent collapse</text>
+<text x="54" y="470" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">No causal action input</text>
+<text x="54" y="508" font-size="11.5" font-weight="700" text-anchor="start" fill="#506C7E">Conceptual design</text>
+<rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M304 272 H604 Q616 272 616 284 V305 H292 V284 Q292 272 304 272 Z" fill="#174B70"/>
+<text x="454.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Past-only context</text>
+<line x1="316.0" y1="401" x2="594.0" y2="401" stroke="#506C7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="462.0" y1="334" x2="462.0" y2="429" stroke="#173453" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="462.0" y="333" font-size="11.8" font-weight="700" text-anchor="middle" fill="#173453">origin</text>
+<circle cx="333.0" cy="351" r="4" fill="#174B70" stroke="none"/>
+<line x1="337.0" y1="351" x2="346.0" y2="351" stroke="#245E9D" stroke-width="1.2" marker-end="url(#arrow)"/>
+<circle cx="350.0" cy="351" r="4" fill="#176363" stroke="none"/>
+<line x1="350.0" y1="356" x2="350.0" y2="400" stroke="#D9E6EF" stroke-width="1"/>
+<circle cx="375.0" cy="373" r="4" fill="#174B70" stroke="none"/>
+<line x1="379.0" y1="373" x2="386.0" y2="373" stroke="#245E9D" stroke-width="1.2" marker-end="url(#arrow)"/>
+<circle cx="390.0" cy="373" r="4" fill="#176363" stroke="none"/>
+<line x1="390.0" y1="378" x2="390.0" y2="400" stroke="#D9E6EF" stroke-width="1"/>
+<circle cx="414.0" cy="351" r="4" fill="#174B70" stroke="none"/>
+<line x1="418.0" y1="351" x2="434.0" y2="351" stroke="#245E9D" stroke-width="1.2" marker-end="url(#arrow)"/>
+<circle cx="438.0" cy="351" r="4" fill="#176363" stroke="none"/>
+<line x1="438.0" y1="356" x2="438.0" y2="400" stroke="#D9E6EF" stroke-width="1"/>
+<circle cx="445.0" cy="373" r="4" fill="#174B70" stroke="none"/>
+<line x1="449.0" y1="373" x2="490.0" y2="373" stroke="#245E9D" stroke-width="1.2" marker-end="url(#arrow)"/>
+<circle cx="494.0" cy="373" r="4" fill="#E87929" stroke="none"/>
+<line x1="494.0" y1="378" x2="494.0" y2="400" stroke="#D9E6EF" stroke-width="1"/>
+<text x="378.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Eligible releases</text>
+<text x="530.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#E87929">Late release</text>
+<text x="454.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Available values and masks</text>
+<text x="454.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Forecast origin boundary</text>
+<rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M642 272 H942 Q954 272 954 284 V305 H630 V284 Q630 272 642 272 Z" fill="#174B70"/>
+<text x="792.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Training target path</text>
+<rect x="640.0" y="333" width="90.0" height="34" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="685.0" y="354.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Context</text>
+<rect x="748.0" y="333" width="90.0" height="34" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="793.0" y="354.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Predictor</text>
+<rect x="855.0" y="333" width="88.0" height="34" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="899.0" y="354.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Readout</text>
+<line x1="730.0" y1="350" x2="748.0" y2="350" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="838.0" y1="350" x2="855.0" y2="350" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="640.0" y="395" width="105.0" height="34" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="692.5" y="416.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Future target</text>
+<rect x="769.0" y="395" width="110.0" height="34" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="824.0" y="416.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">EMA encoder</text>
+<line x1="745.0" y1="412" x2="769.0" y2="412" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="824.0" y1="394" x2="793.0" y2="368" stroke="#E87929" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="906.0" y="414" font-size="11.8" font-weight="400" text-anchor="middle" fill="#E87929">Loss only</text>
+<text x="792.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">EMA / stop-gradient</text>
+<text x="792.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Loss on eligible targets</text>
+<rect x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M980 272 H1280 Q1292 272 1292 284 V305 H968 V284 Q968 272 980 272 Z" fill="#174B70"/>
+<text x="1130.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Decoded horizon output</text>
+<line x1="992.0" y1="401" x2="1270.0" y2="401" stroke="#506C7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="1138.0" y1="334" x2="1138.0" y2="429" stroke="#173453" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1138.0" y="333" font-size="11.8" font-weight="700" text-anchor="middle" fill="#173453">origin</text>
+<polyline points="1000.0,388 1033.0,374 1070.0,381 1113.0,361" stroke="#174B70" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1113.0" cy="361" r="4" fill="#174B70" stroke="none"/>
+<line x1="1138.0" y1="359" x2="1173.0" y2="351" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1173.0" cy="351" r="4" fill="#176363" stroke="none"/>
+<line x1="1138.0" y1="359" x2="1213.0" y2="364" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1213.0" cy="364" r="4" fill="#176363" stroke="none"/>
+<line x1="1138.0" y1="359" x2="1248.0" y2="377" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1248.0" cy="377" r="4" fill="#176363" stroke="none"/>
+<text x="1052.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Observed history</text>
+<text x="1217.0" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Future queries</text>
+<text x="1130.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Predicted latent state</text>
+<text x="1130.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Readout in target units</text>
+<rect x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M1318 272 H1650 Q1662 272 1662 284 V305 H1306 V284 Q1306 272 1318 272 Z" fill="#174B70"/>
+<text x="1484.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Collapse diagnostics</text>
+<rect x="1353.2469135802469" y="335" width="28.567901234567902" height="85" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<rect x="1400.4938271604938" y="350" width="28.567901234567902" height="70" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<rect x="1447.7407407407406" y="368" width="28.567901234567902" height="52" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<rect x="1494.9876543209875" y="383" width="28.567901234567902" height="37" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<rect x="1542.2345679012346" y="396" width="28.567901234567902" height="24" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<rect x="1589.4814814814815" y="407" width="28.567901234567902" height="13" rx="2" fill="#174B70" stroke="none" stroke-width="0"/>
+<line x1="1334.567901234568" y1="421" x2="1636.7283950617284" y2="421" stroke="#506C7E" stroke-width="1.3"/>
+<text x="1484.0" y="436" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Schematic spectrum / ordered scores</text>
+<text x="1484.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Variance and effective rank</text>
+<text x="1484.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Compare regulariser ablation</text>
+<rect x="301" y="540" width="1064" height="25" rx="13" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+<circle cx="324" cy="552.5" r="9" fill="#23749A" stroke="none"/>
+<text x="324" y="557" font-size="12" font-weight="700" text-anchor="middle" fill="white">i</text>
+<text x="342" y="557" font-size="12.1" font-weight="700" text-anchor="start" fill="#173453">Schematic scientific design; no experimental results or clinical validation are represented.</text>
+<rect x="38" y="613" width="208" height="132" rx="16" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="142.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">INPUT</text>
+<text x="142.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Past context</text>
+<text x="142.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">State arrays</text>
+<text x="142.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Known horizons</text>
+<line x1="251" y1="679" x2="269" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="274" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="378.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">01</text>
+<text x="378.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Encode history</text>
+<text x="378.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Masked GRU</text>
+<text x="378.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Context z</text>
+<line x1="487" y1="679" x2="505" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="510" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="614.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">02</text>
+<text x="614.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Predict latent</text>
+<text x="614.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Horizon condition</text>
+<text x="614.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">No future input</text>
+<line x1="723" y1="679" x2="741" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="746" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="850.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">03</text>
+<text x="850.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Train loss</text>
+<text x="850.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">EMA target</text>
+<text x="850.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Masked latent MSE</text>
+<line x1="959" y1="679" x2="977" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="982" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1086.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">04</text>
+<text x="1086.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Regularise</text>
+<text x="1086.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Variance / covariance</text>
+<text x="1086.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Readout loss</text>
+<line x1="1195" y1="679" x2="1213" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1218" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1322.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">05</text>
+<text x="1322.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Compare</text>
+<text x="1322.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Decoded MAE</text>
+<text x="1322.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Rank diagnostics</text>
+<line x1="1431" y1="679" x2="1449" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1454" y="613" width="208" height="132" rx="16" fill="#176363" stroke="#176363" stroke-width="1.5"/>
+<text x="1558.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">OUTPUT</text>
+<text x="1558.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">World forecasts</text>
+<text x="1558.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Aligned keys</text>
+<text x="1558.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Latent diagnostics</text>
+<text x="30" y="792" font-size="13.3" font-weight="400" text-anchor="start" fill="#54738A">Future reference values enter only the training loss and evaluation, not the inference graph.</text>
+</svg>

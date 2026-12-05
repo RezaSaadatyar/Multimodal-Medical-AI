@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#245E9D"/></marker></defs>
+<rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0"/>
+<rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+<rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<text x="30" y="38" font-size="23" font-weight="700" text-anchor="start" fill="#173453">CONTINUOUS-TIME DYNAMICS AND NEURAL ODES</text>
+<text x="30" y="67" font-size="15" font-weight="400" text-anchor="start" fill="#54738A">Known linear system, forward Kalman state estimation and differentiable numerical integration</text>
+<rect x="61" y="118" width="76" height="104" rx="8" fill="#FFFFFF" stroke="#7298B0" stroke-width="2.5"/>
+<line x1="73" y1="136" x2="124" y2="136" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="79" cy="136" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="155" x2="124" y2="155" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="87" cy="155" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="174" x2="124" y2="174" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="95" cy="174" r="3" fill="#245E9D" stroke="none"/>
+<line x1="73" y1="193" x2="124" y2="193" stroke="#7298B0" stroke-width="1.5"/>
+<circle cx="103" cy="193" r="3" fill="#245E9D" stroke="none"/>
+<text x="153" y="110" font-size="11.5" font-weight="700" text-anchor="start" fill="#53738A">SOURCE CONTEXT</text>
+<text x="153" y="157" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Known 2D dynamics</text>
+<text x="153" y="182" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Noisy observations</text>
+<text x="153" y="207" font-size="13" font-weight="400" text-anchor="start" fill="#173453">Independent experiment</text>
+<text x="358" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Transition</text>
+<text x="358" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Matrix exponential</text>
+<text x="358" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Irregular elapsed time</text>
+<text x="358" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Known A matrix</text>
+<text x="690" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Measurement</text>
+<text x="690" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Observed channels</text>
+<text x="690" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Gaussian noise</text>
+<text x="690" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Explicit mask</text>
+<text x="1020" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Learned field</text>
+<text x="1020" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">GRU initial state</text>
+<text x="1020" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Neural ODE</text>
+<text x="1020" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">RK4 substeps</text>
+<text x="1360" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#173453">Verification</text>
+<text x="1360" y="148" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Known reference</text>
+<text x="1360" y="174" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Covariance PSD</text>
+<text x="1360" y="200" font-size="13.5" font-weight="400" text-anchor="start" fill="#506C7E">Solver sensitivity</text>
+<rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="157" y="293" font-size="13.2" font-weight="700" text-anchor="middle" fill="#FFFFFF">DYNAMIC SYSTEM</text>
+<rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+<text x="54" y="344" font-size="16.5" font-weight="700" text-anchor="start" fill="#173453">Analysis focus</text>
+<text x="54" y="389" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Estimate past state</text>
+<text x="54" y="416" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Forecast known queries</text>
+<text x="54" y="443" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">Separate filter and truth</text>
+<text x="54" y="470" font-size="13.1" font-weight="400" text-anchor="start" fill="#506C7E">No clinical physiology</text>
+<text x="54" y="508" font-size="11.5" font-weight="700" text-anchor="start" fill="#506C7E">Conceptual design</text>
+<rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M304 272 H604 Q616 272 616 284 V305 H292 V284 Q292 272 304 272 Z" fill="#174B70"/>
+<text x="454.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">State transition</text>
+<rect x="310.0" y="360" width="81.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="350.5" y="381.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">State z</text>
+<rect x="412.0" y="360" width="83.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="453.5" y="381.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">F(Δt)</text>
+<rect x="518.0" y="360" width="82.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="559.0" y="381.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Next z</text>
+<line x1="391.0" y1="377" x2="412.0" y2="377" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="495.0" y1="377" x2="518.0" y2="377" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="454.0" y="421" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Matrix exponential transition</text>
+<text x="454.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">z evolves under A</text>
+<text x="454.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Elapsed interval controls F</text>
+<rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M642 272 H942 Q954 272 954 284 V305 H630 V284 Q630 272 642 272 Z" fill="#174B70"/>
+<text x="792.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Kalman update</text>
+<rect x="640.0" y="346" width="91.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="685.5" y="367.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Prior state</text>
+<rect x="747.0" y="346" width="91.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="792.5" y="367.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Update</text>
+<rect x="853.0" y="346" width="91.0" height="35" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="898.5" y="367.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Posterior</text>
+<line x1="731.0" y1="363" x2="747.0" y2="363" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="838.0" y1="363" x2="853.0" y2="363" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="747.0" y="403" width="91.0" height="33" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
+<text x="792.5" y="423.5" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Observation</text>
+<line x1="792.0" y1="403" x2="792.0" y2="382" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="792.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Predict and update</text>
+<text x="792.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Observed channels only</text>
+<rect x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M980 272 H1280 Q1292 272 1292 284 V305 H968 V284 Q968 272 980 272 Z" fill="#174B70"/>
+<text x="1130.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Differentiable solver</text>
+<line x1="990.0" y1="421" x2="1269.0" y2="421" stroke="#506C7E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="990.0" y1="421" x2="990.0" y2="336" stroke="#506C7E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="990.0,413 1038.0,393 1085.0,375 1142.0,361 1195.0,350 1258.0,344" stroke="#176363" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="990.0,413 1057.0,386 1123.0,365 1190.0,348 1258.0,335" stroke="#E87929" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="1155.0" y="434" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Coarse vs fine steps</text>
+<text x="1130.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Euler / RK4 alternatives</text>
+<text x="1130.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Gradients through steps</text>
+<rect x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M1318 272 H1650 Q1662 272 1662 284 V305 H1306 V284 Q1306 272 1318 272 Z" fill="#174B70"/>
+<text x="1484.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Future query forecast</text>
+<line x1="1332.3703703703704" y1="401" x2="1637.8271604938273" y2="401" stroke="#506C7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="1492.79012345679" y1="334" x2="1492.79012345679" y2="429" stroke="#173453" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1492.79012345679" y="333" font-size="11.8" font-weight="700" text-anchor="middle" fill="#173453">origin</text>
+<polyline points="1341.1604938271605,388 1377.4197530864199,374 1418.0740740740741,381 1465.320987654321,361" stroke="#174B70" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1465.320987654321" cy="361" r="4" fill="#174B70" stroke="none"/>
+<line x1="1492.79012345679" y1="359" x2="1531.2469135802469" y2="351" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1531.2469135802469" cy="351" r="4" fill="#176363" stroke="none"/>
+<line x1="1492.79012345679" y1="359" x2="1575.1975308641975" y2="364" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1575.1975308641975" cy="364" r="4" fill="#176363" stroke="none"/>
+<line x1="1492.79012345679" y1="359" x2="1613.6543209876543" y2="377" stroke="#245E9D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1613.6543209876543" cy="377" r="4" fill="#176363" stroke="none"/>
+<text x="1398.2962962962963" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Observed history</text>
+<text x="1579.5925925925926" y="420" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Future queries</text>
+<text x="1484.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Known simulated queries</text>
+<text x="1484.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Do not use future values</text>
+<rect x="301" y="540" width="1064" height="25" rx="13" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+<circle cx="324" cy="552.5" r="9" fill="#23749A" stroke="none"/>
+<text x="324" y="557" font-size="12" font-weight="700" text-anchor="middle" fill="white">i</text>
+<text x="342" y="557" font-size="12.1" font-weight="700" text-anchor="start" fill="#173453">Schematic scientific design; no experimental results or clinical validation are represented.</text>
+<rect x="38" y="613" width="208" height="132" rx="16" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="142.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">INPUT</text>
+<text x="142.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Observations</text>
+<text x="142.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Times, masks, noise</text>
+<text x="142.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Known simulator</text>
+<line x1="251" y1="679" x2="269" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="274" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="378.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">01</text>
+<text x="378.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Analytic F</text>
+<text x="378.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">exp(A Δt)</text>
+<text x="378.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Known mechanism</text>
+<line x1="487" y1="679" x2="505" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="510" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="614.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">02</text>
+<text x="614.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Filter</text>
+<text x="614.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Innovation and gain</text>
+<text x="614.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Forward updates</text>
+<line x1="723" y1="679" x2="741" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="746" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="850.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">03</text>
+<text x="850.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Initialise ODE</text>
+<text x="850.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">GRU past context</text>
+<text x="850.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Latent state</text>
+<line x1="959" y1="679" x2="977" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="982" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1086.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">04</text>
+<text x="1086.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Integrate</text>
+<text x="1086.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Differentiable RK4</text>
+<text x="1086.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Query times</text>
+<line x1="1195" y1="679" x2="1213" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1218" y="613" width="208" height="132" rx="16" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+<text x="1322.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#506C7E">05</text>
+<text x="1322.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#173453">Compare</text>
+<text x="1322.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Reference error</text>
+<text x="1322.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Step sensitivity</text>
+<line x1="1431" y1="679" x2="1449" y2="679" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1454" y="613" width="208" height="132" rx="16" fill="#176363" stroke="#176363" stroke-width="1.5"/>
+<text x="1558.0" y="636" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DBF2EF">OUTPUT</text>
+<text x="1558.0" y="662" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Trajectories</text>
+<text x="1558.0" y="685" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Latent and filtered</text>
+<text x="1558.0" y="706" font-size="12.1" font-weight="400" text-anchor="middle" fill="#DBF2EF">Diagnostics</text>
+<text x="30" y="792" font-size="13.3" font-weight="400" text-anchor="start" fill="#54738A">The known-system reference and solver comparisons do not establish identifiable clinical latent physiology.</text>
+</svg>
