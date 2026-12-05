@@ -1,0 +1,9 @@
+# MMAI06 study-specific dependencies; install missing compatible packages only.
+# Use the existing root requirements and Colab Torch/CUDA stack.
+anndata>=0.10,<0.13
+scanpy>=1.10,<1.12
+umap-learn>=0.5,<0.6
+h5py>=3.10
+pyarrow>=14
+# Optional measured Census branch only (install separately after checking the release):
+# cellxgene-census

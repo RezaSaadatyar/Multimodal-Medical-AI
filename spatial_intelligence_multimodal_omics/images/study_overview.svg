@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+<title id="title">SPATIAL INTELLIGENCE &amp; MULTIMODAL OMICS</title>
+<desc id="desc">Seven scientific stages | Molecular measurements, spatial learning and qualified estimates. Conceptual scientific workflow; no measured results shown.</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/></marker><style>text {font-family:DejaVu Sans, Arial, sans-serif;font-weight:400;}.figure-title{font-size:23px;font-weight:700;fill:#173453;}.subtitle{font-size:15px;font-weight:400;fill:#54738A;}.source-heading{font-size:11.5px;font-weight:700;fill:#53738A;}.source-label{font-size:13px;font-weight:400;fill:#173453;}.context-heading{font-size:15px;font-weight:700;fill:#173453;}.context-body{font-size:13.5px;font-weight:400;fill:#506C7E;}.section-label{font-size:13.2px;font-weight:700;fill:#FFFFFF;}.focus-heading{font-size:16.5px;font-weight:700;fill:#173453;}.focus-body{font-size:13.1px;font-weight:400;fill:#506C7E;}.qualification{font-size:11.5px;font-weight:700;fill:#506C7E;}.card-heading{font-size:13.5px;font-weight:700;fill:#FFFFFF;}.card-body{font-size:12.1px;font-weight:400;fill:#506C7E;}.chart-label{font-size:11.8px;font-weight:400;fill:#506C7E;}.scientific-note{font-size:12.1px;font-weight:700;fill:#173453;}.workflow-id{font-size:12.5px;font-weight:700;fill:#506C7E;}.workflow-heading{font-size:15px;font-weight:700;fill:#173453;}.workflow-body{font-size:12.1px;font-weight:400;fill:#506C7E;}.terminal-id{font-size:12.5px;font-weight:700;fill:#DBF2EF;}.terminal-heading{font-size:15px;font-weight:700;fill:#FFFFFF;}.terminal-body{font-size:12.1px;font-weight:400;fill:#DBF2EF;}.footer{font-size:13.3px;font-weight:400;fill:#54738A;}</style></defs>
+<rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="1.5"/>
+<g id="band-0-header">
+<text x="30" y="38" class="figure-title" text-anchor="start">SPATIAL INTELLIGENCE &amp; MULTIMODAL OMICS</text>
+<text x="30" y="67" class="subtitle" text-anchor="start">Seven scientific stages | Molecular measurements, spatial learning and qualified estimates</text>
+</g>
+<g id="band-1-context">
+<rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<g id="source">
+<rect x="48" y="118" width="83" height="99" rx="10" fill="#D9E7F1" stroke="#7298B0" stroke-width="2.5"/>
+<circle cx="64" cy="137" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="64" cy="165" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="64" cy="193" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="137" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="165" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="193" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="137" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="165" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="193" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="153" y="110" class="source-heading" text-anchor="start">ASSAY AND TISSUE</text>
+<text x="153" y="157" class="source-label" text-anchor="start">Measured or simulated</text>
+<text x="153" y="182" class="source-label" text-anchor="start">Independent donor IDs</text>
+<text x="153" y="207" class="source-label" text-anchor="start">Matched regions only</text>
+</g>
+<g id="context-1">
+<text x="358" y="115" class="context-heading" text-anchor="start">Molecular data</text>
+<text x="358" y="148" class="context-body" text-anchor="start">DNA, RNA and protein</text>
+<text x="358" y="174" class="context-body" text-anchor="start">Counts and assay scales</text>
+<text x="358" y="200" class="context-body" text-anchor="start">Sparse representations</text>
+</g>
+<g id="context-2">
+<text x="690" y="115" class="context-heading" text-anchor="start">Spatial pairing</text>
+<text x="690" y="148" class="context-body" text-anchor="start">H&amp;E and assay keys</text>
+<text x="690" y="174" class="context-body" text-anchor="start">Pixel and physical frames</text>
+<text x="690" y="200" class="context-body" text-anchor="start">No invented pairs</text>
+</g>
+<g id="context-3">
+<text x="1020" y="115" class="context-heading" text-anchor="start">Learning and inference</text>
+<text x="1020" y="148" class="context-body" text-anchor="start">Gene tokens, graphs, fusion</text>
+<text x="1020" y="174" class="context-body" text-anchor="start">Conditional estimation</text>
+<text x="1020" y="200" class="context-body" text-anchor="start">PyTorch teaching models</text>
+</g>
+<g id="context-4">
+<text x="1360" y="115" class="context-heading" text-anchor="start">Evaluation</text>
+<text x="1360" y="148" class="context-body" text-anchor="start">Donor-held-out tasks</text>
+<text x="1360" y="174" class="context-body" text-anchor="start">Separate measurement states</text>
+<text x="1360" y="200" class="context-body" text-anchor="start">No clinical claims</text>
+</g>
+</g>
+<g id="band-2-analysis">
+<rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+<g id="analysis-focus">
+<rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="157" y="293" class="section-label" text-anchor="middle">STUDY DESIGN</text>
+<rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+<text x="54" y="344" class="focus-heading" text-anchor="start">Scientific scope</text>
+<text x="54" y="389" class="focus-body" text-anchor="start">Assay and tissue hierarchy</text>
+<text x="54" y="416" class="focus-body" text-anchor="start">Molecular representation</text>
+<text x="54" y="443" class="focus-body" text-anchor="start">Spatial organisation</text>
+<text x="54" y="470" class="focus-body" text-anchor="start">Prediction vs measurement</text>
+<text x="54" y="508" class="qualification" text-anchor="start">Independent task branches</text>
+</g>
+<g id="panel-1">
+<rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M292 305 V284 Q292 272 304 272 H604 Q616 272 616 284 V305 Z" fill="#174B70"/>
+<text x="454.0" y="294" class="card-heading" text-anchor="middle">Molecular representation</text>
+<rect x="377.0" y="342" width="21" height="16" rx="2" fill="#EAF3FA" stroke="#7298B0" stroke-width="0.6"/><rect x="402.0" y="342" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="427.0" y="342" width="21" height="16" rx="2" fill="#EAF3FA" stroke="#7298B0" stroke-width="0.6"/><rect x="452.0" y="342" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="477.0" y="342" width="21" height="16" rx="2" fill="#EAF3FA" stroke="#7298B0" stroke-width="0.6"/><rect x="502.0" y="342" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="377.0" y="362" width="21" height="16" rx="2" fill="#176363" stroke="#7298B0" stroke-width="0.6"/><rect x="402.0" y="362" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="427.0" y="362" width="21" height="16" rx="2" fill="#B6CFDE" stroke="#7298B0" stroke-width="0.6"/><rect x="452.0" y="362" width="21" height="16" rx="2" fill="#EAF3FA" stroke="#7298B0" stroke-width="0.6"/><rect x="477.0" y="362" width="21" height="16" rx="2" fill="#176363" stroke="#7298B0" stroke-width="0.6"/><rect x="502.0" y="362" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="377.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="402.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="427.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="452.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="477.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="502.0" y="382" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="377.0" y="402" width="21" height="16" rx="2" fill="#B6CFDE" stroke="#7298B0" stroke-width="0.6"/><rect x="402.0" y="402" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><rect x="427.0" y="402" width="21" height="16" rx="2" fill="#176363" stroke="#7298B0" stroke-width="0.6"/><rect x="452.0" y="402" width="21" height="16" rx="2" fill="#EAF3FA" stroke="#7298B0" stroke-width="0.6"/><rect x="477.0" y="402" width="21" height="16" rx="2" fill="#B6CFDE" stroke="#7298B0" stroke-width="0.6"/><rect x="502.0" y="402" width="21" height="16" rx="2" fill="#236CDE" stroke="#7298B0" stroke-width="0.6"/><text x="454.0" y="334" class="chart-label" text-anchor="middle">Gene feature IDs</text><text x="454.0" y="436" class="chart-label" text-anchor="middle">Observation rows</text>
+<text x="454.0" y="482" class="card-body" text-anchor="middle">Sparse counts and gene IDs</text>
+<text x="454.0" y="504" class="card-body" text-anchor="middle">Train-only transformations</text>
+</g>
+<g id="panel-2">
+<rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M630 305 V284 Q630 272 642 272 H942 Q954 272 954 284 V305 Z" fill="#174B70"/>
+<text x="792.0" y="294" class="card-heading" text-anchor="middle">Spatial image–omics</text>
+<rect x="664" y="345" width="94" height="32" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="711.0" y="365.0" class="chart-label" text-anchor="middle">Image</text><rect x="664" y="398" width="94" height="32" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="711.0" y="418.0" class="chart-label" text-anchor="middle">Assay</text><rect x="832" y="345" width="88" height="32" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="876.0" y="365.0" class="chart-label" text-anchor="middle">Vector u</text><rect x="832" y="398" width="88" height="32" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="876.0" y="418.0" class="chart-label" text-anchor="middle">Vector v</text><path d="M764 361 L825 361" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/><path d="M764 414 L825 414" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/><path d="M876 379 L876 395" stroke="#7298B0" stroke-width="2" stroke-linecap="round" fill="none"/><text x="792.0" y="448" class="chart-label" text-anchor="middle">Paired by explicit key</text>
+<text x="792.0" y="482" class="card-body" text-anchor="middle">Match specimen and spot keys</text>
+<text x="792.0" y="504" class="card-body" text-anchor="middle">Verify physical coordinates</text>
+</g>
+<g id="panel-3">
+<rect x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M968 305 V284 Q968 272 980 272 H1280 Q1292 272 1292 284 V305 Z" fill="#174B70"/>
+<text x="1130.0" y="294" class="card-heading" text-anchor="middle">Tissue organisation</text>
+<path d="M1056.0 361 L1105.0 341" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1056.0 361 L1068.0 415" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1105.0 341 L1160.0 359" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1105.0 341 L1123.0 420" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1160.0 359 L1200.0 343" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1160.0 359 L1123.0 420" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1160.0 359 L1178.0 413" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1200.0 343 L1211.0 391" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1068.0 415 L1123.0 420" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1123.0 420 L1178.0 413" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1178.0 413 L1211.0 391" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="1056.0" cy="361" r="10" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1105.0" cy="341" r="10" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1160.0" cy="359" r="10" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1200.0" cy="343" r="10" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1068.0" cy="415" r="10" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1123.0" cy="420" r="10" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1178.0" cy="413" r="10" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="1211.0" cy="391" r="10" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><text x="1130.0" y="445" class="chart-label" text-anchor="middle">Physical adjacency (schematic)</text>
+<text x="1130.0" y="482" class="card-body" text-anchor="middle">Graph adjacency and fusion</text>
+<text x="1130.0" y="504" class="card-body" text-anchor="middle">Compare non-spatial controls</text>
+</g>
+<g id="panel-4">
+<rect x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M1306 305 V284 Q1306 272 1318 272 H1650 Q1662 272 1662 284 V305 Z" fill="#174B70"/>
+<text x="1484.0" y="294" class="card-heading" text-anchor="middle">Virtual omics and evidence</text>
+<path d="M1355 430 L1615 430" stroke="#7298B0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1355 343 L1355 430" stroke="#7298B0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1380.0 350 L1380.0 394" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1374.0 350 L1386.0 350" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1374.0 394 L1386.0 394" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1380.0" cy="372" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1434.25 363 L1434.25 407" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1428.25 363 L1440.25 363" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1428.25 407 L1440.25 407" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1434.25" cy="385" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1488.5 376 L1488.5 420" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1482.5 376 L1494.5 376" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1482.5 420 L1494.5 420" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1488.5" cy="398" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1542.75 350 L1542.75 394" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1536.75 350 L1548.75 350" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1536.75 394 L1548.75 394" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1542.75" cy="372" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1597.0 363 L1597.0 407" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1591.0 363 L1603.0 363" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1591.0 407 L1603.0 407" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1597.0" cy="385" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><text x="1484.0" y="448" class="chart-label" text-anchor="middle">Schematic intervals; no results</text>
+<text x="1484.0" y="482" class="card-body" text-anchor="middle">Predict from available inputs</text>
+<text x="1484.0" y="504" class="card-body" text-anchor="middle">Preserve uncertainty and state</text>
+</g>
+<rect x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+<circle cx="324" cy="552" r="9" fill="#23749A" stroke="#23749A" stroke-width="1.5"/>
+<text x="324" y="556" text-anchor="middle" font-size="12" font-weight="700" fill="white">i</text>
+<text x="342" y="556" class="scientific-note" text-anchor="start">Conceptual method illustration. Numerical results require execution; all schematic marks are illustrative.</text>
+</g>
+<g id="band-3-workflow">
+<rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<g id="workflow-node-0">
+<rect x="38.0" y="613" width="208.0" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+<text x="142.0" y="636" class="terminal-id" text-anchor="middle">INPUT</text>
+<text x="142.0" y="662" class="terminal-heading" text-anchor="middle">Assays / images</text>
+<text x="142.0" y="691" class="terminal-body" text-anchor="middle">Measured or simulated</text>
+</g>
+<path d="M252.0 679 L266.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-1">
+<rect x="274.0" y="613" width="208.0" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="378.0" y="636" class="workflow-id" text-anchor="middle">01</text>
+<text x="378.0" y="662" class="workflow-heading" text-anchor="middle">Foundation</text>
+<text x="378.0" y="691" class="workflow-body" text-anchor="middle">Schema and QC</text>
+</g>
+<path d="M488.0 679 L502.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-2">
+<rect x="510.0" y="613" width="208.0" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="614.0" y="636" class="workflow-id" text-anchor="middle">02</text>
+<text x="614.0" y="662" class="workflow-heading" text-anchor="middle">Represent</text>
+<text x="614.0" y="691" class="workflow-body" text-anchor="middle">Cell embeddings</text>
+</g>
+<path d="M724.0 679 L738.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-3">
+<rect x="746.0" y="613" width="208.0" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="850.0" y="636" class="workflow-id" text-anchor="middle">03</text>
+<text x="850.0" y="662" class="workflow-heading" text-anchor="middle">Align</text>
+<text x="850.0" y="691" class="workflow-body" text-anchor="middle">Spatial pairs</text>
+</g>
+<path d="M960.0 679 L974.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-4">
+<rect x="982.0" y="613" width="208.0" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="1086.0" y="636" class="workflow-id" text-anchor="middle">04</text>
+<text x="1086.0" y="662" class="workflow-heading" text-anchor="middle">Model</text>
+<text x="1086.0" y="691" class="workflow-body" text-anchor="middle">Graphs or prediction</text>
+</g>
+<path d="M1196.0 679 L1210.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-5">
+<rect x="1218.0" y="613" width="208.0" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="1322.0" y="636" class="workflow-id" text-anchor="middle">05</text>
+<text x="1322.0" y="662" class="workflow-heading" text-anchor="middle">Evaluate</text>
+<text x="1322.0" y="691" class="workflow-body" text-anchor="middle">Donor reliability</text>
+</g>
+<path d="M1432.0 679 L1446.0 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-6">
+<rect x="1454.0" y="613" width="208.0" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+<text x="1558.0" y="636" class="terminal-id" text-anchor="middle">OUTPUT</text>
+<text x="1558.0" y="662" class="terminal-heading" text-anchor="middle">Qualified export</text>
+<text x="1558.0" y="691" class="terminal-body" text-anchor="middle">Reference vs estimate</text>
+</g>
+</g>
+<g id="band-4-summary">
+<text x="30" y="792" class="footer" text-anchor="start">Learning sequence is conceptual; independent branches retain their own compatible data and evaluation.</text>
+</g>
+</svg>

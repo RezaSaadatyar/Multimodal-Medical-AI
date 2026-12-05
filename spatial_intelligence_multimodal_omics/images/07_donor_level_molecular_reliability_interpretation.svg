@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+<title id="title">DONOR-LEVEL EVALUATION, MOLECULAR RELIABILITY AND BIOLOGICAL INTERPRETATION</title>
+<desc id="desc">Saved evidence | Separate task metrics, donor uncertainty and qualified molecular export. Conceptual scientific workflow; no measured results shown.</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/></marker><style>text {font-family:DejaVu Sans, Arial, sans-serif;font-weight:400;}.figure-title{font-size:23px;font-weight:700;fill:#173453;}.subtitle{font-size:15px;font-weight:400;fill:#54738A;}.source-heading{font-size:11.5px;font-weight:700;fill:#53738A;}.source-label{font-size:13px;font-weight:400;fill:#173453;}.context-heading{font-size:15px;font-weight:700;fill:#173453;}.context-body{font-size:13.5px;font-weight:400;fill:#506C7E;}.section-label{font-size:13.2px;font-weight:700;fill:#FFFFFF;}.focus-heading{font-size:16.5px;font-weight:700;fill:#173453;}.focus-body{font-size:13.1px;font-weight:400;fill:#506C7E;}.qualification{font-size:11.5px;font-weight:700;fill:#506C7E;}.card-heading{font-size:13.5px;font-weight:700;fill:#FFFFFF;}.card-body{font-size:12.1px;font-weight:400;fill:#506C7E;}.chart-label{font-size:11.8px;font-weight:400;fill:#506C7E;}.scientific-note{font-size:12.1px;font-weight:700;fill:#173453;}.workflow-id{font-size:12.5px;font-weight:700;fill:#506C7E;}.workflow-heading{font-size:15px;font-weight:700;fill:#173453;}.workflow-body{font-size:12.1px;font-weight:400;fill:#506C7E;}.terminal-id{font-size:12.5px;font-weight:700;fill:#DBF2EF;}.terminal-heading{font-size:15px;font-weight:700;fill:#FFFFFF;}.terminal-body{font-size:12.1px;font-weight:400;fill:#DBF2EF;}.footer{font-size:13.3px;font-weight:400;fill:#54738A;}</style></defs>
+<rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="1.5"/>
+<g id="band-0-header">
+<text x="30" y="38" class="figure-title" text-anchor="start">DONOR-LEVEL EVALUATION, MOLECULAR RELIABILITY AND BIOLOGICAL INTERPRETATION</text>
+<text x="30" y="67" class="subtitle" text-anchor="start">Saved evidence | Separate task metrics, donor uncertainty and qualified molecular export</text>
+</g>
+<g id="band-1-context">
+<rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<g id="source">
+<rect x="48" y="118" width="83" height="99" rx="10" fill="#D9E7F1" stroke="#7298B0" stroke-width="2.5"/>
+<circle cx="64" cy="137" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="64" cy="165" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="64" cy="193" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="137" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="165" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="87" cy="193" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="137" r="6" fill="#176363" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="165" r="6" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="110" cy="193" r="6" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="153" y="110" class="source-heading" text-anchor="start">SAVED EVIDENCE</text>
+<text x="153" y="157" class="source-label" text-anchor="start">Stages 03 to 06</text>
+<text x="153" y="182" class="source-label" text-anchor="start">Explicit task and split</text>
+<text x="153" y="207" class="source-label" text-anchor="start">Reference / estimate states</text>
+</g>
+<g id="context-1">
+<text x="358" y="115" class="context-heading" text-anchor="start">Independent units</text>
+<text x="358" y="148" class="context-body" text-anchor="start">Donors, not spot rows</text>
+<text x="358" y="174" class="context-body" text-anchor="start">Gene-specific errors</text>
+<text x="358" y="200" class="context-body" text-anchor="start">Paired donor bootstrap</text>
+</g>
+<g id="context-2">
+<text x="690" y="115" class="context-heading" text-anchor="start">Spatial reliability</text>
+<text x="690" y="148" class="context-body" text-anchor="start">Within-section null</text>
+<text x="690" y="174" class="context-body" text-anchor="start">Batch and module summaries</text>
+<text x="690" y="200" class="context-body" text-anchor="start">No causal inference</text>
+</g>
+<g id="context-3">
+<text x="1020" y="115" class="context-heading" text-anchor="start">Uncertainty</text>
+<text x="1020" y="148" class="context-body" text-anchor="start">Joint coverage and width</text>
+<text x="1020" y="174" class="context-body" text-anchor="start">Retained-case error</text>
+<text x="1020" y="200" class="context-body" text-anchor="start">No Test selection</text>
+</g>
+<g id="context-4">
+<text x="1360" y="115" class="context-heading" text-anchor="start">Qualified export</text>
+<text x="1360" y="148" class="context-body" text-anchor="start">Exact source and keys</text>
+<text x="1360" y="174" class="context-body" text-anchor="start">Assay / unit / state</text>
+<text x="1360" y="200" class="context-body" text-anchor="start">Bounded structured query</text>
+</g>
+</g>
+<g id="band-2-analysis">
+<rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+<g id="analysis-focus">
+<rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+<text x="157" y="293" class="section-label" text-anchor="middle">RELIABILITY</text>
+<rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+<text x="54" y="344" class="focus-heading" text-anchor="start">Analysis focus</text>
+<text x="54" y="389" class="focus-body" text-anchor="start">Donor-balanced evidence</text>
+<text x="54" y="416" class="focus-body" text-anchor="start">Separate task scales</text>
+<text x="54" y="443" class="focus-body" text-anchor="start">Known-reference checks</text>
+<text x="54" y="470" class="focus-body" text-anchor="start">Provenance-aware retrieval</text>
+<text x="54" y="508" class="qualification" text-anchor="start">No new training</text>
+</g>
+<g id="panel-1">
+<rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M292 305 V284 Q292 272 304 272 H604 Q616 272 616 284 V305 Z" fill="#174B70"/>
+<text x="454.0" y="294" class="card-heading" text-anchor="middle">Task-specific scoring</text>
+<rect x="323.0" y="332" width="123.0" height="42" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="384.5" y="357.0" class="chart-label" text-anchor="middle">Train</text><rect x="466.0" y="332" width="123.0" height="42" rx="5" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.5"/><text x="527.5" y="357.0" class="chart-label" text-anchor="middle">Validation</text><rect x="323.0" y="386" width="123.0" height="42" rx="5" fill="#FBE9D9" stroke="#7298B0" stroke-width="1.5"/><text x="384.5" y="411.0" class="chart-label" text-anchor="middle">Calibration</text><rect x="466.0" y="386" width="123.0" height="42" rx="5" fill="#EAF3FA" stroke="#7298B0" stroke-width="1.5"/><text x="527.5" y="411.0" class="chart-label" text-anchor="middle">Test</text><text x="454.0" y="446" class="chart-label" text-anchor="middle">Whole donor groups; not to scale</text>
+<text x="454.0" y="482" class="card-body" text-anchor="middle">Preserve donor denominators</text>
+<text x="454.0" y="504" class="card-body" text-anchor="middle">Never pool unrelated tasks</text>
+</g>
+<g id="panel-2">
+<rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M630 305 V284 Q630 272 642 272 H942 Q954 272 954 284 V305 Z" fill="#174B70"/>
+<text x="792.0" y="294" class="card-heading" text-anchor="middle">Spatial residuals</text>
+<path d="M678.3 365.9 L705.25 354.9" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M678.3 365.9 L684.9 395.6" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M705.25 354.9 L735.5 364.8" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M705.25 354.9 L715.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M735.5 364.8 L757.5 356.0" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M735.5 364.8 L715.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M735.5 364.8 L745.4 394.5" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M757.5 356.0 L763.55 382.4" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M684.9 395.6 L715.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M715.15 398.35 L745.4 394.5" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M745.4 394.5 L763.55 382.4" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="678.3" cy="365.9" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="705.25" cy="354.9" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="735.5" cy="364.8" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="757.5" cy="356.0" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="684.9" cy="395.6" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="715.15" cy="398.35" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="745.4" cy="394.5" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="763.55" cy="382.4" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><path d="M824.3 365.9 L851.25 354.9" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M824.3 365.9 L830.9 395.6" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M851.25 354.9 L881.5 364.8" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M851.25 354.9 L861.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M881.5 364.8 L903.5 356.0" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M881.5 364.8 L861.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M881.5 364.8 L891.4 394.5" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M903.5 356.0 L909.55 382.4" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M830.9 395.6 L861.15 398.35" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M861.15 398.35 L891.4 394.5" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M891.4 394.5 L909.55 382.4" stroke="#7298B0" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="824.3" cy="365.9" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="851.25" cy="354.9" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="881.5" cy="364.8" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="903.5" cy="356.0" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="830.9" cy="395.6" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="861.15" cy="398.35" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="891.4" cy="394.5" r="7" fill="#E87929" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="909.55" cy="382.4" r="7" fill="#236CDE" stroke="#FFFFFF" stroke-width="1.5"/><path d="M775.0 378 L809.0 378" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/><text x="719.0" y="433" class="chart-label" text-anchor="middle">Original</text><text x="865.0" y="433" class="chart-label" text-anchor="middle">Permuted</text>
+<text x="792.0" y="482" class="card-body" text-anchor="middle">Conditional spatial null</text>
+<text x="792.0" y="504" class="card-body" text-anchor="middle">Association, not mechanism</text>
+</g>
+<g id="panel-3">
+<rect x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M968 305 V284 Q968 272 980 272 H1280 Q1292 272 1292 284 V305 Z" fill="#174B70"/>
+<text x="1130.0" y="294" class="card-heading" text-anchor="middle">Molecular reliability</text>
+<path d="M1017 430 L1245 430" stroke="#7298B0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1017 343 L1017 430" stroke="#7298B0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1042.0 350 L1042.0 394" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1036.0 350 L1048.0 350" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1036.0 394 L1048.0 394" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1042.0" cy="372" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1088.25 363 L1088.25 407" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1082.25 363 L1094.25 363" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1082.25 407 L1094.25 407" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1088.25" cy="385" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1134.5 376 L1134.5 420" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1128.5 376 L1140.5 376" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1128.5 420 L1140.5 420" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1134.5" cy="398" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1180.75 350 L1180.75 394" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1174.75 350 L1186.75 350" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1174.75 394 L1186.75 394" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1180.75" cy="372" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><path d="M1227.0 363 L1227.0 407" stroke="#245E9D" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1221.0 363 L1233.0 363" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1221.0 407 L1233.0 407" stroke="#245E9D" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="1227.0" cy="385" r="4" fill="#176363" stroke="#176363" stroke-width="1.5"/><text x="1130.0" y="448" class="chart-label" text-anchor="middle">Schematic intervals; no results</text>
+<text x="1130.0" y="482" class="card-body" text-anchor="middle">Error, coverage and width</text>
+<text x="1130.0" y="504" class="card-body" text-anchor="middle">Report undefined quantities</text>
+</g>
+<g id="panel-4">
+<rect x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+<path d="M1306 305 V284 Q1306 272 1318 272 H1650 Q1662 272 1662 284 V305 Z" fill="#174B70"/>
+<text x="1484.0" y="294" class="card-heading" text-anchor="middle">Evidence export</text>
+<rect x="1393.0" y="330" width="182" height="30" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="1484.0" y="349.0" class="chart-label" text-anchor="middle">Reference</text><rect x="1393.0" y="370" width="182" height="30" rx="5" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.5"/><text x="1484.0" y="389.0" class="chart-label" text-anchor="middle">Estimate</text><rect x="1393.0" y="410" width="182" height="30" rx="5" fill="#FCEEEF" stroke="#7298B0" stroke-width="1.5"/><text x="1484.0" y="429.0" class="chart-label" text-anchor="middle">Unavailable</text>
+<text x="1484.0" y="482" class="card-body" text-anchor="middle">Observed/simulated/estimated</text>
+<text x="1484.0" y="504" class="card-body" text-anchor="middle">Bounded exact-key query</text>
+</g>
+<rect x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+<circle cx="324" cy="552" r="9" fill="#23749A" stroke="#23749A" stroke-width="1.5"/>
+<text x="324" y="556" text-anchor="middle" font-size="12" font-weight="700" fill="white">i</text>
+<text x="342" y="556" class="scientific-note" text-anchor="start">Conceptual method illustration. Numerical results require execution; all schematic marks are illustrative.</text>
+</g>
+<g id="band-3-workflow">
+<rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+<g id="workflow-node-0">
+<rect x="38.0" y="613" width="247.33333333333334" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+<text x="161.66666666666669" y="636" class="terminal-id" text-anchor="middle">INPUT</text>
+<text x="161.66666666666669" y="662" class="terminal-heading" text-anchor="middle">Saved outputs</text>
+<text x="161.66666666666669" y="691" class="terminal-body" text-anchor="middle">Compatible tasks</text>
+</g>
+<path d="M291.33333333333337 679 L305.33333333333337 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-1">
+<rect x="313.33333333333337" y="613" width="247.33333333333334" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="437.00000000000006" y="636" class="workflow-id" text-anchor="middle">01</text>
+<text x="437.00000000000006" y="662" class="workflow-heading" text-anchor="middle">Check</text>
+<text x="437.00000000000006" y="691" class="workflow-body" text-anchor="middle">Keys and split</text>
+</g>
+<path d="M566.6666666666667 679 L580.6666666666667 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-2">
+<rect x="588.6666666666667" y="613" width="247.33333333333334" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="712.3333333333334" y="636" class="workflow-id" text-anchor="middle">02</text>
+<text x="712.3333333333334" y="662" class="workflow-heading" text-anchor="middle">Score</text>
+<text x="712.3333333333334" y="691" class="workflow-body" text-anchor="middle">Donor / gene</text>
+</g>
+<path d="M842.0000000000001 679 L856.0000000000001 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-3">
+<rect x="864.0000000000001" y="613" width="247.33333333333334" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="987.6666666666667" y="636" class="workflow-id" text-anchor="middle">03</text>
+<text x="987.6666666666667" y="662" class="workflow-heading" text-anchor="middle">Compare</text>
+<text x="987.6666666666667" y="691" class="workflow-body" text-anchor="middle">Null and intervals</text>
+</g>
+<path d="M1117.3333333333335 679 L1131.3333333333335 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-4">
+<rect x="1139.3333333333335" y="613" width="247.33333333333334" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+<text x="1263.0000000000002" y="636" class="workflow-id" text-anchor="middle">04</text>
+<text x="1263.0000000000002" y="662" class="workflow-heading" text-anchor="middle">Qualify</text>
+<text x="1263.0000000000002" y="691" class="workflow-body" text-anchor="middle">Assay provenance</text>
+</g>
+<path d="M1392.6666666666667 679 L1406.6666666666667 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
+<g id="workflow-node-5">
+<rect x="1414.666666666667" y="613" width="247.33333333333334" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+<text x="1538.3333333333337" y="636" class="terminal-id" text-anchor="middle">OUTPUT</text>
+<text x="1538.3333333333337" y="662" class="terminal-heading" text-anchor="middle">Evidence export</text>
+<text x="1538.3333333333337" y="691" class="terminal-body" text-anchor="middle">Schema and query</text>
+</g>
+</g>
+<g id="band-4-summary">
+<text x="30" y="792" class="footer" text-anchor="start">Qualified outputs preserve the original state and uncertainty; no clinical or causal validation is established.</text>
+</g>
+</svg>
