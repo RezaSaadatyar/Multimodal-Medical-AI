@@ -1,0 +1,6 @@
+# Stage-specific additions to the common repository requirements.
+# Install missing compatible packages only; retain the existing Colab Torch stack.
+# Notebook 02:
+xgboost
+# Notebook 04:
+scikit-survival
