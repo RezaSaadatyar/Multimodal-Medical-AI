@@ -12,7 +12,7 @@ import pandas as pd
 import torch
 from sklearn.linear_model import LogisticRegression
 
-from text_processing import LABELS, case_text, scores, tokens
+from text_processing import LABELS, case_text, scores, tokens, validate_cases
 
 DECODER_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 ENCODER_ID = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
@@ -25,7 +25,8 @@ SYSTEM = ("Research text classification only. Answer the question using the "
 def versions():
     result = {}
     for package in ("torch", "transformers", "datasets", "tokenizers", "peft",
-                    "accelerate", "bitsandbytes", "safetensors", "pyarrow"):
+                    "accelerate", "bitsandbytes", "safetensors", "pyarrow",
+                    "huggingface_hub", "numpy", "pandas", "scikit-learn", "scipy"):
         try:
             result[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
@@ -48,6 +49,17 @@ def load_tokenizer(model_id, revision, cache_dir):
             raise ValueError("Tokenizer requires a padding or EOS token.")
         tok.pad_token = tok.eos_token
     return tok
+
+
+def verify_tokenizer_config(tok, config):
+    """Check the tokenizer/template properties recorded by the baseline stage."""
+    actual = dict(tokenizer_class=type(tok).__name__, tokenizer_size=len(tok),
+                  padding_id=tok.pad_token_id, eos_id=tok.eos_token_id,
+                  padding_side=tok.padding_side, truncation_side=tok.truncation_side,
+                  chat_template=tok.chat_template)
+    for key, value in actual.items():
+        if value != config[key]:
+            raise ValueError(f"Tokenizer differs from baseline configuration: {key}")
 
 
 def load_decoder(model_id, revision, cache_dir, device, dtype=torch.float32):
@@ -119,8 +131,15 @@ def option_scores(model, tok, prompt, max_length):
 
 
 @torch.inference_mode()
-def generate_text(model, tok, prompt, max_new_tokens=12):
-    ids = torch.tensor([chat_ids(tok, prompt, True)], device=input_device(model))
+def generate_text(model, tok, prompt, max_new_tokens=12, *, max_prompt_tokens=None):
+    prompt_ids = chat_ids(tok, prompt, True)
+    if not prompt_ids or max_new_tokens < 1:
+        raise ValueError("Generation requires a nonempty prompt and positive token budget.")
+    limit = getattr(model.config, "max_position_embeddings", None)
+    if ((max_prompt_tokens is not None and len(prompt_ids) > max_prompt_tokens)
+            or (limit is not None and len(prompt_ids)+max_new_tokens > limit)):
+        raise ValueError("Prompt and generation exceed the configured context budget.")
+    ids = torch.tensor([prompt_ids], device=input_device(model))
     output = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
                             do_sample=False, max_new_tokens=max_new_tokens,
                             pad_token_id=tok.pad_token_id)
@@ -132,6 +151,19 @@ def parse_answer(text):
     return answer if answer in LABELS else "INVALID"
 
 
+def generation_status(text):
+    """A bounded format audit, not an open-ended safety/refusal classifier."""
+    if parse_answer(text) != "INVALID":
+        return "valid_label"
+    value = text.strip().casefold().replace("’", "'")
+    if not value:
+        return "empty"
+    if value.startswith(("i cannot", "i can't", "i am unable", "i'm unable",
+                         "i refuse", "as an ai, i cannot", "as an ai, i can't")):
+        return "explicit_refusal"
+    return "invalid_format"
+
+
 def predict_qa(model, tok, cases, config, name):
     model.eval()
     rows = []
@@ -141,7 +173,9 @@ def predict_qa(model, tok, cases, config, name):
         sync(device)
         start = time.perf_counter()
         prob = option_scores(model, tok, prompt, config["max_length"])
-        text = generate_text(model, tok, prompt)
+        text = generate_text(model, tok, prompt,
+                             config.get("generation_max_new_tokens", 12),
+                             max_prompt_tokens=config["max_length"])
         sync(device)
         rows.append(dict(case_id=row.case_id, group=row.group, split=row.split,
                          source=row.source, revision=row.revision, label=row.label,
@@ -151,7 +185,11 @@ def predict_qa(model, tok, cases, config, name):
                          generated_answer=parse_answer(text),
                          generated_text=text if row.source == "synthetic" else None,
                          invalid_generation=parse_answer(text) == "INVALID",
+                         generation_status=generation_status(text),
                          latency_s=time.perf_counter()-start,
+                         prompt_tokens=len(chat_ids(tok, prompt, True)),
+                         inference_dtype=str(model.get_input_embeddings().weight.dtype),
+                         inference_device=str(device),
                          **{f"p_{label}": float(value)
                             for label, value in zip(LABELS, prob)}))
     return pd.DataFrame(rows)
@@ -160,7 +198,7 @@ def predict_qa(model, tok, cases, config, name):
 # ========================== 03. Biomedical Encoder ===========================
 @torch.inference_mode()
 def encoder_features(texts, model_id, revision, cache_dir, device,
-                     max_length=256, batch_size=8):
+                     max_length=256, batch_size=8, *, return_token_counts=False):
     from transformers import AutoModel
     tok = load_tokenizer(model_id, revision, cache_dir)
     # The official Microsoft repository currently supplies PyTorch .bin weights.
@@ -175,21 +213,29 @@ def encoder_features(texts, model_id, revision, cache_dir, device,
         model_id, revision=revision, cache_dir=str(cache_dir),
         use_safetensors=False, weights_only=True,
         trust_remote_code=False).to(device).eval()
-    vectors = []
+    vectors, lengths = [], []
     for start in range(0, len(texts), batch_size):
-        batch = tok(texts[start:start+batch_size], padding=True, truncation=True,
+        chunk = texts[start:start+batch_size]
+        if return_token_counts:
+            untruncated = tok(chunk, add_special_tokens=True, truncation=False,
+                              verbose=False)["input_ids"]
+            lengths.extend(len(ids) for ids in untruncated)
+        batch = tok(chunk, padding=True, truncation=True,
                     max_length=max_length, return_tensors="pt").to(device)
         hidden = model(**batch).last_hidden_state
         weight = batch.attention_mask.unsqueeze(-1)
         vectors.append(((hidden*weight).sum(1)/weight.sum(1).clamp_min(1)).cpu().numpy())
-    return np.concatenate(vectors)
+    features = np.concatenate(vectors)
+    return (features, np.asarray(lengths)) if return_token_counts else features
 
 
 def encoder_probe(frame, vectors, revision):
+    validate_cases(frame)
+    if len(vectors) != len(frame):
+        raise ValueError("Encoder vectors and case table are not aligned.")
     train = frame.split.eq("train").to_numpy()
     probe = LogisticRegression(max_iter=1000).fit(vectors[train], frame.label[train])
     valid = ~train
-    pred = probe.predict(vectors[valid])
     proba = probe.predict_proba(vectors[valid])
     result = frame.loc[valid, ["case_id", "group", "split", "source",
                                "revision", "label"]].copy()
@@ -197,10 +243,12 @@ def encoder_probe(frame, vectors, revision):
     result["model_id"] = ENCODER_ID
     result["model_revision"] = revision
     result["task"] = "qa_closed_set"
-    result["prediction"] = pred
     for label in LABELS:
         result[f"p_{label}"] = (proba[:, list(probe.classes_).index(label)]
                                 if label in probe.classes_ else 0.)
+    # Use the same fixed class ordering for ties in all QA model families.
+    result["prediction"] = np.asarray(LABELS)[result[
+        [f"p_{label}" for label in LABELS]].to_numpy().argmax(1)]
     return result
 
 
@@ -208,6 +256,7 @@ def matched_classical(frame):
     """Train-only TF-IDF logistic probe and empirical-prior comparator."""
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.pipeline import make_pipeline
+    validate_cases(frame)
     train = frame[frame.split.eq("train")]
     rest = frame[frame.split.ne("train")]
     pipe = make_pipeline(TfidfVectorizer(tokenizer=tokens, token_pattern=None,

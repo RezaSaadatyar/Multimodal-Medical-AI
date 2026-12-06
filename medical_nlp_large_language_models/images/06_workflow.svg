@@ -105,8 +105,8 @@
     <g id="evidence-panel-4">
       <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
       <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
-      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Factuality and coverage</text>
-      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1355" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="344" class="card-body" text-anchor="middle">Parse output</text><path d="M1484 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="402" class="card-body" text-anchor="middle">Source / qualifier check</text><path d="M1484 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="460" class="card-body" text-anchor="middle">Abstain or record error</text><text x="1484" y="510" class="card-body" text-anchor="middle">Unsupported ≠ contradicted</text></g>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Report claim errors</text>
+      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1355" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="344" class="card-body" text-anchor="middle">Parse output</text><path d="M1484 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="402" class="card-body" text-anchor="middle">Source / qualifier check</text><path d="M1484 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="460" class="card-body" text-anchor="middle">Value and unit errors</text><text x="1484" y="510" class="card-body" text-anchor="middle">Unsupported ≠ contradicted</text></g>
     </g>
     <g id="optional-scientific-note" data-optional="true">
       <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
@@ -151,7 +151,7 @@
       <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">Calibrate</text>
       <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Validation only</text>
       <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Temperature</text>
-      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Fixed threshold</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Threshold / risk–coverage</text>
     </g>
     <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
     <g id="workflow-process-4">
@@ -168,8 +168,8 @@
       <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
       <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">Audit</text>
       <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Unsupported claim</text>
-      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Contradiction / omission</text>
-      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Risk–coverage</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Value / unit / omission</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Claim and span errors</text>
     </g>
     <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
     <g id="workflow-output">
@@ -177,7 +177,7 @@
       <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
       <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">Artefacts</text>
       <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Language benchmark</text>
-      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Factuality errors</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Claim and QA errors</text>
       <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Abstention metrics</text>
     </g>
   </g>

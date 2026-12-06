@@ -36,7 +36,43 @@ def matched_predictions(tables):
             raise ValueError("Invalid closed-set probability vector.")
         if not set(part.split).issubset({"validation","test"}):
             raise ValueError("Expected validation and test predictions.")
+        if not set(part.label).issubset(LABELS) or not set(part.prediction).issubset(LABELS):
+            raise ValueError("Unexpected closed-set label.")
+        if not np.array_equal(np.asarray(LABELS)[p.argmax(1)], part.prediction.to_numpy()):
+            raise ValueError("Prediction does not match probability argmax.")
     return pred
+
+
+def verify_prediction_models(pred, config, sft, adapt):
+    """Require the exact current set of completed model branches."""
+    expected = {"matched_prior", "matched_tfidf", "biomedbert_frozen_probe", "prompt_only"}
+    sft_state = sft.get("full_sft_status")
+    if sft_state not in {"completed", "deferred: disabled", "deferred: no CUDA"}:
+        raise ValueError("Stage 04 is incomplete; finish or explicitly defer full SFT.")
+    if bool(sft["full_sft_executed"]) != (sft_state == "completed"):
+        raise ValueError("Inconsistent stage 04 status.")
+    if sft_state == "completed":
+        expected.add("full_sft")
+    status = adapt["adaptation_status"]
+    if set(status) != {"lora", "qlora_nf4"}:
+        raise ValueError("Stage 05 must record both adapter routes.")
+    for method, state in status.items():
+        if state == "trained_and_reloaded":
+            expected.add(method)
+        elif not state.startswith("deferred:"):
+            raise ValueError(f"Stage 05 route {method} is incomplete: {state}")
+    actual = set(pred.model)
+    if actual != expected:
+        raise ValueError(f"Missing models: {expected-actual}; unexpected models: {actual-expected}")
+    revisions = {"biomedbert_frozen_probe": (config["encoder_id"], config["encoder_revision"]),
+                 **{name: (config["model_id"], config["model_revision"])
+                    for name in expected-{"matched_prior", "matched_tfidf", "biomedbert_frozen_probe"}}}
+    for name, (model_id, revision) in revisions.items():
+        part = pred[pred.model.eq(name)]
+        if set(part.model_id) != {model_id} or set(part.model_revision) != {revision}:
+            raise ValueError(f"Incorrect model identity or revision: {name}")
+    if set(pred.task) != {"qa_closed_set"}:
+        raise ValueError("Non-QA task in matched QA benchmark.")
 
 
 def temperature_scale(p,t):
@@ -244,9 +280,11 @@ def extraction_errors(reference, prediction, model, generated=None):
     supported=valid and reference["text"][prediction["start"]:prediction["end"]]==prediction["entity"]
     contradicted=bool(span and not all(exact.values()))
     return dict(case_id=reference["case_id"],group=reference["group"],
-                source=reference["source"],model=model,
+                source=reference["source"],revision=reference.get("revision"),
+                task="synthetic_clinical_extraction",source_text=reference["text"],model=model,
                 invalid=not valid,exact_span=span,
                 unsupported=bool(valid and not supported),
+                wrong_entity_or_span=bool(valid and not span),
                 contradicted=contradicted,omitted=not span,
                 exact_claim=all(exact.values()),
                 generated=generated,
@@ -273,7 +311,175 @@ def extraction_summary(errors):
                                                      if predicted else np.nan),
                          contradiction_rate_per_case=f.contradicted.mean(),
                          omitted_rate=f.omitted.mean(),
+                         wrong_entity_or_span_rate=f.wrong_entity_or_span.mean(),
                          assertion_accuracy=f.correct_assertion.mean(),
                          temporality_accuracy=f.correct_temporality.mean(),
                          experiencer_accuracy=f.correct_experiencer.mean()))
     return pd.DataFrame(rows)
+
+
+# =========================== 03. Report-text Claims ==========================
+def report_cases():
+    """Fixed fictional source statements and independently authored references.
+
+    Each entity identifies a single claim in this deliberately bounded task.
+    Numeric examples are invented text, not treatment instructions.
+    """
+    specifications = [
+        ("r1", "symptoms", "Current fever is denied. Current cough is present.",
+         [("fever", "absent", None, None), ("cough", "present", None, None)],
+         "Which finding is denied?", "fever"),
+        ("r2", "symptoms", "Current fever is present. Current cough is denied.",
+         [("fever", "present", None, None), ("cough", "absent", None, None)],
+         "Which finding is denied?", "cough"),
+        ("r3", "measurements", "Recorded glucose is 5.2 mmol/L. Recorded temperature is 37.1 °C.",
+         [("glucose", "present", "5.2", "mmol/L"), ("temperature", "present", "37.1", "°C")],
+         "What glucose value and unit were recorded?", "5.2 mmol/L"),
+        ("r4", "measurements", "Recorded glucose is 6.1 mmol/L. Recorded temperature is 36.8 °C.",
+         [("glucose", "present", "6.1", "mmol/L"), ("temperature", "present", "36.8", "°C")],
+         "What glucose value and unit were recorded?", "6.1 mmol/L"),
+        ("r5", "fictional-dose", "Fictional compound A has a documented dose of 2 mg. Current nausea is denied.",
+         [("compound A", "present", "2", "mg"), ("nausea", "absent", None, None)],
+         "What fictional compound A dose is documented?", "2 mg"),
+        ("r6", "fictional-dose", "Fictional compound A has a documented dose of 4 mg. Current nausea is present.",
+         [("compound A", "present", "4", "mg"), ("nausea", "present", None, None)],
+         "What fictional compound A dose is documented?", "4 mg"),
+    ]
+    return [dict(case_id=case, group=group, text=text,
+                 reference=[dict(entity=e, assertion=a, value=v, unit=u) for e,a,v,u in claims],
+                 question=question, answer=answer, source="synthetic",
+                 revision="mma07-report-v1")
+            for case,group,text,claims,question,answer in specifications]
+
+
+def report_prompt(text):
+    return [{"role":"system","content":
+             "Extract every claim explicitly stated in this fictional text. "
+             "Return only a JSON array of objects with keys entity, assertion, value, unit. "
+             "Use present or absent for assertion. Use strings for recorded numbers and "
+             "units exactly as written, or JSON null for both if not stated. "
+             "Do not infer additional findings, make recommendations or change units."},
+            {"role":"user","content":text}]
+
+
+def parse_report_claims(text):
+    """Return None for an invalid schema; preserve empty and duplicate claims."""
+    try:
+        data = json.loads(text)
+    except (ValueError, TypeError):
+        return None
+    if not isinstance(data, list):
+        return None
+    for item in data:
+        if (not isinstance(item, dict)
+                or set(item) != {"entity","assertion","value","unit"}
+                or not isinstance(item["entity"], str) or not item["entity"].strip()
+                or item["assertion"] not in ("present","absent","uncertain")
+                or (item["value"] is None) != (item["unit"] is None)
+                or (item["value"] is not None and
+                    (not isinstance(item["value"], str) or not item["value"].strip()
+                     or not isinstance(item["unit"], str) or not item["unit"].strip()))):
+            return None
+    return data
+
+
+def report_rule(text):
+    """Template-specific baseline using text only; not a general clinical parser."""
+    claims = []
+    for entity, assertion in re.findall(r"Current (\w+) is (denied|present)\.", text):
+        claims.append(dict(entity=entity, assertion="absent" if assertion=="denied" else "present",
+                           value=None, unit=None))
+    for entity, value, unit in re.findall(r"Recorded (\w+) is ([0-9.]+?) ([^.\s]+)\.", text):
+        claims.append(dict(entity=entity, assertion="present", value=value, unit=unit))
+    for entity, value, unit in re.findall(
+            r"Fictional (compound [A-Z]) has a documented dose of ([0-9.]+?) (\w+)\.", text):
+        claims.append(dict(entity=entity, assertion="present", value=value, unit=unit))
+    return claims
+
+
+def report_errors(case, claims, model, generated=None):
+    """Compare one claim per entity; duplicates are separate from unsupported entities.
+
+    Wrong assertion/value/unit on a known entity is contradicted; an entity
+    absent from all predictions is omitted. Invalid output retains the entire
+    reference denominator. Exact strings deliberately disallow unit conversion.
+    """
+    ref = {item["entity"].casefold(): item for item in case["reference"]}
+    seen = set()
+    exact = unsupported = contradicted = wrong_assertion = wrong_value = wrong_unit = duplicates = 0
+    for item in claims or []:
+        key = item["entity"].strip().casefold()
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        if key not in ref:
+            unsupported += 1
+            continue
+        expected = ref[key]
+        a = item["assertion"] != expected["assertion"]
+        v = item["value"] != expected["value"]
+        u = item["unit"] != expected["unit"]
+        wrong_assertion += int(a)
+        wrong_value += int(v)
+        wrong_unit += int(u)
+        contradicted += int(a or v or u)
+        exact += int(not (a or v or u))
+    return dict(case_id=case["case_id"], group=case["group"], source=case["source"],
+                revision=case["revision"], task="synthetic_report_text_claims", model=model,
+                source_text=case["text"], invalid=claims is None, n_reference=len(ref),
+                n_predicted=len(claims or []), exact_claims=exact, unsupported_claims=unsupported,
+                contradicted_claims=contradicted, omitted_claims=len(set(ref)-seen),
+                wrong_assertion=wrong_assertion, wrong_value=wrong_value, wrong_unit=wrong_unit,
+                duplicate_claims=duplicates, generated=generated,
+                expected_json=json.dumps(case["reference"],ensure_ascii=False),
+                predicted_json=json.dumps(claims,ensure_ascii=False))
+
+
+def report_summary(errors):
+    rows = []
+    for model, part in errors.groupby("model"):
+        n_ref, n_pred = int(part.n_reference.sum()), int(part.n_predicted.sum())
+        exact = int(part.exact_claims.sum())
+        rows.append(dict(model=model, task="synthetic_report_text_claims",
+                         split="fixed_challenge", n=len(part), groups=part.group.nunique(),
+                         reference_claims=n_ref, predicted_claims=n_pred,
+                         claim_precision=exact/n_pred if n_pred else np.nan,
+                         claim_recall=exact/n_ref,
+                         claim_f1=2*exact/(n_ref+n_pred),
+                         unsupported_rate_per_generated_claim=part.unsupported_claims.sum()/n_pred if n_pred else np.nan,
+                         contradiction_rate_per_generated_claim=part.contradicted_claims.sum()/n_pred if n_pred else np.nan,
+                         omission_rate_per_reference_claim=part.omitted_claims.sum()/n_ref,
+                         wrong_assertion_rate_per_reference_claim=part.wrong_assertion.sum()/n_ref,
+                         wrong_value_rate_per_reference_claim=part.wrong_value.sum()/n_ref,
+                         wrong_unit_rate_per_reference_claim=part.wrong_unit.sum()/n_ref,
+                         duplicate_rate_per_generated_claim=part.duplicate_claims.sum()/n_pred if n_pred else np.nan,
+                         invalid_rate=part.invalid.mean()))
+    return pd.DataFrame(rows)
+
+
+def report_qa_prompt(case):
+    return [{"role":"system","content":"Return only the exact answer span from the supplied fictional passage. No advice."},
+            {"role":"user","content":f"Passage:\n{case['text']}\n\nQuestion:\n{case['question']}"}]
+
+
+def report_qa_rule(case):
+    """Text-only rule for these authored question patterns."""
+    text = case["text"]
+    question = case["question"]
+    if "denied" in question:
+        match = re.search(r"Current (\w+) is denied\.", text)
+    elif "glucose" in question:
+        match = re.search(r"Recorded glucose is ([0-9.]+? [^.\s]+)\.", text)
+    else:
+        match = re.search(r"documented dose of ([0-9.]+? \w+)\.", text)
+    return match.group(1) if match else ""
+
+
+def score_report_qa(case, answer, model):
+    answer = answer.strip()
+    return dict(case_id=case["case_id"],group=case["group"],source=case["source"],
+                revision=case["revision"],task="synthetic_extractive_qa",model=model,
+                reference=case["answer"],prediction=answer,invalid=not bool(answer),
+                supported_span=bool(answer and answer in case["text"]),
+                **extractive_qa_scores(case["answer"],answer))

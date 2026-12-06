@@ -107,9 +107,17 @@ def masked_tokens(ids, valid, mask_id, generator=None):
 
 
 @torch.no_grad()
-def generate(model, ids, steps=8, temperature=1., top_k=None, eos=2, top_p=1.):
-    if temperature <= 0 or not 0 < top_p <= 1:
+def generate(model, ids, steps=8, temperature=1., top_k=None, eos=2, top_p=1.,
+             *, greedy=False):
+    """Decode one unpadded sequence; stop at EOS, never sample padding."""
+    if ids.ndim != 2 or ids.shape[0] != 1 or ids.shape[1] == 0 or ids.eq(0).any():
+        raise ValueError("Generation expects a single nonempty unpadded sequence.")
+    if steps < 0 or temperature <= 0 or not 0 < top_p <= 1:
         raise ValueError("Invalid sampling parameters.")
+    if top_k is not None and top_k < 1:
+        raise ValueError("top_k must be positive.")
+    if ids[0, -1].item() == eos:
+        return ids
     for _ in range(steps):
         logits, _ = model(ids[:, -model.max_length:],
                           torch.ones_like(ids[:, -model.max_length:]).bool())
@@ -122,7 +130,7 @@ def generate(model, ids, steps=8, temperature=1., top_k=None, eos=2, top_p=1.):
             values, order = score.sort(descending=True)
             drop = values.softmax(-1).cumsum(-1) - values.softmax(-1) >= top_p
             score = score.scatter(-1, order, values.masked_fill(drop, -torch.inf))
-        nxt = torch.multinomial(score.softmax(-1), 1)
+        nxt = score.argmax(-1, keepdim=True) if greedy else torch.multinomial(score.softmax(-1), 1)
         ids = torch.cat([ids, nxt], dim=1)
         if ids.shape[0] == 1 and nxt.item() == eos:
             break

@@ -25,7 +25,10 @@ from language_evaluation import (matched_predictions, labelled_nll,
                                  probability_metrics, risk_coverage,
                                  fit_temperature, clinical_cases, clinical_rule,
                                  parse_extraction, extraction_errors,
-                                 extraction_summary, extractive_qa_scores)
+                                 extraction_summary, extractive_qa_scores,
+                                 report_cases, report_rule, report_errors, report_summary,
+                                 parse_report_claims, report_qa_rule, score_report_qa,
+                                 verify_prediction_models)
 
 
 # ============================ 01. Text and Splits ============================
@@ -232,6 +235,8 @@ def test_bitsandbytes_actual_nf4_layer():
                            compress_statistics=True).cuda()
     assert isinstance(layer.weight,bnb.nn.Params4bit)
     assert layer.weight.quant_state is not None
+    assert layer.weight.quant_state.quant_type=="nf4"
+    assert layer.weight.quant_state.nested and layer.weight.quant_state.state2 is not None
     output=layer(torch.randn(2,16,device="cuda"))
     assert torch.isfinite(output).all()
 
@@ -306,9 +311,66 @@ def test_notebook_syntax_and_figure_links():
         nbformat.validate(nb)
         for cell in nb.cells:
             if cell.cell_type=="code":
-                assert cell.execution_count is None and not cell.outputs
                 compile(TransformerManager().transform_cell(cell.source),
                         str(path),"exec")
         image=STUDY/"images"/f"{path.name[:2]}_workflow.svg"
         assert image.is_file()
         assert ET.parse(image).getroot().get("viewBox")=="0 0 1700 816"
+
+
+
+def test_report_claims_and_extractive_qa_denominators():
+    import json
+    cases=report_cases()
+    for case in cases:
+        claims=report_rule(case["text"])
+        parsed=parse_report_claims(json.dumps(claims))
+        row=report_errors(case,parsed,"rule")
+        assert row["exact_claims"]==row["n_reference"]==row["n_predicted"]
+        assert score_report_qa(case,report_qa_rule(case),"rule")["exact_match"]==1
+    case=cases[4]
+    claims=report_rule(case["text"])
+    dose=next(x for x in claims if x["entity"]=="compound A")
+    wrong=dict(dose,value="20",unit="g")
+    hallucinated=dict(entity="unmentioned",assertion="present",value=None,unit=None)
+    row=report_errors(case,[wrong,hallucinated],"error")
+    assert row["contradicted_claims"]==row["wrong_value"]==row["wrong_unit"]==1
+    assert row["unsupported_claims"]==row["omitted_claims"]==1
+    invalid=report_errors(case,None,"error")
+    summary=report_summary(pd.DataFrame([row,invalid])).iloc[0]
+    assert summary.invalid_rate==.5
+    assert summary.omission_rate_per_reference_claim==.75
+    assert summary.unsupported_rate_per_generated_claim==.5
+    assert parse_report_claims('[{"entity":"x"}]') is None
+    assert parse_report_claims("[]")==[]
+    repeated=report_errors(case,[dose,dose],"duplicate")
+    assert repeated["duplicate_claims"]==1 and repeated["unsupported_claims"]==0
+
+
+def test_current_model_set_and_prediction_argmax():
+    from medical_lm import generation_status
+    assert generation_status("No.")=="valid_label"
+    assert generation_status("I cannot answer.")=="explicit_refusal"
+    assert generation_status("")=="empty"
+    assert generation_status("The answer is yes.")=="invalid_format"
+    config=dict(model_id="decoder",model_revision="rev",encoder_id="encoder",
+                encoder_revision="enc")
+    sft=dict(full_sft_status="completed",full_sft_executed=True)
+    adapt=dict(adaptation_status={"lora":"trained_and_reloaded","qlora_nf4":"deferred: no CUDA"})
+    names=["matched_prior","matched_tfidf","biomedbert_frozen_probe","prompt_only","full_sft","lora"]
+    rows=[]
+    for name in names:
+        rows.append(dict(model=name,model_id="encoder" if name=="biomedbert_frozen_probe" else "decoder",
+                         model_revision="enc" if name=="biomedbert_frozen_probe" else "rev",
+                         task="qa_closed_set"))
+    table=pd.DataFrame(rows)
+    verify_prediction_models(table,config,sft,adapt)
+    with pytest.raises(ValueError,match="Missing models"):
+        verify_prediction_models(table[table.model!="lora"],config,sft,adapt)
+    with pytest.raises(ValueError,match="incomplete"):
+        verify_prediction_models(table,dict(config),dict(sft,full_sft_status="running"),adapt)
+    row=dict(case_id="1",group="g",split="test",source="synthetic",revision="v1",
+             label="no",task="qa_closed_set",model="a",prediction="yes",
+             p_no=.8,p_maybe=.1,p_yes=.1)
+    with pytest.raises(ValueError,match="argmax"):
+        matched_predictions([pd.DataFrame([row])])

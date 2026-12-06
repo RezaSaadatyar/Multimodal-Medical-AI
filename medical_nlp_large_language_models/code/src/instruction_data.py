@@ -149,6 +149,10 @@ def train_model(model, tok, records, checkpoint, *, epochs=2, lr=2e-5,
     torch.manual_seed(seed)
     checkpoint = Path(checkpoint)
     checkpoint.mkdir(parents=True, exist_ok=True)
+    if any(checkpoint.iterdir()):
+        raise ValueError("Select a fresh checkpoint directory for this training run.")
+    if epochs < 1 or accumulation < 1 or batch_size < 1 or lr <= 0:
+        raise ValueError("Invalid training schedule.")
     device = input_device(model)
     generator = torch.Generator().manual_seed(seed)
     loader = DataLoader(records["train"], batch_size=batch_size, shuffle=True,
@@ -194,6 +198,8 @@ def train_model(model, tok, records, checkpoint, *, epochs=2, lr=2e-5,
                 window = 0
         tokens_seen += count
         val = evaluate_nll(model, validation)
+        if not math.isfinite(val):
+            raise FloatingPointError("Non-finite validation loss.")
         history.append(dict(epoch=epoch+1, train_nll=total/count,
                             validation_nll=val, train_target_tokens=count))
         if val < best:
@@ -216,5 +222,6 @@ def train_model(model, tok, records, checkpoint, *, epochs=2, lr=2e-5,
                                           if device.type=="cuda" else None),
                     peak_reserved_bytes=(torch.cuda.max_memory_reserved(device)
                                          if device.type=="cuda" else None),
-                    selected_validation_nll=best)
+                    selected_validation_nll=best,
+                    selected_epoch=min(history, key=lambda row: row["validation_nll"])["epoch"])
     return pd.DataFrame(history), resource

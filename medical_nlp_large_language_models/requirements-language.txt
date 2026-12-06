@@ -8,6 +8,7 @@ peft>=0.15,<1
 accelerate>=1.2,<2
 safetensors>=0.4.5
 packaging
+nbformat>=5.9,<6
 # tokenizers and huggingface_hub are resolved by Transformers/Datasets.
 # Optional CUDA-only branch: install a compatible bitsandbytes release (>=0.45.2).
 # Verify actual CUDA/GPU support and pip check before using QLoRA.

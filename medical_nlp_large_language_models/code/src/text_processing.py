@@ -166,6 +166,11 @@ def validate_cases(f):
         raise ValueError("Missing partition.")
     if f.groupby("group").split.nunique().max() != 1:
         raise ValueError("Group overlap between partitions.")
+    if f.label.isna().any() or not set(f.label).issubset(LABELS):
+        raise ValueError("Missing or unexpected QA reference label.")
+    if set(f.loc[f.split.eq("train"), "label"]) != set(LABELS):
+        raise ValueError("Training partition must support all three QA labels; "
+                         "inspect eligibility and groups before modelling.")
 
 
 def case_text(f):
@@ -275,4 +280,15 @@ def fit_embedding_probe(frame, seed=42, max_vocab=2048, max_pairs=12000):
 
 def write_json(path, value):
     import json
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False)+"\n")
+    import os
+    import tempfile
+    path = Path(path)
+    # Replace the current JSON only after successful serialization.
+    fd, temporary = tempfile.mkstemp(prefix="."+path.name+".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(value, stream, indent=2, ensure_ascii=False, allow_nan=False)
+            stream.write("\n")
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)

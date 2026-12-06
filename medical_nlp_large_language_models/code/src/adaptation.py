@@ -57,6 +57,14 @@ def check_quantised(model):
     if not all(isinstance(x.weight,bnb.nn.Params4bit) and
                x.weight.quant_state is not None for x in layers):
         raise RuntimeError("4-bit parameter state is not initialised.")
+    for layer in layers:
+        state = layer.weight.quant_state
+        if getattr(state, "quant_type", None) != "nf4":
+            raise RuntimeError("A loaded four-bit layer is not NF4.")
+        if not getattr(state, "nested", False) or getattr(state, "state2", None) is None:
+            raise RuntimeError("Expected double-quantised scale metadata.")
+        if layer.weight.requires_grad:
+            raise RuntimeError("Quantised base weight must remain frozen.")
     return len(layers)
 
 
@@ -80,7 +88,8 @@ def adapter_model(config, cache, device, quantised=False, rank=8, alpha=16):
     if not {"q_proj","v_proj"}.issubset(targets):
         raise RuntimeError("Inspect architecture-specific target modules.")
     cfg=LoraConfig(r=rank,lora_alpha=alpha,lora_dropout=0.05,
-                   target_modules=targets,bias="none",task_type="CAUSAL_LM")
+                   target_modules=targets,bias="none",task_type="CAUSAL_LM",
+                   revision=config["model_revision"])
     base_footprint=int(base.get_memory_footprint())
     model=get_peft_model(base,cfg)
     if any(p.requires_grad and "lora_" not in name
@@ -88,6 +97,10 @@ def adapter_model(config, cache, device, quantised=False, rank=8, alpha=16):
         raise RuntimeError("Non-adapter parameter is trainable.")
     meta=dict(method="qlora_nf4" if quantised else "lora",
               quantised=quantised,rank=rank,alpha=alpha,dropout=.05,
+              quant_type="nf4" if quantised else None,
+              double_quantisation=bool(quantised),
+              base_revision=config["model_revision"],
+              tokenizer_revision=config["tokenizer_revision"],
               target_modules=targets,compute_dtype=str(compute_dtype),
               base_memory_footprint_bytes=base_footprint,
               four_bit_layers=check_quantised(model) if quantised else 0,
@@ -127,6 +140,17 @@ def reload_adapter(config, cache, device, checkpoint, meta):
         raise ValueError("Adapter base identifier differs from the study.")
     if set(saved.target_modules)!=set(meta["target_modules"]):
         raise ValueError("Adapter target modules differ.")
+    if (saved.r != meta["rank"] or saved.lora_alpha != meta["alpha"]
+            or not math.isclose(saved.lora_dropout, meta["dropout"])
+            or saved.bias != "none" or saved.task_type != "CAUSAL_LM"):
+        raise ValueError("Adapter architecture or task configuration differs.")
+    if (saved.revision != config["model_revision"]
+            or meta["base_revision"] != config["model_revision"]
+            or meta["tokenizer_revision"] != config["tokenizer_revision"]):
+        raise ValueError("Adapter base or tokenizer revision differs.")
+    if meta["quantised"] and (meta["quant_type"] != "nf4"
+                             or not meta["double_quantisation"]):
+        raise ValueError("Expected the recorded NF4 double-quantised base.")
     dtype=getattr(torch,meta["compute_dtype"].split(".")[-1])
     base=(quantised_base(config,cache,device,dtype) if meta["quantised"]
           else load_decoder(config["model_id"],config["model_revision"],cache,device,dtype))

@@ -47,8 +47,8 @@
     </g>
     <g id="context-module-1">
       <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">Tensor interface</text>
-      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Q, K, V: B × H × T × d</text>
-      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Scores: B × H × T × T</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Q, K, V: B × 4 × T × 12</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Scores: B × 4 × T × T</text>
       <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Scaled dot products</text>
     </g>
     <g id="context-module-2">
@@ -61,7 +61,7 @@
       <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Architecture</text>
       <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Embedding + positions</text>
       <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Residual and LayerNorm</text>
-      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Projection and MLP</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">MLP: 48 to 192 to 48</text>
     </g>
     <g id="context-module-4">
       <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Training objectives</text>
@@ -100,7 +100,7 @@
       <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
       <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
       <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Transformer block</text>
-      <g id="evidence-content-3" data-slot="scientific-content"><rect x="1001" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="344" class="card-body" text-anchor="middle">Pre-norm attention</text><path d="M1130 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1001" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="402" class="card-body" text-anchor="middle">Residual + pre-norm MLP</text><path d="M1130 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1001" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="460" class="card-body" text-anchor="middle">Residual + token logits</text><text x="1130" y="510" class="card-body" text-anchor="middle">Multi-head concatenation</text></g>
+      <g id="evidence-content-3" data-slot="scientific-content"><rect x="1001" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="344" class="card-body" text-anchor="middle">Pre-norm attention</text><path d="M1130 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1001" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="402" class="card-body" text-anchor="middle">Residual + pre-norm MLP</text><path d="M1130 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1001" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="460" class="card-body" text-anchor="middle">Residual; output to next block</text><text x="1130" y="510" class="card-body" text-anchor="middle">Multi-head concatenation</text></g>
     </g>
     <g id="evidence-panel-4">
       <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
@@ -151,7 +151,7 @@
       <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">Residual MLP</text>
       <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Layer normalisation</text>
       <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Feed-forward layer</text>
-      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Token projection</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Token logits after blocks</text>
     </g>
     <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
     <g id="workflow-process-4">
