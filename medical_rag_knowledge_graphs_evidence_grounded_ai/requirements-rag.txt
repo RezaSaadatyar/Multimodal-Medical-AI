@@ -1,0 +1,10 @@
+# MMAI09 specialised dependencies; install only missing compatible packages.
+# Shared scientific dependencies are in ../requirements.txt.
+networkx>=3,<4
+rdflib>=7,<8
+# Optional pretrained paths (not required for the fictional default):
+transformers>=4.52,<5
+huggingface_hub>=0.30,<1
+safetensors>=0.5,<1
+accelerate>=1,<2
+# Preserve the compatible runtime's PyTorch/CUDA; verify safe weight loading.

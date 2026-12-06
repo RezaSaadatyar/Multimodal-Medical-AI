@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">BIOMEDICAL ENTITY RECOGNITION, LINKING AND RELATION EXTRACTION</title>
+  <desc id="desc">MMAI09.04 | Exact offsets, train-only sequence labelling and qualified assertions. Conceptual scientific workflow, not experimental results.</desc>
+  
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/>
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD"/>
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">BIOMEDICAL ENTITY RECOGNITION, LINKING AND RELATION EXTRACTION</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">MMAI09.04 | Exact offsets, train-only sequence labelling and qualified assertions</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <g id="source-documents" stroke="#7298B0" stroke-width="2.5" stroke-linejoin="round"><rect x="69" y="129" width="61" height="81" rx="5" fill="#D9E7F1"/><rect x="61" y="120" width="61" height="81" rx="5" fill="#FFFFFF"/><path d="M72 141 H111 M72 153 H111 M72 165 H102 M72 177 H109" fill="none" stroke-width="2"/><circle cx="118" cy="196" r="12" fill="#E0F2EC"/><path d="M113 196 H123 M118 191 V201" stroke-width="1.7" fill="none"/></g>
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">ANNOTATED TEXT</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Fictional documents</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Optional BioRED / BC5CDR</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">Independent annotations</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">Span representation</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Character offsets</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">BIO token labels</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Exact span matching</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Entity linking</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">Local toy vocabulary</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Train-only real lexicon</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">Unknown concept abstention</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Extraction models</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Dictionary and logistic</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Optional BiomedBERT probe</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Optional structured LLM</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Qualified relations</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Subject, predicate, object</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">Assertion and temporality</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">Experiencer and source span</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">INFORMATION EXTRACTION</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Analysis focus</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Recognise entity spans</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Link concept identity</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Preserve relation qualifiers</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">Compare reference sets</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">Not verified clinical facts</text>
+    </g>
+    
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70"/>
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">BIO sequence labels</text>
+      <g id="evidence-content-1" data-slot="scientific-content"><rect x="335" y="328" width="238" height="34" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="454" y="349" class="card-body" text-anchor="middle">Token sequence</text><path d="M454 364 L454 378" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="335" y="384" width="116" height="47" rx="7" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.5"/><text x="393" y="411.5" class="card-body" text-anchor="middle">B-condition</text><rect x="457" y="384" width="116" height="47" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="515" y="411.5" class="card-body" text-anchor="middle">B-marker</text><text x="454" y="465" class="card-body" text-anchor="middle">Exact span offsets</text><text x="454" y="505" class="chart-label" text-anchor="middle">No inherited annotation results</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70"/>
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Model alternatives</text>
+      <g id="evidence-content-2" data-slot="scientific-content"><rect x="707" y="322" width="170" height="30" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="792" y="341" class="card-body" text-anchor="middle">Text</text><path d="M792 353 L717 372" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M792 353 L867 372" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="647" y="376" width="138" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="716" y="397.5" class="card-body" text-anchor="middle">Dictionary</text><rect x="799" y="376" width="138" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="868" y="397.5" class="card-body" text-anchor="middle">BIO classifier</text><path d="M717 412 L772 437" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M867 412 L812 437" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="695" y="442" width="194" height="34" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="792" y="463" class="card-body" text-anchor="middle">Entity spans</text><text x="792" y="505" class="chart-label" text-anchor="middle">Optional frozen biomedical probe</text></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Qualified relation</text>
+      <g id="evidence-content-3" data-slot="scientific-content"><path d="M1065 374 L1100 349" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M1160 349 L1195 374" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M1200 389 L1156 430" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M1060 389 L1104 430" fill="none" stroke="#245E9D" stroke-width="1.7"/><rect x="983" y="361" width="90" height="31" rx="12" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="1028" y="380" class="card-body" text-anchor="middle">Condition</text><rect x="1085" y="324" width="90" height="31" rx="12" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="1130" y="343" class="card-body" text-anchor="middle">Marker</text><rect x="1187" y="361" width="90" height="31" rx="12" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.5"/><text x="1232" y="380" class="card-body" text-anchor="middle">Assay</text><rect x="1085" y="429" width="90" height="31" rx="12" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.5"/><text x="1130" y="448" class="card-body" text-anchor="middle">Assertion</text><text x="1130" y="505" class="chart-label" text-anchor="middle">Retain polarity and time</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Evaluation reference</text>
+      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1322" y="327" width="324" height="32" rx="4" fill="#EAF3FA" stroke="#DFEAF0" stroke-width="1.5"/><text x="1330" y="347" class="card-body" text-anchor="start">Span</text><text x="1638" y="347" class="card-body" text-anchor="end">Exact offset + type</text><rect x="1322" y="366" width="324" height="32" rx="4" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/><text x="1330" y="386" class="card-body" text-anchor="start">Link</text><text x="1638" y="386" class="card-body" text-anchor="end">Concept ID</text><rect x="1322" y="405" width="324" height="32" rx="4" fill="#EAF3FA" stroke="#DFEAF0" stroke-width="1.5"/><text x="1330" y="425" class="card-body" text-anchor="start">Relation</text><text x="1638" y="425" class="card-body" text-anchor="end">Typed pair</text><rect x="1322" y="444" width="324" height="32" rx="4" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/><text x="1330" y="464" class="card-body" text-anchor="start">Event</text><text x="1638" y="464" class="card-body" text-anchor="end">Assertion qualifiers</text><text x="1484" y="505" class="chart-label" text-anchor="middle">Gold annotations are not graph inputs</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+      <circle cx="324" cy="552" r="9" fill="#23749A"/>
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">The synthetic lexicon is not UMLS or MeSH. Real document-level relations do not imply mention-level evidence spans.</text>
+    </g>
+  </g>
+  
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <g id="workflow-input">
+      <rect id="workflow-node-0" x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+      <text id="text-048" x="142" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-0">INPUT</text>
+      <text id="text-049" x="142" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-0">Annotated documents</text>
+      <text id="text-050" x="142" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Text and offsets</text>
+      <text id="text-051" x="142" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Document groups</text>
+      <text id="text-052" x="142" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Reference labels</text>
+    </g>
+    <path id="workflow-connector-0" d="M252 679 H266" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-1">
+      <rect id="workflow-node-1" x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-053" x="378" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-1">01</text>
+      <text id="text-054" x="378" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-1">Tokenise</text>
+      <text id="text-055" x="378" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Word offsets</text>
+      <text id="text-056" x="378" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">BIO labels</text>
+      <text id="text-057" x="378" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">No split overlap</text>
+    </g>
+    <path id="workflow-connector-1" d="M488 679 H502" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-2">
+      <rect id="workflow-node-2" x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-058" x="614" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-2">02</text>
+      <text id="text-059" x="614" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-2">Recognise</text>
+      <text id="text-060" x="614" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Rules or classifier</text>
+      <text id="text-061" x="614" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Optional encoder</text>
+      <text id="text-062" x="614" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Train-only fit</text>
+    </g>
+    <path id="workflow-connector-2" d="M724 679 H738" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-3">
+      <rect id="workflow-node-3" x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-063" x="850" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-3">03</text>
+      <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">Link</text>
+      <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Known concept IDs</text>
+      <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Unknown abstention</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Local vocabulary</text>
+    </g>
+    <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-4">
+      <rect id="workflow-node-4" x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-068" x="1086" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-4">04</text>
+      <text id="text-069" x="1086" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-4">Extract</text>
+      <text id="text-070" x="1086" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Typed relation</text>
+      <text id="text-071" x="1086" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Negation and time</text>
+      <text id="text-072" x="1086" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Evidence span</text>
+    </g>
+    <path id="workflow-connector-4" d="M1196 679 H1210" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-5">
+      <rect id="workflow-node-5" x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
+      <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">Score</text>
+      <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Exact span F1</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Link / event F1</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Failure counts</text>
+    </g>
+    <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-output">
+      <rect id="workflow-node-6" x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+      <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
+      <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">Entity registry</text>
+      <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Mentions and relations</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Corpus candidates</text>
+      <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Graph inputs</text>
+    </g>
+  </g>
+  
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">Extracted entities and qualified relations remain source assertions, not automatically validated facts.</text>
+  </g>
+</svg>

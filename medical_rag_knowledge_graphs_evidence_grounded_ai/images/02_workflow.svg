@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">SPARSE, DENSE AND HYBRID MEDICAL RETRIEVAL</title>
+  <desc id="desc">MMAI09.02 | Matched relevance evaluation and approximate candidate search. Conceptual scientific workflow, not experimental results.</desc>
+  
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/>
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD"/>
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">SPARSE, DENSE AND HYBRID MEDICAL RETRIEVAL</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">MMAI09.02 | Matched relevance evaluation and approximate candidate search</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <g id="source-documents" stroke="#7298B0" stroke-width="2.5" stroke-linejoin="round"><rect x="69" y="129" width="61" height="81" rx="5" fill="#D9E7F1"/><rect x="61" y="120" width="61" height="81" rx="5" fill="#FFFFFF"/><path d="M72 141 H111 M72 153 H111 M72 165 H102 M72 177 H109" fill="none" stroke-width="2"/><circle cx="118" cy="196" r="12" fill="#E0F2EC"/><path d="M113 196 H123 M118 191 V201" stroke-width="1.7" fill="none"/></g>
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">CORPUS AND QUERIES</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Current stage 01</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Fixed passage IDs</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">Independent qrels</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">Sparse scoring</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">TF-IDF and BM25</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Term frequency saturation</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Length normalisation</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Dense scoring</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">SVD and L2 normalisation</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Optional MedCPT encoders</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">Raw dot product</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Approximation</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Random hyperplanes</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Hamming candidates</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Exact reranking</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Comparison</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Reciprocal rank fusion</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">Recall@5, MRR and nDCG</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">Query-type breakdown</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">RETRIEVAL BENCHMARK</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Analysis focus</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Match candidate corpus</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Compare rankers fairly</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Separate exact and ANN</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">Use eligible evidence only</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">No empirical scores shown</text>
+    </g>
+    
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70"/>
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">BM25 term weighting</text>
+      <g id="evidence-content-1" data-slot="scientific-content"><rect x="308" y="327" width="292" height="32" rx="4" fill="#EAF3FA" stroke="#DFEAF0" stroke-width="1.5"/><text x="316" y="347" class="card-body" text-anchor="start">Term frequency</text><text x="592" y="347" class="card-body" text-anchor="end">f(t,d)</text><rect x="308" y="366" width="292" height="32" rx="4" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/><text x="316" y="386" class="card-body" text-anchor="start">Document frequency</text><text x="592" y="386" class="card-body" text-anchor="end">df(t)</text><rect x="308" y="405" width="292" height="32" rx="4" fill="#EAF3FA" stroke="#DFEAF0" stroke-width="1.5"/><text x="316" y="425" class="card-body" text-anchor="start">Length</text><text x="592" y="425" class="card-body" text-anchor="end">d / avg(d)</text><rect x="308" y="444" width="292" height="32" rx="4" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/><text x="316" y="464" class="card-body" text-anchor="start">Score</text><text x="592" y="464" class="card-body" text-anchor="end">sum of term weights</text><text x="454" y="505" class="chart-label" text-anchor="middle">Fixed k1 and b</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70"/>
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Dense vector similarity</text>
+      <g id="evidence-content-2" data-slot="scientific-content"><text x="740" y="351" class="chart-label" text-anchor="middle">feature 1</text><rect x="722" y="365" width="38" height="29" rx="3" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.5"/><rect x="722" y="398" width="38" height="29" rx="3" fill="#236CDE" stroke="#B6CFDE" stroke-width="1.5"/><rect x="722" y="431" width="38" height="29" rx="3" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="710" y="383" class="chart-label" text-anchor="end">q</text><text x="786" y="351" class="chart-label" text-anchor="middle">feature 2</text><rect x="768" y="365" width="38" height="29" rx="3" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><rect x="768" y="398" width="38" height="29" rx="3" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.5"/><rect x="768" y="431" width="38" height="29" rx="3" fill="#236CDE" stroke="#B6CFDE" stroke-width="1.5"/><text x="710" y="416" class="chart-label" text-anchor="end">d1</text><text x="832" y="351" class="chart-label" text-anchor="middle">feature 3</text><rect x="814" y="365" width="38" height="29" rx="3" fill="#236CDE" stroke="#B6CFDE" stroke-width="1.5"/><rect x="814" y="398" width="38" height="29" rx="3" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><rect x="814" y="431" width="38" height="29" rx="3" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.5"/><text x="710" y="449" class="chart-label" text-anchor="end">d2</text><text x="792" y="505" class="chart-label" text-anchor="middle">Schematic embedding dimensions</text></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Approximate candidates</text>
+      <g id="evidence-content-3" data-slot="scientific-content"><rect x="1020" y="329" width="220" height="34" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="350" class="card-body" text-anchor="middle">Dense vector</text><path d="M1130 364 L1130 376" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="1020" y="381" width="220" height="34" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="402" class="card-body" text-anchor="middle">Hyperplane code</text><path d="M1130 416 L1130 428" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="1020" y="433" width="220" height="34" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1130" y="454" class="card-body" text-anchor="middle">Hamming candidates</text><text x="1130" y="505" class="chart-label" text-anchor="middle">Exact score reranks candidates</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Rank fusion</text>
+      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1399" y="322" width="170" height="30" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="341" class="card-body" text-anchor="middle">Query</text><path d="M1484 353 L1409 372" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M1484 353 L1559 372" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="1339" y="376" width="138" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1408" y="397.5" class="card-body" text-anchor="middle">BM25 list</text><rect x="1491" y="376" width="138" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1560" y="397.5" class="card-body" text-anchor="middle">Dense list</text><path d="M1409 412 L1464 437" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><path d="M1559 412 L1504 437" fill="none" stroke="#245E9D" stroke-width="1.7" marker-end="url(#arr)"/><rect x="1387" y="442" width="194" height="34" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="463" class="card-body" text-anchor="middle">RRF list</text><text x="1484" y="505" class="chart-label" text-anchor="middle">Rank-based, not raw-score fusion</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+      <circle cx="324" cy="552" r="9" fill="#23749A"/>
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">MedCPT is optional; the default dense baseline is classical SVD. ANN uses a code scan, not production-scale indexing.</text>
+    </g>
+  </g>
+  
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <g id="workflow-input">
+      <rect id="workflow-node-0" x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+      <text id="text-048" x="142" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-0">INPUT</text>
+      <text id="text-049" x="142" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-0">Corpus contract</text>
+      <text id="text-050" x="142" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Passages and queries</text>
+      <text id="text-051" x="142" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Eligible set</text>
+      <text id="text-052" x="142" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Qrels held aside</text>
+    </g>
+    <path id="workflow-connector-0" d="M252 679 H266" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-1">
+      <rect id="workflow-node-1" x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-053" x="378" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-1">01</text>
+      <text id="text-054" x="378" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-1">Sparse index</text>
+      <text id="text-055" x="378" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">TF-IDF and BM25</text>
+      <text id="text-056" x="378" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Lexical matching</text>
+      <text id="text-057" x="378" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Fixed settings</text>
+    </g>
+    <path id="workflow-connector-1" d="M488 679 H502" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-2">
+      <rect id="workflow-node-2" x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-058" x="614" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-2">02</text>
+      <text id="text-059" x="614" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-2">Dense index</text>
+      <text id="text-060" x="614" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">SVD or MedCPT</text>
+      <text id="text-061" x="614" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Query vectors</text>
+      <text id="text-062" x="614" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Passage vectors</text>
+    </g>
+    <path id="workflow-connector-2" d="M724 679 H738" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-3">
+      <rect id="workflow-node-3" x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-063" x="850" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-3">03</text>
+      <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">ANN search</text>
+      <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Binary codes</text>
+      <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Hamming distance</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Candidate subset</text>
+    </g>
+    <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-4">
+      <rect id="workflow-node-4" x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-068" x="1086" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-4">04</text>
+      <text id="text-069" x="1086" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-4">Fuse rankings</text>
+      <text id="text-070" x="1086" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Reciprocal rank</text>
+      <text id="text-071" x="1086" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Union of lists</text>
+      <text id="text-072" x="1086" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Matched top-k</text>
+    </g>
+    <path id="workflow-connector-4" d="M1196 679 H1210" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-5">
+      <rect id="workflow-node-5" x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
+      <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">Evaluate</text>
+      <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Per-query metrics</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Approximation recall</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Scoring time</text>
+    </g>
+    <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-output">
+      <rect id="workflow-node-6" x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+      <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
+      <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">Ranked evidence</text>
+      <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">IDs, ranks, scores</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Metrics and config</text>
+      <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Next RAG stage</text>
+    </g>
+  </g>
+  
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">Retrieval relevance and approximation accuracy answer different questions and are reported separately.</text>
+  </g>
+</svg>
