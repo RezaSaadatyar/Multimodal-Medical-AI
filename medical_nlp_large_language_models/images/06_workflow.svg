@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">MEDICAL LLM EVALUATION AND GENERATIVE RELIABILITY</title>
+  <desc id="desc">MMAI07.06 | Matched QA comparisons and independent fictional clinical qualifier challenges. Task-specific factual and selective-prediction evaluation is bounded by independent references; no claim of clinical deployment or faithful reasoning.</desc>
+  <!-- V1.1 preserves V1.0 geometry and role styles. Replace placeholder content, not the visual system. Do not inherit any study-specific numbers or methods. -->
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/>
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD"/>
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">MEDICAL LLM EVALUATION AND GENERATIVE RELIABILITY</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">MMAI07.06 | Matched QA comparisons and independent fictional clinical qualifier challenges</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <!-- Select the actual source representation; anatomy is optional. A measured trace requires real data and local provenance. Keep source content within x=38 to x=342. -->
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <g id="document-source" stroke="#7298B0" stroke-width="2.5" stroke-linejoin="round"><path d="M68 120 H115 L133 138 V221 H68 Z" fill="#D9E7F1"/><path d="M115 120 V138 H133" fill="none"/><path d="M80 151 H121 M80 165 H121 M80 179 H115 M80 193 H108" stroke="#245E9D" stroke-width="2" fill="none"/></g>
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">PREDICTIONS</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Stage 03 / 04 / 05</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Matched case IDs</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">Fictional note challenge</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">QA benchmark</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Same case and reference</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Accuracy and macro F1</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Free output separate</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Calibration</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">Validation temperature</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Held-out Brier / NLL</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">Conditional scores</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Clinical extraction</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">Source span and entity</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">Assertion and time</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Patient vs family</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Selective prediction</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Validation threshold</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">Risk and coverage</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">Group bootstrap</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">LANGUAGE RELIABILITY</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Analysis focus</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Match prediction identity</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Keep invalid outputs</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Audit clinical qualifiers</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">Report risk with coverage</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">Controlled tests only</text>
+    </g>
+    <!-- Evidence slots: prefer complementary stage-specific visual explanations, real plots, compact tables or faithful method schematics. Use card-heading, card-body, chart-label and qualification. No invented numerical evidence. Default content bounds: 14 units horizontal padding, y=319 to 512. Panel count is adaptable. -->
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70"/>
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">Matched evaluation</text>
+      <g id="evidence-content-1" data-slot="scientific-content"><rect x="325" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="454" y="344" class="card-body" text-anchor="middle">Prediction table</text><path d="M454 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="325" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="454" y="402" class="card-body" text-anchor="middle">Identity / reference check</text><path d="M454 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="325" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="454" y="460" class="card-body" text-anchor="middle">Task-specific metrics</text><text x="454" y="510" class="card-body" text-anchor="middle">No hidden retraining</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70"/>
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Calibration</text>
+      <g id="evidence-content-2" data-slot="scientific-content"><rect x="663" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="792" y="344" class="card-body" text-anchor="middle">Validation probabilities</text><path d="M792 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="663" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="792" y="402" class="card-body" text-anchor="middle">Fit temperature</text><path d="M792 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="663" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="792" y="460" class="card-body" text-anchor="middle">Held-out reliability</text><text x="792" y="510" class="card-body" text-anchor="middle">No Test fitting</text></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Clinical qualifiers</text>
+      <g id="evidence-content-3" data-slot="scientific-content"><text x="1130" y="333" class="card-body" text-anchor="middle">Fictional note (illustrative)</text><rect x="991" y="349" width="278" height="36" rx="4" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.2"/><text x="1130" y="371" class="card-body" text-anchor="middle">The patient denies fever now.</text><rect x="999" y="400" width="129" height="32" rx="4" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2"/><text x="1063.5" y="420" class="card-body" text-anchor="middle">Entity: fever</text><rect x="1134" y="400" width="126" height="32" rx="4" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2"/><text x="1197" y="420" class="card-body" text-anchor="middle">Assertion: absent</text><rect x="999" y="443" width="129" height="32" rx="4" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2"/><text x="1063.5" y="463" class="card-body" text-anchor="middle">Time: current</text><rect x="1134" y="443" width="126" height="32" rx="4" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2"/><text x="1197" y="463" class="card-body" text-anchor="middle">Subject: patient</text><text x="1130" y="499" class="card-body" text-anchor="middle">Source span and qualifiers checked</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Factuality and coverage</text>
+      <g id="evidence-content-4" data-slot="scientific-content"><rect x="1355" y="322" width="258" height="35" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="344" class="card-body" text-anchor="middle">Parse output</text><path d="M1484 361 V376" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="380" width="258" height="35" rx="7" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="402" class="card-body" text-anchor="middle">Source / qualifier check</text><path d="M1484 419 V434" fill="none" stroke="#245E9D" stroke-width="2" marker-end="url(#arr)"/><rect x="1355" y="438" width="258" height="35" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.5"/><text x="1484" y="460" class="card-body" text-anchor="middle">Abstain or record error</text><text x="1484" y="510" class="card-body" text-anchor="middle">Unsupported ≠ contradicted</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+      <circle cx="324" cy="552" r="9" fill="#23749A"/>
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">Conceptual schematic of the implemented learning path; no experimental results are presented.</text>
+    </g>
+  </g>
+  <!-- Use words such as 64 to 4 for dimensions inside labels; use graphical arrowheads for actual connections. Do not force parallel alternatives into a serial chain. -->
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <g id="workflow-input">
+      <rect id="workflow-node-0" x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+      <text id="text-048" x="142" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-0">INPUT</text>
+      <text id="text-049" x="142" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-0">Inputs</text>
+      <text id="text-050" x="142" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">QA predictions</text>
+      <text id="text-051" x="142" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Source references</text>
+      <text id="text-052" x="142" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Fictional notes</text>
+    </g>
+    <path id="workflow-connector-0" d="M252 679 H266" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-1">
+      <rect id="workflow-node-1" x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-053" x="378" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-1">01</text>
+      <text id="text-054" x="378" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-1">Match</text>
+      <text id="text-055" x="378" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Case and group keys</text>
+      <text id="text-056" x="378" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Version / task</text>
+      <text id="text-057" x="378" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Reference equality</text>
+    </g>
+    <path id="workflow-connector-1" d="M488 679 H502" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-2">
+      <rect id="workflow-node-2" x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-058" x="614" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-2">02</text>
+      <text id="text-059" x="614" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-2">Score</text>
+      <text id="text-060" x="614" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Task metrics</text>
+      <text id="text-061" x="614" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Invalid responses</text>
+      <text id="text-062" x="614" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Group uncertainty</text>
+    </g>
+    <path id="workflow-connector-2" d="M724 679 H738" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-3">
+      <rect id="workflow-node-3" x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-063" x="850" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-3">03</text>
+      <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">Calibrate</text>
+      <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Validation only</text>
+      <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Temperature</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Fixed threshold</text>
+    </g>
+    <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-4">
+      <rect id="workflow-node-4" x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-068" x="1086" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-4">04</text>
+      <text id="text-069" x="1086" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-4">Extract</text>
+      <text id="text-070" x="1086" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Entity and span</text>
+      <text id="text-071" x="1086" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Assertion / time</text>
+      <text id="text-072" x="1086" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Experiencer</text>
+    </g>
+    <path id="workflow-connector-4" d="M1196 679 H1210" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-5">
+      <rect id="workflow-node-5" x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
+      <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">Audit</text>
+      <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Unsupported claim</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Contradiction / omission</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Risk–coverage</text>
+    </g>
+    <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-output">
+      <rect id="workflow-node-6" x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+      <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
+      <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">Artefacts</text>
+      <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Language benchmark</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Factuality errors</text>
+      <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">Abstention metrics</text>
+    </g>
+  </g>
+  <!-- Use a concise supported scientific summary in prose. After adapting the figure, remove placeholders and verify a complete final render at native and intended display size. -->
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">Task-specific factual and selective-prediction evaluation is bounded by independent references; no claim of clinical deployment or faithful reasoning.</text>
+  </g>
+</svg>

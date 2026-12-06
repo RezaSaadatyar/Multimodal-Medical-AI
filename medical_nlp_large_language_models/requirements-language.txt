@@ -1,0 +1,13 @@
+# MMAI07 language-specific dependencies; retain the compatible Colab PyTorch runtime.
+# Install only missing compatible packages; this is a candidate range, not a tested lock.
+# The trusted Microsoft BiomedBERT .bin route requires PyTorch >= 2.6 weights-only loading.
+# Do not reinstall CUDA/PyTorch automatically. Root requirements cover scientific packages and pyarrow.
+transformers>=4.52,<5
+datasets>=3,<5
+peft>=0.15,<1
+accelerate>=1.2,<2
+safetensors>=0.4.5
+packaging
+# tokenizers and huggingface_hub are resolved by Transformers/Datasets.
+# Optional CUDA-only branch: install a compatible bitsandbytes release (>=0.45.2).
+# Verify actual CUDA/GPU support and pip check before using QLoRA.
