@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="title desc">
+  <title id="title">MEDICAL VQA, REPORT GENERATION &amp; MULTIMODAL GENERATIVE AI</title>
+  <desc id="desc">MMAI08.05 | Separate text generation, reference claims and image-fidelity demonstrations. All diagrams are conceptual, not empirical results.</desc>
+  <!-- V1.1 preserves V1.0 geometry and role styles. Replace placeholder content, not the visual system. Do not inherit any study-specific numbers or methods. -->
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D"/>
+    </marker>
+    <style>text { font-family: DejaVu Sans, Arial, sans-serif; font-weight: 400; }
+.figure-title { font-size:23px; font-weight:700; fill:#173453; }
+.subtitle { font-size:15px; fill:#54738A; }
+.source-heading { font-size:11.5px; font-weight:700; fill:#53738A; }
+.source-label { font-size:13px; fill:#173453; }
+.context-heading { font-size:15px; font-weight:700; fill:#173453; }
+.context-body { font-size:13.5px; fill:#506C7E; }
+.section-label { font-size:13.2px; font-weight:700; fill:#FFFFFF; }
+.focus-heading { font-size:16.5px; font-weight:700; fill:#173453; }
+.focus-body { font-size:13.1px; fill:#506C7E; }
+.qualification { font-size:11.5px; font-weight:700; fill:#506C7E; }
+.card-heading { font-size:13.5px; font-weight:700; fill:#FFFFFF; }
+.card-body { font-size:12.1px; fill:#506C7E; }
+.chart-label { font-size:11.8px; fill:#506C7E; }
+.scientific-note { font-size:12.1px; font-weight:700; fill:#173453; }
+.workflow-id { font-size:12.5px; font-weight:700; fill:#506C7E; }
+.workflow-heading { font-size:15px; font-weight:700; fill:#173453; }
+.workflow-body { font-size:12.1px; fill:#506C7E; }
+.terminal-id { font-size:12.5px; font-weight:700; fill:#DBF2EF; }
+.terminal-heading { font-size:15px; font-weight:700; fill:#FFFFFF; }
+.terminal-body { font-size:12.1px; fill:#DBF2EF; }
+.footer { font-size:13.3px; fill:#54738A; }</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD"/>
+  <g id="band-0-header">
+    <text id="text-001" x="30" y="38" class="figure-title" data-container="canvas">MEDICAL VQA, REPORT GENERATION &amp; MULTIMODAL GENERATIVE AI</text>
+    <text id="text-002" x="30" y="67" class="subtitle" data-container="canvas">MMAI08.05 | Separate text generation, reference claims and image-fidelity demonstrations</text>
+  </g>
+  <g id="band-1-context">
+    <rect id="context-container" x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <!-- Select the actual source representation; anatomy is optional. A measured trace requires real data and local provenance. Keep source content within x=38 to x=342. -->
+    <g id="source-schematic" data-slot="replace-for-actual-data-source">
+      <text id="text-003" x="153" y="110" class="source-heading" data-container="context-container">IMAGE-CONDITIONED TASKS</text>
+      <text id="text-004" x="153" y="157" class="source-label" data-container="context-container">Question or report</text>
+      <text id="text-005" x="153" y="182" class="source-label" data-container="context-container">Latent region labels</text>
+      <text id="text-006" x="153" y="207" class="source-label" data-container="context-container">Independent reference</text>
+    <rect x="50" y="120" width="80" height="80" rx="5" fill="#EAF3FA" stroke="#7298B0" stroke-width="1.3"/><circle cx="73" cy="160" r="13" fill="#7298B0"/><circle cx="108" cy="160" r="9" fill="#D1A073"/><line x1="54" y1="209" x2="125" y2="209" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><text x="89" y="225" class="chart-label" text-anchor="middle">Schematic</text></g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" class="context-heading" data-container="context-container">VQA</text>
+      <text id="text-008" x="358" y="148" class="context-body" data-container="context-container">Region-specific binary QA</text>
+      <text id="text-009" x="358" y="174" class="context-body" data-container="context-container">Matched / wrong image</text>
+      <text id="text-010" x="358" y="200" class="context-body" data-container="context-container">Question intervention</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="690" y="115" class="context-heading" data-container="context-container">Reports</text>
+      <text id="text-012" x="690" y="148" class="context-body" data-container="context-container">Autoregressive tokens</text>
+      <text id="text-013" x="690" y="174" class="context-body" data-container="context-container">Two region claims</text>
+      <text id="text-014" x="690" y="200" class="context-body" data-container="context-container">Strict output parsing</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1020" y="115" class="context-heading" data-container="context-container">Image generation</text>
+      <text id="text-016" x="1020" y="148" class="context-body" data-container="context-container">VAE / diffusion / flow theory</text>
+      <text id="text-017" x="1020" y="174" class="context-body" data-container="context-container">MIP07 owns generators</text>
+      <text id="text-018" x="1020" y="200" class="context-body" data-container="context-container">Blur fidelity control</text>
+    </g>
+    <g id="context-module-4">
+      <text id="text-019" x="1360" y="115" class="context-heading" data-container="context-container">Evidence</text>
+      <text id="text-020" x="1360" y="148" class="context-body" data-container="context-container">Claim categories</text>
+      <text id="text-021" x="1360" y="174" class="context-body" data-container="context-container">Paired MAE / PSNR</text>
+      <text id="text-022" x="1360" y="200" class="context-body" data-container="context-container">No observed image promotion</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect id="analysis-container" x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5"/>
+    <g id="analysis-focus">
+      <rect id="section-label-box" x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5"/>
+      <text id="text-023" x="157" y="293" class="section-label" text-anchor="middle" data-container="section-label-box">GENERATION AND FIDELITY</text>
+      <rect id="focus-card" x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
+      <text id="text-024" x="54" y="344" class="focus-heading" data-container="focus-card">Analysis focus</text>
+      <text id="text-025" x="54" y="389" class="focus-body" data-container="focus-card">Separate QA and reports</text>
+      <text id="text-026" x="54" y="416" class="focus-body" data-container="focus-card">Reference claim checks</text>
+      <text id="text-027" x="54" y="443" class="focus-body" data-container="focus-card">Conditional image theory</text>
+      <text id="text-028" x="54" y="470" class="focus-body" data-container="focus-card">No medical deployment</text>
+      <text id="text-029" x="54" y="508" class="qualification" data-container="focus-card">Synthetic fidelity control</text>
+    </g>
+    <!-- Evidence slots: prefer complementary stage-specific visual explanations, real plots, compact tables or faithful method schematics. Use card-heading, card-body, chart-label and qualification. No invented numerical evidence. Default content bounds: 14 units horizontal padding, y=319 to 512. Panel count is adaptable. -->
+    <g id="evidence-panel-1">
+      <rect id="evidence-card-1" x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-1" d="M303 272 H605 Q616 272 616 283 V305 H292 V283 Q292 272 303 272 Z" fill="#174B70"/>
+      <text id="text-030" x="454.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-1">Question answer</text>
+      <g id="evidence-content-1" data-slot="scientific-content">
+        <rect x="314.0" y="342" width="37" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="332.5" y="361" class="chart-label" text-anchor="middle">V₁</text><rect x="354.0" y="342" width="37" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="372.5" y="361" class="chart-label" text-anchor="middle">V₂</text><rect x="394.0" y="342" width="37" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="412.5" y="361" class="chart-label" text-anchor="middle">V₃</text><rect x="434.0" y="342" width="37" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="452.5" y="361" class="chart-label" text-anchor="middle">BOS</text><rect x="474.0" y="342" width="37" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="492.5" y="361" class="chart-label" text-anchor="middle">Q</text><rect x="514.0" y="342" width="37" height="30" rx="3" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.3"/><text x="532.5" y="361" class="chart-label" text-anchor="middle">A</text><rect x="554.0" y="342" width="37" height="30" rx="3" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.3"/><text x="572.5" y="361" class="chart-label" text-anchor="middle">EOS</text><line x1="454" y1="375" x2="454" y2="390" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><rect x="384" y="393" width="140" height="20" rx="5" fill="#FFFFFF" stroke="#7298B0" stroke-width="1.3"/><text x="454" y="407" class="chart-label" text-anchor="middle">Embedding / decoder</text><text x="454" y="435" class="card-body" text-anchor="middle">Image and question</text><text x="454" y="462" class="card-body" text-anchor="middle">Conditional answer</text><text x="454" y="489" class="card-body" text-anchor="middle">Explicit reference</text></g>
+    </g>
+    <g id="evidence-panel-2">
+      <rect id="evidence-card-2" x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-2" d="M641 272 H943 Q954 272 954 283 V305 H630 V283 Q630 272 641 272 Z" fill="#174B70"/>
+      <text id="text-034" x="792.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-2">Report claims</text>
+      <g id="evidence-content-2" data-slot="scientific-content">
+        <rect x="651.0" y="342" width="44" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="673.0" y="361" class="chart-label" text-anchor="middle">BOS</text><rect x="698.0" y="342" width="44" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="720.0" y="361" class="chart-label" text-anchor="middle">left</text><rect x="745.0" y="342" width="44" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="767.0" y="361" class="chart-label" text-anchor="middle">present</text><rect x="792.0" y="342" width="44" height="30" rx="3" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="814.0" y="361" class="chart-label" text-anchor="middle">right</text><rect x="839.0" y="342" width="44" height="30" rx="3" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.3"/><text x="861.0" y="361" class="chart-label" text-anchor="middle">absent</text><rect x="886.0" y="342" width="44" height="30" rx="3" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.3"/><text x="908.0" y="361" class="chart-label" text-anchor="middle">EOS</text><line x1="792" y1="375" x2="792" y2="390" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><rect x="722" y="393" width="140" height="20" rx="5" fill="#FFFFFF" stroke="#7298B0" stroke-width="1.3"/><text x="792" y="407" class="chart-label" text-anchor="middle">Embedding / decoder</text><text x="792" y="435" class="card-body" text-anchor="middle">Left status</text><text x="792" y="462" class="card-body" text-anchor="middle">Right status</text><text x="792" y="489" class="card-body" text-anchor="middle">EOS and parser</text></g>
+    </g>
+    <g id="evidence-panel-3">
+      <rect id="evidence-card-3" x="968" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-3" d="M979 272 H1281 Q1292 272 1292 283 V305 H968 V283 Q968 272 979 272 Z" fill="#174B70"/>
+      <text id="text-038" x="1130.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-3">Image fidelity</text>
+      <g id="evidence-content-3" data-slot="scientific-content">
+        <rect x="1033" y="325" width="84" height="84" rx="5" fill="#EAF3FA" stroke="#7298B0" stroke-width="1.3"/><circle cx="1055" cy="368" r="13" fill="#7298B0"/><circle cx="1095" cy="368" r="10" fill="#D1A073"/><rect x="1143" y="325" width="84" height="84" rx="5" fill="#EAF3FA" stroke="#7298B0" stroke-width="1.3"/><circle cx="1165" cy="368" r="13" fill="#B8CFDE"/><circle cx="1205" cy="368" r="10" fill="#DFBEA2"/><line x1="1122" y1="367" x2="1138" y2="367" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><text x="1130" y="435" class="card-body" text-anchor="middle">Reference phantom</text><text x="1130" y="462" class="card-body" text-anchor="middle">Blurred estimate</text><text x="1130" y="489" class="card-body" text-anchor="middle">MAE / MSE / PSNR</text></g>
+    </g>
+    <g id="evidence-panel-4">
+      <rect id="evidence-card-4" x="1306" y="272" width="356" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
+      <path id="evidence-header-4" d="M1317 272 H1651 Q1662 272 1662 283 V305 H1306 V283 Q1306 272 1317 272 Z" fill="#174B70"/>
+      <text id="text-042" x="1484.0" y="294" class="card-heading" text-anchor="middle" data-container="evidence-card-4">Independent verifier</text>
+      <g id="evidence-content-4" data-slot="scientific-content">
+        <rect x="1368" y="330" width="100" height="31" rx="5" fill="#D9E7F1" stroke="#7298B0" stroke-width="1.3"/><text x="1418" y="349" class="chart-label" text-anchor="middle">Reference</text><rect x="1500" y="330" width="100" height="31" rx="5" fill="#E0F2EC" stroke="#7298B0" stroke-width="1.3"/><text x="1550" y="349" class="chart-label" text-anchor="middle">Prediction</text><line x1="1418" y1="363" x2="1456" y2="380" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><line x1="1550" y1="363" x2="1512" y2="380" stroke="#245E9D" stroke-width="1.6" marker-end="url(#arr)"/><rect x="1409" y="382" width="150" height="30" rx="5" fill="#FFFFFF" stroke="#7298B0" stroke-width="1.3"/><text x="1484" y="401" class="chart-label" text-anchor="middle">Independent check</text><text x="1484" y="435" class="card-body" text-anchor="middle">Supported or contradicted</text><text x="1484" y="462" class="card-body" text-anchor="middle">Unsupported or duplicate</text><text x="1484" y="489" class="card-body" text-anchor="middle">Omitted claims</text></g>
+    </g>
+    <g id="optional-scientific-note" data-optional="true">
+      <rect id="note-strip" x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5"/>
+      <circle cx="324" cy="552" r="9" fill="#23749A"/>
+      <text id="text-046" x="324" y="556" class="scientific-note" text-anchor="middle" style="fill:#FFFFFF; font-size:12px">i</text>
+      <text id="text-047" x="342" y="556" class="scientific-note" data-container="note-strip">Conceptual scientific design. No experimental performance or clinical finding is shown.</text>
+    </g>
+  </g>
+  <!-- Use words such as 64 to 4 for dimensions inside labels; use graphical arrowheads for actual connections. Do not force parallel alternatives into a serial chain. -->
+  <g id="band-3-workflow">
+    <rect id="workflow-container" x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2"/>
+    <g id="workflow-input">
+      <rect id="workflow-node-0" x="38" y="613" width="208" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8"/>
+      <text id="text-048" x="142" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-0">INPUT</text>
+      <text id="text-049" x="142" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-0">Image + task</text>
+      <text id="text-050" x="142" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Image and task</text>
+      <text id="text-051" x="142" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">QA or report</text>
+      <text id="text-052" x="142" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-0">Independent labels</text>
+    </g>
+    <path id="workflow-connector-0" d="M252 679 H266" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-1">
+      <rect id="workflow-node-1" x="274" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-053" x="378" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-1">01</text>
+      <text id="text-054" x="378" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-1">Group split</text>
+      <text id="text-055" x="378" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Case groups</text>
+      <text id="text-056" x="378" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Train / Val / Test</text>
+      <text id="text-057" x="378" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-1">Before instructions</text>
+    </g>
+    <path id="workflow-connector-1" d="M488 679 H502" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-2">
+      <rect id="workflow-node-2" x="510" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-058" x="614" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-2">02</text>
+      <text id="text-059" x="614" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-2">Train decoder</text>
+      <text id="text-060" x="614" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Tiny prefix model</text>
+      <text id="text-061" x="614" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">QA / report targets</text>
+      <text id="text-062" x="614" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-2">Autoregressive loss</text>
+    </g>
+    <path id="workflow-connector-2" d="M724 679 H738" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-3">
+      <rect id="workflow-node-3" x="746" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-063" x="850" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-3">03</text>
+      <text id="text-064" x="850" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-3">Select on Val</text>
+      <text id="text-065" x="850" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Validation loss</text>
+      <text id="text-066" x="850" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">Selected checkpoint</text>
+      <text id="text-067" x="850" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-3">No Test selection</text>
+    </g>
+    <path id="workflow-connector-3" d="M960 679 H974" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-4">
+      <rect id="workflow-node-4" x="982" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-068" x="1086" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-4">04</text>
+      <text id="text-069" x="1086" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-4">Generate Test</text>
+      <text id="text-070" x="1086" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Generated answer</text>
+      <text id="text-071" x="1086" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Two report claims</text>
+      <text id="text-072" x="1086" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-4">Wrong image control</text>
+    </g>
+    <path id="workflow-connector-4" d="M1196 679 H1210" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-process-5">
+      <rect id="workflow-node-5" x="1218" y="613" width="208" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
+      <text id="text-073" x="1322" y="636" class="workflow-id" text-anchor="middle" data-container="workflow-node-5">05</text>
+      <text id="text-074" x="1322" y="662" class="workflow-heading" text-anchor="middle" data-container="workflow-node-5">Verify / score</text>
+      <text id="text-075" x="1322" y="684" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Independent claims</text>
+      <text id="text-076" x="1322" y="704" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Paired blur fidelity</text>
+      <text id="text-077" x="1322" y="724" class="workflow-body" text-anchor="middle" data-container="workflow-node-5">Separate tasks</text>
+    </g>
+    <path id="workflow-connector-5" d="M1432 679 H1446" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr)"/>
+    <g id="workflow-output">
+      <rect id="workflow-node-6" x="1454" y="613" width="208" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8"/>
+      <text id="text-078" x="1558" y="636" class="terminal-id" text-anchor="middle" data-container="workflow-node-6">OUTPUT</text>
+      <text id="text-079" x="1558" y="662" class="terminal-heading" text-anchor="middle" data-container="workflow-node-6">Separate metrics</text>
+      <text id="text-080" x="1558" y="684" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">QA and report tables</text>
+      <text id="text-081" x="1558" y="704" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">MAE / MSE / PSNR</text>
+      <text id="text-082" x="1558" y="724" class="terminal-body" text-anchor="middle" data-container="workflow-node-6">No clinical findings</text>
+    </g>
+  </g>
+  <!-- Use a concise supported scientific summary in prose. After adapting the figure, remove placeholders and verify a complete final render at native and intended display size. -->
+  <g id="band-4-summary">
+    <text id="text-083" x="30" y="792" class="footer" data-container="canvas">The image-fidelity example is deterministic blur, not an executed VAE, diffusion model or modality translation.</text>
+  </g>
+</svg>

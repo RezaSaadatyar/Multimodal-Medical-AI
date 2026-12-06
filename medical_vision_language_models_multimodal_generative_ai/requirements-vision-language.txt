@@ -1,0 +1,13 @@
+# Candidate compatible ranges, not an executed lockfile. Preserve existing Colab PyTorch/CUDA/torchvision.
+# Install only missing compatible packages. Run pip check and restart kernel only when required.
+transformers>=4.52,<5
+accelerate>=1.2,<2
+peft>=0.15,<1
+safetensors>=0.4.5
+huggingface_hub>=0.30,<1
+datasets>=3,<5
+pyarrow
+packaging
+nbformat>=5.9,<6
+# Optional genuine four-bit branch: compatible bitsandbytes>=0.45.2 on a supported GPU.
+# Optional frozen OpenCLIP extension remains pending weight/encoder compatibility.
