@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="531" viewBox="0 0 1460 531" role="img" aria-labelledby="title description">
+  <title id="title">Fit on source groups and evaluate both held-out domains</title>
+  <desc id="description">Only source Training records fit preprocessing and local self-supervision. Labelled Training subsets fit probes and source Validation selects them. Fixed pipelines are evaluated on source Test and an independent simulated shifted target.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="529" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Fit on source groups and evaluate both held-out domains</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI02.06 | Label budgets, selection and independent simulated domain shift</text>
+  <rect x="36" y="115" width="344" height="136" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="145" class="heading" text-anchor="start">Source Training</text>
+  <text x="56" y="173" class="body" text-anchor="start">Full purpose-specific training input</text>
+  <text x="56" y="196" class="body" text-anchor="start">Nested labelled group budgets</text>
+  <text x="56" y="219" class="body" text-anchor="start">Standardiser and local pretraining</text>
+  <rect x="36" y="283" width="344" height="126" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="313" class="heading" text-anchor="start">Source Validation</text>
+  <text x="56" y="341" class="body" text-anchor="start">Fixed labelled selection sample</text>
+  <text x="56" y="364" class="body" text-anchor="start">Count its labels separately</text>
+  <rect x="484" y="166" width="426" height="158" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="504" y="196" class="heading" text-anchor="start">Source-fitted pipeline</text>
+  <text x="504" y="224" class="body" text-anchor="start">Frozen representation</text>
+  <text x="504" y="247" class="body" text-anchor="start">Fit probe on the labelled Training subset</text>
+  <text x="504" y="270" class="body" text-anchor="start">Select probe on source Validation</text>
+  <rect x="1014" y="115" width="410" height="136" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1034" y="145" class="heading" text-anchor="start">Source Test</text>
+  <text x="1034" y="173" class="body" text-anchor="start">Fixed source partitions</text>
+  <text x="1034" y="196" class="body" text-anchor="start">Held-out labels used for scoring</text>
+  <rect x="1014" y="283" width="410" height="126" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1034" y="313" class="heading" text-anchor="start">Simulated shifted target</text>
+  <text x="1034" y="341" class="body" text-anchor="start">Independent groups and shifted input</text>
+  <text x="1034" y="364" class="body" text-anchor="start">Apply the frozen source pipeline</text>
+  <path d="M392 187 H437 V211 H472" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M392 347 H437 V281 H472" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M922 211 H966 V187 H1002" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M922 281 H966 V347 H1002" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 477 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="506" class="note" text-anchor="start">Report scores by domain. The shifted target is synthetic, and its labels and statistics are excluded from fitting.</text>
+</svg>

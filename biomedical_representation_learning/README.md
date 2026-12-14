@@ -2,7 +2,7 @@
 
 MMAI02 | Presented by Reza Saadatyar (2026).
 
-**Status:** Initial implementation. Six notebooks, reusable code, conceptual figures and optional source interfaces have been authored. Full notebook execution and scientific validation are pending. No clinical findings are claimed.
+**Status:** Six notebooks and their teaching materials have been revised. Execution of the revised source is pending.
 
 ![Conceptual learning sequence](images/study_overview.svg)
 
@@ -29,7 +29,7 @@ The default notebooks use controlled synthetic references; independent optional 
 
 ## 3. Main Results
 
-Pending full execution. No empirical performance, training history, clinical comparison or independent validation is available. Thirty-seven small independent tests passed in the local CPU environment; these establish only the behaviours exercised by the tests.
+Pending full execution. No empirical performance, training history, clinical comparison or independent validation is available. On the previous revision, 37 small independent tests passed in the local CPU environment. The revision was checked statically.
 
 ## 4. Running and Reviewing the Study
 

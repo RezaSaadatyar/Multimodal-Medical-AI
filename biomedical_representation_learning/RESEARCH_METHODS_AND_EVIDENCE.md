@@ -1,6 +1,6 @@
 # Biomedical Representation Learning: Research Methods and Evidence
 
-MMAI02 | **Status:** Initial implementation; full execution and scientific validation pending.
+MMAI02 | **Status:** Source and teaching materials revised. Execution is pending.
 
 The [README](README.md) links the six approved notebooks. This document describes the authored methods and scientific boundaries, not experimental findings.
 
@@ -65,11 +65,11 @@ Within each task compare only compatible records, labels and splits. The classic
 
 ### MMAI02.06 — Self-supervised representation benchmarking
 
-[Notebook 06](code/notebooks/06_self_supervised_representation_benchmarking.ipynb) | [Figure](images/06_self_supervised_representation_benchmarking.svg). Compare raw/scaled, PCA, random and autoencoding/denoising, masked reconstruction and same-modality contrastive representations, with independent next-sample prediction and persistence reference. For InfoNCE, paired augmentations are positive examples; same-group alternatives are excluded from the negative pool. Fit all local pretraining on training groups only. Freeze encoders for logistic probes across nested labelled-group budgets; compare a separately fitted supervised-small-data encoder. Validation labels are counted separately. Apply source-trained probes to an independent simulated shifted target without adaptation. Record effective rank, variance, cosine similarity, group-aware retrieval and duplicate audits. The registry describes source, representation, objective, exposure and configuration; it is not a clinical validation certificate.
+[Notebook 06](code/notebooks/06_self_supervised_representation_benchmarking.ipynb) | [Figure](images/06_self_supervised_representation_benchmarking.svg). Compare a Training-standardised input probe with PCA, a frozen random encoder, autoencoding, denoising, masked reconstruction and same-modality contrastive representations. The independent next-sample demonstration includes a persistence reference. For InfoNCE, paired augmentations are positive examples; same-group alternatives are excluded from the negative pool. Fit all local pretraining on training groups only. Freeze encoders for logistic probes across nested labelled-group budgets; compare a separately fitted supervised-small-data encoder. Validation labels are counted separately. Apply source-trained probes to an independent simulated shifted target without adaptation. Record effective rank, variance, cosine similarity, group-aware retrieval and duplicate audits. The registry describes source, representation, objective, exposure and configuration; it is not a clinical validation certificate.
 
 ## 6. Results and Comparative Analysis
 
-**Pending execution.** No empirical training history, classification score, reconstruction result, clinical conclusion or external validation is claimed. Thirty-seven isolated lightweight tests passed in the local CPU environment. These exercise implementation behaviour rather than whole-notebook or clinical performance. FastICA emitted convergence warnings in a small test and PyTorch emitted a nested-tensor prototype warning. Review actual convergence and model diagnostics during Colab execution.
+**Pending execution.** No empirical training history, classification score, reconstruction result, clinical conclusion or external validation is claimed. On the previous revision, 37 isolated lightweight tests passed in a local CPU environment. The revised notebooks and modules were checked statically for Python syntax and figure references. FastICA emitted convergence warnings in a small test and PyTorch emitted a nested-tensor prototype warning. Review actual convergence and model diagnostics during Colab execution.
 
 ## 7. Robustness, Uncertainty and Additional Analyses
 
@@ -81,7 +81,7 @@ Each stage writes flat numbered outputs under `output/`; the shared download hel
 
 | Stage | Current output contract |
 | --- | --- |
-| 01 | `01_features.npz`, `01_manifest.json`, split, baseline/projection/robustness tables and plots |
+| 01 | `01_features.npz`, `01_feature_manifest.json`, split, baseline/projection/robustness tables and plots |
 | 02 | `02_visual_features.npz`, `02_visual_manifest.json`, imaging interface, QC, metrics and compute |
 | 03 | `03_text_features.npz`, `03_text_manifest.json`, context/tokenisation checks, metrics and compute |
 | 04 | Separate `04_<task>_features.npz` and manifests for signal, motion and five physiological branches; metrics, robustness, compute and figures |

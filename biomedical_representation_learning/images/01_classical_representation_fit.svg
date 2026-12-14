@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="541" viewBox="0 0 1460 541" role="img" aria-labelledby="title description">
+  <title id="title">Fit classical representations on the Training partition</title>
+  <desc id="description">The latent-feature source is split by group. Training fits imputation and scaling and then PCA, ICA and sparse dictionary learning. All partitions use the same fitted transformations.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="539" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Fit classical representations on the Training partition</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI02.01 | Reuse the same fitted transforms when projecting held-out records</text>
+  <rect x="36" y="155" width="344" height="140" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="185" class="heading" text-anchor="start">Grouped synthetic records</text>
+  <text x="56" y="213" class="body" text-anchor="start">Repeated rows stay with their group</text>
+  <text x="56" y="236" class="body" text-anchor="start">Training provides fitting observations</text>
+  <text x="56" y="259" class="body" text-anchor="start">Reuse on Validation and Test</text>
+  <rect x="470" y="155" width="405" height="140" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="490" y="185" class="heading" text-anchor="start">Training-fitted preprocessing</text>
+  <text x="490" y="213" class="body" text-anchor="start">Median imputation</text>
+  <text x="490" y="236" class="body" text-anchor="start">Standard scaling for learned projections</text>
+  <text x="490" y="259" class="body" text-anchor="start">Use the fitted transform on every row</text>
+  <rect x="965" y="109" width="459" height="93" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="985" y="139" class="heading" text-anchor="start">PCA</text>
+  <text x="985" y="167" class="body" text-anchor="start">Project into directions of high variance</text>
+  <rect x="965" y="214" width="459" height="93" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="985" y="244" class="heading" text-anchor="start">ICA</text>
+  <text x="985" y="272" class="body" text-anchor="start">Estimate independent latent components</text>
+  <rect x="965" y="319" width="459" height="93" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="985" y="349" class="heading" text-anchor="start">Sparse dictionary</text>
+  <text x="985" y="377" class="body" text-anchor="start">Represent each row by sparse coefficients</text>
+  <path d="M392 225 H458" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M887 225 H918 V155 H953" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M918 225 V260 H953" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M918 260 V365 H953" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="36" y="399" width="839" height="81" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="429" class="heading" text-anchor="start">Interpret different checks separately</text>
+  <text x="56" y="457" class="body" text-anchor="start">Check PCA reconstruction, ICA source recovery and sparse coefficient counts.</text>
+  <path d="M36 487 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="516" class="note" text-anchor="start">Logistic regression, SVM and Random Forest probes use the same split to assess label discrimination separately.</text>
+</svg>
