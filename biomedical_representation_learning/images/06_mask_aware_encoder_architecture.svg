@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="893" height="216" viewBox="0 0 893 216" role="img" aria-labelledby="title description">
+  <title id="title">Mask-aware latent encoder</title>
+  <desc id="description">Observed entries and their validity mask feed a shared eight-dimensional encoder. A linear decoder is used for reconstruction objectives. The contrastive branch compares embeddings from two noisy views.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="893" height="216" fill="#fff"/>
+  <rect x="7" y="7" width="879" height="202" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="446.5" y="37">Mask-aware latent encoder</text>
+  <path class="flow" d="M221 165 H240" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M437 165 H456" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M653 154 H662.5 V101 H672" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M653 165 H672" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="137" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="160" text-anchor="middle">Values + mask</text>
+    <text class="secondary" x="122.5" y="180" text-anchor="middle">Masked values set to 0</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="137" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="160" text-anchor="middle">Linear + ReLU</text>
+    <text class="secondary" x="338.5" y="180" text-anchor="middle">64 hidden features</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="137" width="197" height="56" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="160" text-anchor="middle">Linear embedding</text>
+    <text class="secondary" x="554.5" y="180" text-anchor="middle">8 latent features</text>
+  </g>
+  <g class="block">
+    <rect x="672" y="62" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="770.5" y="85" text-anchor="middle">Linear decoder</text>
+    <text class="secondary" x="770.5" y="105" text-anchor="middle">Reconstructed values</text>
+  </g>
+  <g class="block">
+    <rect x="672" y="137" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="770.5" y="160" text-anchor="middle">Latent embedding</text>
+    <text class="secondary" x="770.5" y="180" text-anchor="middle">Contrastive branch</text>
+  </g>
+</svg>

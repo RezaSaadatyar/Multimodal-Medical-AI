@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="291" viewBox="0 0 677 291" role="img" aria-labelledby="title description">
+  <title id="title">Low-rank adapter layer</title>
+  <desc id="description">The frozen linear transform and the scaled rank-r update receive the same input. Their sum is the output of the adapted layer. The optional QLoRA route stores the verified base weights in NF4.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="677" height="291" fill="#fff"/>
+  <rect x="7" y="7" width="663" height="277" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="338.5" y="37">Low-rank adapter layer</text>
+  <path class="flow" d="M221 154 H230.5 V101 H240" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M221 176 H230.5 V229 H240" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M437 101 H446.5 V154 H456" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M437 229 H446.5 V176 H456" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="137" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="160" text-anchor="middle">Layer input</text>
+    <text class="secondary" x="122.5" y="180" text-anchor="middle">Width dᵢₙ</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="62" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="85" text-anchor="middle">Frozen base linear</text>
+    <text class="secondary" x="338.5" y="105" text-anchor="middle">Weight W and bias</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="212" width="197" height="56" rx="5" fill="#FBE1AE" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="235" text-anchor="middle">Trainable A then B</text>
+    <text class="secondary" x="338.5" y="255" text-anchor="middle">Rank r, scaled by α/r</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="137" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="160" text-anchor="middle">Add branch outputs</text>
+    <text class="secondary" x="554.5" y="180" text-anchor="middle">Width dₒᵤₜ</text>
+  </g>
+</svg>

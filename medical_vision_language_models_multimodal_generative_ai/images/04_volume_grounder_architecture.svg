@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="461" height="464" viewBox="0 0 461 464" role="img" aria-labelledby="title description">
+  <title id="title">Question-conditioned volume grounder</title>
+  <desc id="description">The 3D path preserves depth. The 2D baseline averages slice features and broadcasts them back over depth. Region embeddings modulate image channels before three physical coordinate channels are concatenated and scored.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="461" height="464" fill="#fff"/>
+  <rect x="7" y="7" width="447" height="450" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="230.5" y="37">Question-conditioned volume grounder</text>
+  <text class="lane" text-anchor="middle" x="122.5" y="66">3D volume path</text>
+  <text class="lane" text-anchor="middle" x="338.5" y="66">2D slice baseline</text>
+  <path class="flow" d="M122.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 366 V385" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 366 V385" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="108" text-anchor="middle">1-channel volume</text>
+    <text class="secondary" x="122.5" y="128" text-anchor="middle">Depth × height × width</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="183" text-anchor="middle">Two 3D conv layers</text>
+    <text class="secondary" x="122.5" y="203" text-anchor="middle">8 spatial channels</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="258" text-anchor="middle">Query modulation</text>
+    <text class="secondary" x="122.5" y="278" text-anchor="middle">Region embedding</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="310" width="197" height="56" rx="5" fill="#FBE1AE" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="333" text-anchor="middle">Append coordinates</text>
+    <text class="secondary" x="122.5" y="353" text-anchor="middle">11 channels</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="385" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="408" text-anchor="middle">1 × 1 × 1 convolution</text>
+    <text class="secondary" x="122.5" y="428" text-anchor="middle">One logit per voxel</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="108" text-anchor="middle">Same volume</text>
+    <text class="secondary" x="338.5" y="128" text-anchor="middle">Encode slices separately</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="183" text-anchor="middle">Two 2D conv layers</text>
+    <text class="secondary" x="338.5" y="203" text-anchor="middle">Depth mean + broadcast</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="258" text-anchor="middle">Query modulation</text>
+    <text class="secondary" x="338.5" y="278" text-anchor="middle">Region embedding</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="310" width="197" height="56" rx="5" fill="#FBE1AE" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="333" text-anchor="middle">Append coordinates</text>
+    <text class="secondary" x="338.5" y="353" text-anchor="middle">11 channels</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="385" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="408" text-anchor="middle">1 × 1 × 1 convolution</text>
+    <text class="secondary" x="338.5" y="428" text-anchor="middle">One logit per voxel</text>
+  </g>
+</svg>

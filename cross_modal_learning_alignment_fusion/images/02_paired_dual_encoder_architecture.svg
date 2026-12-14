@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="461" height="314" viewBox="0 0 461 314" role="img" aria-labelledby="title description">
+  <title id="title">Paired dual encoder</title>
+  <desc id="description">The two feature streams have separate linear–GELU encoders and linear projection heads. The contrastive loss follows the forward pass and compares normalised embeddings.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="461" height="314" fill="#fff"/>
+  <rect x="7" y="7" width="447" height="300" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="230.5" y="37">Paired dual encoder</text>
+  <text class="lane" text-anchor="middle" x="122.5" y="66">Modality X</text>
+  <text class="lane" text-anchor="middle" x="338.5" y="66">Modality Y</text>
+  <path class="flow" d="M122.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="108" text-anchor="middle">Features X</text>
+    <text class="secondary" x="122.5" y="128" text-anchor="middle">One row per paired item</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="183" text-anchor="middle">Linear + GELU</text>
+    <text class="secondary" x="122.5" y="203" text-anchor="middle">24 hidden features</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="235" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="258" text-anchor="middle">Linear projection</text>
+    <text class="secondary" x="122.5" y="278" text-anchor="middle">8 features</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="108" text-anchor="middle">Features Y</text>
+    <text class="secondary" x="338.5" y="128" text-anchor="middle">Same pair key</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="183" text-anchor="middle">Linear + GELU</text>
+    <text class="secondary" x="338.5" y="203" text-anchor="middle">24 hidden features</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="235" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="258" text-anchor="middle">Linear projection</text>
+    <text class="secondary" x="338.5" y="278" text-anchor="middle">8 features</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="461" height="389" viewBox="0 0 461 389" role="img" aria-labelledby="title description">
+  <title id="title">Vision–language dual encoder</title>
+  <desc id="description">The image tower projects patches and adds learned positions. The text tower masks padding before flattening. Separate heads give unit-normalised image and text vectors for contrastive matching.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="461" height="389" fill="#fff"/>
+  <rect x="7" y="7" width="447" height="375" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="230.5" y="37">Vision–language dual encoder</text>
+  <text class="lane" text-anchor="middle" x="122.5" y="66">Image tower</text>
+  <text class="lane" text-anchor="middle" x="338.5" y="66">Text tower</text>
+  <path class="flow" d="M122.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="108" text-anchor="middle">One-channel phantom</text>
+    <text class="secondary" x="122.5" y="128" text-anchor="middle">32 × 32 pixels</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="183" text-anchor="middle">8 × 8 patch projection</text>
+    <text class="secondary" x="122.5" y="203" text-anchor="middle">16 tokens + position</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="235" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="258" text-anchor="middle">Flatten + linear head</text>
+    <text class="secondary" x="122.5" y="278" text-anchor="middle">32 projected features</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="310" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="333" text-anchor="middle">L2 normalisation</text>
+    <text class="secondary" x="122.5" y="353" text-anchor="middle">Image embedding</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="108" text-anchor="middle">Text token IDs</text>
+    <text class="secondary" x="338.5" y="128" text-anchor="middle">12 positions</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="183" text-anchor="middle">Masked embeddings</text>
+    <text class="secondary" x="338.5" y="203" text-anchor="middle">Token matrix</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="235" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="258" text-anchor="middle">Flatten + linear head</text>
+    <text class="secondary" x="338.5" y="278" text-anchor="middle">32 projected features</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="310" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="333" text-anchor="middle">L2 normalisation</text>
+    <text class="secondary" x="338.5" y="353" text-anchor="middle">Text embedding</text>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="893" height="314" viewBox="0 0 893 314" role="img" aria-labelledby="title description">
+  <title id="title">Supervised fusion variants</title>
+  <desc id="description">Early fusion acts on the scaled inputs. Intermediate, bilinear and tensor variants use separate learned encoders. The late ensemble combines calibrated unimodal probabilities.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="893" height="314" fill="#fff"/>
+  <rect x="7" y="7" width="879" height="300" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="446.5" y="37">Supervised fusion variants</text>
+  <text class="lane" text-anchor="middle" x="122.5" y="66">Early</text>
+  <text class="lane" text-anchor="middle" x="338.5" y="66">Intermediate</text>
+  <text class="lane" text-anchor="middle" x="554.5" y="66">Interaction</text>
+  <text class="lane" text-anchor="middle" x="770.5" y="66">Late</text>
+  <path class="flow" d="M122.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M122.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M338.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M554.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M554.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M770.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M770.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="108" text-anchor="middle">Scaled X and Y</text>
+    <text class="secondary" x="122.5" y="128" text-anchor="middle">Raw feature vectors</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="160" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="183" text-anchor="middle">Concatenate</text>
+    <text class="secondary" x="122.5" y="203" text-anchor="middle">Joint input</text>
+  </g>
+  <g class="block">
+    <rect x="24" y="235" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="258" text-anchor="middle">MLP</text>
+    <text class="secondary" x="122.5" y="278" text-anchor="middle">Binary logit</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="108" text-anchor="middle">Scaled X and Y</text>
+    <text class="secondary" x="338.5" y="128" text-anchor="middle">Raw feature vectors</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="183" text-anchor="middle">Encode separately</text>
+    <text class="secondary" x="338.5" y="203" text-anchor="middle">Two learned vectors</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="258" text-anchor="middle">Concatenate + linear</text>
+    <text class="secondary" x="338.5" y="278" text-anchor="middle">Binary logit</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="108" text-anchor="middle">Scaled X and Y</text>
+    <text class="secondary" x="554.5" y="128" text-anchor="middle">Raw feature vectors</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="183" text-anchor="middle">Encode separately</text>
+    <text class="secondary" x="554.5" y="203" text-anchor="middle">Two learned vectors</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="258" text-anchor="middle">Bilinear or tensor</text>
+    <text class="secondary" x="554.5" y="278" text-anchor="middle">Binary logit</text>
+  </g>
+  <g class="block">
+    <rect x="672" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="770.5" y="108" text-anchor="middle">Scaled X and Y</text>
+    <text class="secondary" x="770.5" y="128" text-anchor="middle">Raw feature vectors</text>
+  </g>
+  <g class="block">
+    <rect x="672" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="770.5" y="183" text-anchor="middle">Unimodal predictors</text>
+    <text class="secondary" x="770.5" y="203" text-anchor="middle">Separate calibration</text>
+  </g>
+  <g class="block">
+    <rect x="672" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="770.5" y="258" text-anchor="middle">Weighted mean</text>
+    <text class="secondary" x="770.5" y="278" text-anchor="middle">Fused probability</text>
+  </g>
+</svg>

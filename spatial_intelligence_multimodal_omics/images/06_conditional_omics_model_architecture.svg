@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="216" viewBox="0 0 677 216" role="img" aria-labelledby="title description">
+  <title id="title">Conditional molecular predictor</title>
+  <desc id="description">The shared MLP reads image-derived predictors. Linear heads produce the molecular mean and a positive softplus scale. Donor-level conformal calibration is applied outside the model.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="677" height="216" fill="#fff"/>
+  <rect x="7" y="7" width="663" height="202" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="338.5" y="37">Conditional molecular predictor</text>
+  <path class="flow" d="M221 165 H240" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M437 154 H446.5 V101 H456" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M437 165 H456" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="137" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="122.5" y="160" text-anchor="middle">Image features</text>
+    <text class="secondary" x="122.5" y="180" text-anchor="middle">Spot or neighbourhood</text>
+  </g>
+  <g class="block">
+    <rect x="240" y="137" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="338.5" y="160" text-anchor="middle">Two SiLU layers</text>
+    <text class="secondary" x="338.5" y="180" text-anchor="middle">Width 48</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="62" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="85" text-anchor="middle">Mean head</text>
+    <text class="secondary" x="554.5" y="105" text-anchor="middle">Per-target mean</text>
+  </g>
+  <g class="block">
+    <rect x="456" y="137" width="197" height="56" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+    <text class="primary" x="554.5" y="160" text-anchor="middle">Scale head</text>
+    <text class="secondary" x="554.5" y="180" text-anchor="middle">Softplus + 0.05</text>
+  </g>
+</svg>
