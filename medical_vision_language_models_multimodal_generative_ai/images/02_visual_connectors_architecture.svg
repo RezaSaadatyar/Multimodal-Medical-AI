@@ -1,69 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="461" height="464" viewBox="0 0 461 464" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="464" viewBox="0 0 920 464" role="img" aria-labelledby="title description">
   <title id="title">Visual prefix and cross-attention</title>
-  <desc id="description">Both modes use the same patch encoder and connector. Prefix mode prepends visual tokens. Cross-attention mode adds a masked visual update to language tokens before the causal stack. The vocabulary head returns logits for text positions.</desc>
+  <desc id="description">Image patches use the visual connector, and text uses its own token and position embeddings. Prefix mode concatenates the streams. Cross-attention mode adds a visual update to the language tokens. Both causal stacks produce vocabulary logits at text positions.</desc>
   <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
-  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
-  <rect width="461" height="464" fill="#fff"/>
-  <rect x="7" y="7" width="447" height="450" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
-  <text class="heading" text-anchor="middle" x="230.5" y="37">Visual prefix and cross-attention</text>
-  <text class="lane" text-anchor="middle" x="122.5" y="66">Visual prefix</text>
-  <text class="lane" text-anchor="middle" x="338.5" y="66">Visual cross-attention</text>
-  <path class="flow" d="M122.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M122.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M122.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M122.5 366 V385" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M338.5 141 V160" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M338.5 216 V235" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M338.5 291 V310" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path class="flow" d="M338.5 366 V385" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.panel{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="920" height="464" fill="#fff"/>
+  <rect x="7" y="7" width="906" height="450" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="460" y="36">Visual prefix and cross-attention</text>
+  <text class="panel" text-anchor="middle" x="230" y="68">A  Visual prefix</text>
+  <path class="flow" d="M120 139 V159" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M340 139 V159" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M230 285 V305" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M230 358 V378" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M120 212 V222 H182 V232" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M340 212 V222 H278 V232" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <g class="block">
-    <rect x="24" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="122.5" y="108" text-anchor="middle">Image patches + text</text>
-    <text class="secondary" x="122.5" y="128" text-anchor="middle">Separate token streams</text>
+    <rect x="20" y="86" width="200" height="53" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="120" y="108">Image patches</text>
+  <text class="secondary" text-anchor="middle" x="120" y="127">16 visual tokens</text>
   </g>
   <g class="block">
-    <rect x="24" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="122.5" y="183" text-anchor="middle">Visual connector</text>
-    <text class="secondary" x="122.5" y="203" text-anchor="middle">MLP + learned position</text>
+    <rect x="240" y="86" width="200" height="53" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="340" y="108">Text IDs</text>
+  <text class="secondary" text-anchor="middle" x="340" y="127">Language sequence</text>
   </g>
   <g class="block">
-    <rect x="24" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="122.5" y="258" text-anchor="middle">Prepend visual tokens</text>
-    <text class="secondary" x="122.5" y="278" text-anchor="middle">Combined padding mask</text>
+    <rect x="20" y="159" width="200" height="53" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="120" y="181">Visual connector</text>
+  <text class="secondary" text-anchor="middle" x="120" y="200">Linear, MLP, position</text>
   </g>
   <g class="block">
-    <rect x="24" y="310" width="197" height="56" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="122.5" y="333" text-anchor="middle">Causal decoder</text>
-    <text class="secondary" x="122.5" y="353" text-anchor="middle">Text attends to prefix</text>
+    <rect x="240" y="159" width="200" height="53" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="340" y="181">Text embeddings</text>
+  <text class="secondary" text-anchor="middle" x="340" y="200">Learned token + position</text>
   </g>
   <g class="block">
-    <rect x="24" y="385" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="122.5" y="408" text-anchor="middle">Text positions only</text>
-    <text class="secondary" x="122.5" y="428" text-anchor="middle">Vocabulary logits</text>
+    <rect x="130" y="232" width="200" height="53" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="230" y="254">Concatenate [V; T]</text>
+  <text class="secondary" text-anchor="middle" x="230" y="273">Visual prefix + text</text>
   </g>
   <g class="block">
-    <rect x="240" y="85" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="338.5" y="108" text-anchor="middle">Image patches + text</text>
-    <text class="secondary" x="338.5" y="128" text-anchor="middle">Separate token streams</text>
+    <rect x="130" y="305" width="200" height="53" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="230" y="327">Causal transformer</text>
+  <text class="secondary" text-anchor="middle" x="230" y="346">Joint padding mask</text>
   </g>
   <g class="block">
-    <rect x="240" y="160" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="338.5" y="183" text-anchor="middle">Visual connector</text>
-    <text class="secondary" x="338.5" y="203" text-anchor="middle">MLP + learned position</text>
+    <rect x="130" y="378" width="200" height="53" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="230" y="400">Text states → head</text>
+  <text class="secondary" text-anchor="middle" x="230" y="419">Vocabulary logits</text>
+  </g>
+  <text class="panel" text-anchor="middle" x="690" y="68">B  Visual cross-attention</text>
+  <path class="flow" d="M580 139 V159" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M800 139 V159" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M690 285 V305" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M690 358 V378" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M580 212 V222 H642 V232" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path class="flow" d="M800 212 V222 H738 V232" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="480" y="86" width="200" height="53" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="580" y="108">Image patches</text>
+  <text class="secondary" text-anchor="middle" x="580" y="127">16 visual tokens</text>
   </g>
   <g class="block">
-    <rect x="240" y="235" width="197" height="56" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="338.5" y="258" text-anchor="middle">Text Q, visual K/V</text>
-    <text class="secondary" x="338.5" y="278" text-anchor="middle">Add visual update</text>
+    <rect x="700" y="86" width="200" height="53" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="800" y="108">Text IDs</text>
+  <text class="secondary" text-anchor="middle" x="800" y="127">Language sequence</text>
   </g>
   <g class="block">
-    <rect x="240" y="310" width="197" height="56" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="338.5" y="333" text-anchor="middle">Causal text decoder</text>
-    <text class="secondary" x="338.5" y="353" text-anchor="middle">Text padding mask</text>
+    <rect x="480" y="159" width="200" height="53" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="580" y="181">Visual connector</text>
+  <text class="secondary" text-anchor="middle" x="580" y="200">Linear, MLP, position</text>
   </g>
   <g class="block">
-    <rect x="240" y="385" width="197" height="56" rx="5" fill="#E4D9EB" stroke="#888" stroke-width="1.25"/>
-    <text class="primary" x="338.5" y="408" text-anchor="middle">Linear word head</text>
-    <text class="secondary" x="338.5" y="428" text-anchor="middle">Vocabulary logits</text>
+    <rect x="700" y="159" width="200" height="53" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="800" y="181">Text embeddings</text>
+  <text class="secondary" text-anchor="middle" x="800" y="200">Learned token + position</text>
+  </g>
+  <g class="block">
+    <rect x="590" y="232" width="200" height="53" rx="5" fill="#D7E9CD" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="690" y="254">Cross-attention</text>
+  <text class="secondary" text-anchor="middle" x="690" y="273">Text Q, visual K/V</text>
+  </g>
+  <g class="block">
+    <rect x="590" y="305" width="200" height="53" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="690" y="327">Causal transformer</text>
+  <text class="secondary" text-anchor="middle" x="690" y="346">Text + visual update</text>
+  </g>
+  <g class="block">
+    <rect x="590" y="378" width="200" height="53" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="690" y="400">Text states → head</text>
+  <text class="secondary" text-anchor="middle" x="690" y="419">Vocabulary logits</text>
   </g>
 </svg>

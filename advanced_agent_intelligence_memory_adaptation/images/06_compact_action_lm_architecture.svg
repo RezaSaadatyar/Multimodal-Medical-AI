@@ -2,7 +2,7 @@
   <title id="title">Compact action-token model</title>
   <desc id="description">The GRU student maps a six-token structured prompt to four action logits. Hard and soft supervision train the same architecture.</desc>
   <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
-  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:15px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
   <rect width="296" height="366" fill="#fff"/>
   <rect x="7" y="7" width="282" height="352" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
   <text class="heading" text-anchor="middle" x="148" y="37">Compact action-token model</text>

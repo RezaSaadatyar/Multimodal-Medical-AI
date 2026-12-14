@@ -54,7 +54,7 @@ Before the first execution, run focused tests with `python -m pytest tests/test_
 | 05 | `05_adapter_config.json`, `05_model_artifacts.json`; adaptation predictions, resource metrics and per-method history if trained |
 | 06 | `06_language_benchmark.csv`, `06_factuality_errors.parquet`, `06_abstention_metrics.csv`, calibration bins, paired group differences, `06_extractive_qa_predictions.parquet`, free-generation format/refusal/coverage metrics and evaluation configuration |
 
-[Study modules](code/src/) · [Seven conceptual SVG figures](images/) · [Current output directory](output/) · [Focused tests](../tests/test_mmai07_medical_nlp.py). Stage-prefixed artefacts are replaced by their producing notebook; no historical fallback. Case-level outputs may contain source text or identifiers, so keep them local unless publication is authorised. Every eligible newly published file must satisfy the repository size, licence and privacy policy. No model weights, actual predictions or generated outputs are committed during initial implementation.
+[Study modules](code/src/) · [Overview, notebook-opening SVGs and model diagrams](images/) · [Current output directory](output/) · [Focused tests](../tests/test_mmai07_medical_nlp.py). Stage-prefixed artefacts are replaced by their producing notebook; no historical fallback. Case-level outputs may contain source text or identifiers, so keep them local unless publication is authorised. Every eligible newly published file must satisfy the repository size, licence and privacy policy. No model weights, actual predictions or generated outputs are committed during initial implementation.
 
 ## 6. Interpretation and Scope
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="893" height="216" viewBox="0 0 893 216" role="img" aria-labelledby="title description">
   <title id="title">Clinical multitask transformer</title>
-  <desc id="description">The encoder sums event-code embeddings and projected values and time gaps. Masked pooling feeds distinct binary heads. Outcome validity masks apply at loss computation.</desc>
+  <desc id="description">The encoder adds event-code embeddings to the joint projection of value and scaled release time. Masked pooling feeds distinct binary heads. Outcome validity masks apply at loss computation.</desc>
   <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
   <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
   <rect width="893" height="216" fill="#fff"/>
@@ -14,7 +14,7 @@
   <g class="block">
     <rect x="24" y="62" width="197" height="56" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
     <text class="primary" x="122.5" y="85" text-anchor="middle">Eligible event history</text>
-    <text class="secondary" x="122.5" y="105" text-anchor="middle">Code, value, time gap</text>
+    <text class="secondary" x="122.5" y="105" text-anchor="middle">Code, value, release time</text>
   </g>
   <g class="block">
     <rect x="240" y="62" width="197" height="56" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>

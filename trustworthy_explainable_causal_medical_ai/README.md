@@ -43,7 +43,7 @@ No full notebook execution or scientific validation has been performed. Figures 
 
 - [code/notebooks/](code/notebooks/): eight numbered scientific notebooks.
 - [code/src/](code/src/): reusable scientific modules.
-- [images/](images/): overview and eight stage-specific editable schematic SVGs.
+- [images/](images/): overview, eight notebook-opening SVGs and the supplementary controlled token-model diagram.
 - [output/](output/): stage-owned flat files produced on execution. Every stage writes `NN_metrics.csv` and `NN_config.json`; other artefacts are listed in the scientific document.
 
 Reruns replace owned current files. No experimental outputs, restricted data or weights are distributed.

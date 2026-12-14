@@ -44,7 +44,7 @@ Run `python -m pytest tests/test_mmai02_representations.py` from the repository 
 | --- | --- |
 | [code/notebooks/](code/notebooks/) | Six authored teaching notebooks |
 | [code/src/](code/src/) | Six reusable study modules |
-| [images/](images/) | Seven editable conceptual SVGs |
+| [images/](images/) | Overview, six notebook-opening SVGs and seven supplementary model diagrams |
 | [output/](output/) | Stage-prefixed runtime files; no results included |
 | [Research Methods and Evidence](RESEARCH_METHODS_AND_EVIDENCE.md) | Scientific design, implemented methods and limitations |
 

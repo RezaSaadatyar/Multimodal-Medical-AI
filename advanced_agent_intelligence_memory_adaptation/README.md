@@ -78,7 +78,7 @@ Run focused implementation tests from the repository root with `python -m pytest
 | --- | --- |
 | [code/notebooks/](code/notebooks/) | Seven research stages with theory, code and generated evaluation |
 | [code/src/](code/src/) | Seven study-specific modules: shared data/output/evaluation, memory, planning, monitoring, adaptation, scientific selection and compact language policy |
-| [images/](images/) | Overview and seven editable workflow SVGs |
+| [images/](images/) | Overview, seven notebook-opening SVGs and the supplementary compact action-token model diagram |
 | [output/](output/) | Local, current stage-prefixed CSV, JSON, JSONL, NPZ and PNG files after execution |
 | [RESEARCH_METHODS_AND_EVIDENCE.md](RESEARCH_METHODS_AND_EVIDENCE.md) | Protocol, models, evidence boundaries and limitations |
 | [Focused tests](../tests/test_mmai11_adaptive_agents.py) | Small synthetic contract checks |

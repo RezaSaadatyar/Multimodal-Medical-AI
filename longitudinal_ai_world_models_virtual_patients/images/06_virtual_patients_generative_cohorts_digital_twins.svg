@@ -46,17 +46,17 @@
 <text x="54" y="508" font-size="11.5" font-weight="700" text-anchor="start" fill="#506C7E">Conceptual design</text>
 <rect x="292" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
 <path d="M304 272 H604 Q616 272 616 284 V305 H292 V284 Q292 272 304 272 Z" fill="#174B70"/>
-<text x="454.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Conditional generator</text>
+<text x="454.0" y="294" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Conditional VAE sampling</text>
 <rect x="308.0" y="360" width="78.0" height="36" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
-<text x="347.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">History</text>
+<text x="347.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Noise + group</text>
 <rect x="410.0" y="360" width="84.0" height="36" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
-<text x="452.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Encoder</text>
+<text x="452.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Decoder</text>
 <rect x="518.0" y="360" width="82.0" height="36" rx="6" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.3"/>
-<text x="559.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Latent</text>
+<text x="559.0" y="382.0" font-size="12.1" font-weight="700" text-anchor="middle" fill="#173453">Sample</text>
 <line x1="386.0" y1="378" x2="409.0" y2="378" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
 <line x1="494.0" y1="378" x2="517.0" y2="378" stroke="#245E9D" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="454.0" y="421" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Separate readout / sample</text>
-<text x="454.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Condition and latent sample</text>
+<text x="454.0" y="421" font-size="11.8" font-weight="400" text-anchor="middle" fill="#506C7E">Sample the binary output from its probability</text>
+<text x="454.0" y="480" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Draw a four-dimensional Gaussian latent</text>
 <text x="454.0" y="500" font-size="12.1" font-weight="400" text-anchor="middle" fill="#506C7E">Four visits + binary output</text>
 <rect x="630" y="272" width="324" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5"/>
 <path d="M642 272 H942 Q954 272 954 284 V305 H630 V284 Q630 272 642 272 Z" fill="#174B70"/>

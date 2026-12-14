@@ -59,7 +59,7 @@
 <rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5"/>
 <text x="54" y="344" class="focus-heading" text-anchor="start">Analysis focus</text>
 <text x="54" y="389" class="focus-body" text-anchor="start">Sparse count preservation</text>
-<text x="54" y="416" class="focus-body" text-anchor="start">Train-only HVG / PCA</text>
+<text x="54" y="416" class="focus-body" text-anchor="start">Train-only variance rank / PCA</text>
 <text x="54" y="443" class="focus-body" text-anchor="start">Held-out cell projection</text>
 <text x="54" y="470" class="focus-body" text-anchor="start">Donor-level summaries</text>
 <text x="54" y="508" class="qualification" text-anchor="start">UMAP is not biology</text>
@@ -128,7 +128,7 @@
 <rect x="864.0000000000001" y="613" width="247.33333333333334" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8"/>
 <text x="987.6666666666667" y="636" class="workflow-id" text-anchor="middle">03</text>
 <text x="987.6666666666667" y="662" class="workflow-heading" text-anchor="middle">Represent</text>
-<text x="987.6666666666667" y="691" class="workflow-body" text-anchor="middle">HVG, PCA, UMAP</text>
+<text x="987.6666666666667" y="691" class="workflow-body" text-anchor="middle">Variance rank, PCA, UMAP</text>
 </g>
 <path d="M1117.3333333333335 679 L1131.3333333333335 679" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
 <g id="workflow-node-4">

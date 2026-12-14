@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="380" viewBox="0 0 248 380" role="img" aria-labelledby="title description">
+  <title id="title">Tabular transformer</title>
+  <desc id="description">The two scaled values and their two missingness indicators each produce one learned token. A categorical lookup supplies a fifth token, including separate training-defined IDs for missing and unknown codes. One transformer layer mixes the five tokens and their mean gives the tabular representation.</desc>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.panel{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
+  <rect width="248" height="380" fill="#fff"/>
+  <rect x="7" y="7" width="234" height="366" rx="6" fill="none" stroke="#888" stroke-width="1.25"/>
+  <text class="heading" text-anchor="middle" x="124" y="36">Tabular transformer</text>
+  <text class="panel" text-anchor="middle" x="124" y="66">Structured input encoder</text>
+  <g class="block">
+    <rect x="24" y="85" width="200" height="53" rx="5" fill="#F1F1F1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="124" y="107">Four scalars + code ID</text>
+  <text class="secondary" text-anchor="middle" x="124" y="126">Values and missing flags</text>
+  </g>
+  <path class="flow" d="M124 138 V158" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="158" width="200" height="53" rx="5" fill="#F8CCCC" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="124" y="180">Numeric + code tokens</text>
+  <text class="secondary" text-anchor="middle" x="124" y="199">Five width-32 tokens</text>
+  </g>
+  <path class="flow" d="M124 211 V231" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="231" width="200" height="53" rx="5" fill="#C3E5F5" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="124" y="253">Transformer encoder</text>
+  <text class="secondary" text-anchor="middle" x="124" y="272">One layer, four heads</text>
+  </g>
+  <path class="flow" d="M124 284 V304" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g class="block">
+    <rect x="24" y="304" width="200" height="53" rx="5" fill="#DEEEF1" stroke="#888" stroke-width="1.25"/>
+  <text class="primary" text-anchor="middle" x="124" y="326">Mean across tokens</text>
+  <text class="secondary" text-anchor="middle" x="124" y="345">32-dimensional embedding</text>
+  </g>
+</svg>

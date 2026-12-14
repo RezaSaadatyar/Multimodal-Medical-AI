@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="893" height="291" viewBox="0 0 893 291" role="img" aria-labelledby="title description">
   <title id="title">JEPA-inspired prognostic model</title>
-  <desc id="description">Only the history and horizon enter the inference path. A frozen EMA target encoder sees the future observation during training, providing a stop-gradient latent target. The forecast head reads the predicted latent state.</desc>
+  <desc id="description">Only the history and horizon enter the inference path. During training the target encoder reads eligible future observations and updates its weights by EMA, with gradients stopped on the target path. The forecast head reads the predicted latent state.</desc>
   <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#303030"/></marker></defs>
   <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222}.heading{font-size:17px;font-weight:700}.lane{font-size:14px;font-weight:700}.primary{font-size:14px;font-weight:600}.secondary{font-size:13px}</style>
   <rect width="893" height="291" fill="#fff"/>
@@ -51,6 +51,6 @@
   <g class="block">
     <rect x="456" y="137" width="197" height="56" rx="5" fill="#FBE1AE" stroke="#888" stroke-width="1.25"/>
     <text class="primary" x="554.5" y="160" text-anchor="middle">Predicted latent</text>
-    <text class="secondary" x="554.5" y="180" text-anchor="middle">Shared training readout</text>
+    <text class="secondary" x="554.5" y="180" text-anchor="middle">For masked latent loss</text>
   </g>
 </svg>

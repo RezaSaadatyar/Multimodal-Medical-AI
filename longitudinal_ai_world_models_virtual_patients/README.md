@@ -68,7 +68,7 @@ Tests use small synthetic fixtures and do not run the notebooks or download data
 | 06 | `06_synthetic_cohort.parquet`, `06_generation_metrics.csv`, `06_privacy_utility_metrics.csv` |
 | 07 | `07_longitudinal_benchmark.csv`, `07_interval_metrics.csv`, `07_scenario_evaluation.csv`, `07_shift_metrics.csv`, `07_scenario_trace.csv` |
 
-The stage-owned PNG plots are computed by their notebooks. None of the above runtime result files is included before execution. The eight editable SVGs in `images/` illustrate the implementation and contain no measured performance. Models are trained within their producing stages; no downstream checkpoint is required by the default workflow.
+The stage-owned PNG plots are computed by their notebooks. None of the above runtime result files is included before execution. The [editable figures](images/) include the study overview, seven notebook-opening schematics and supplementary model diagrams. Empirical plots are generated at runtime. Models are trained within their producing stages; no downstream checkpoint is required by the default workflow.
 
 ## 6. Interpretation and Scope
 
