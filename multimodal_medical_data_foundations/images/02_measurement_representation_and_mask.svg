@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="509" viewBox="0 0 1460 509" role="img" aria-labelledby="title description">
+  <title id="title">From biomedical measurement to a validated representation</title>
+  <desc id="description">Each source maps to an array with explicit axes and units, then to quality checks. For EHR data, validity retains the distinction between a missing value and an observed zero.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="507" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">From biomedical measurement to a validated representation</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.02 | Three independently simulated sources</text>
+  <text x="36" y="118" class="heading" text-anchor="start">Measurement</text>
+  <text x="474" y="118" class="heading" text-anchor="start">Array and meaning</text>
+  <text x="973" y="118" class="heading" text-anchor="start">Validation and interpretation</text>
+  <rect x="36" y="137" width="364" height="80" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="167" class="heading" text-anchor="start">Simulated ECG</text>
+  <text x="56" y="195" class="body" text-anchor="start">Two leads at 250 Hz</text>
+  <rect x="474" y="137" width="422" height="80" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="494" y="167" class="heading" text-anchor="start">Channel × time</text>
+  <text x="494" y="195" class="body" text-anchor="start">mV, seconds, named leads</text>
+  <rect x="973" y="137" width="451" height="80" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="993" y="167" class="heading" text-anchor="start">Sampling and channel checks</text>
+  <text x="993" y="195" class="body" text-anchor="start">Match axes, rate, units and identities</text>
+  <path d="M412 177 H462" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M908 177 H961" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="36" y="235" width="364" height="80" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="265" class="heading" text-anchor="start">Simulated EHR values</text>
+  <text x="56" y="293" class="body" text-anchor="start">Pulse and temperature</text>
+  <rect x="474" y="235" width="422" height="80" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="494" y="265" class="heading" text-anchor="start">Event × feature</text>
+  <text x="494" y="293" class="body" text-anchor="start">beats/min and °C per column</text>
+  <rect x="973" y="235" width="451" height="80" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="993" y="265" class="heading" text-anchor="start">Boolean validity mask</text>
+  <text x="993" y="293" class="body" text-anchor="start">Keep the missing pulse separate</text>
+  <path d="M412 275 H462" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M908 275 H961" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="36" y="333" width="364" height="80" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="363" class="heading" text-anchor="start">Fictional medical phrase</text>
+  <text x="56" y="391" class="body" text-anchor="start">A short sequence of tokens</text>
+  <rect x="474" y="333" width="422" height="80" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="494" y="363" class="heading" text-anchor="start">Token position</text>
+  <text x="494" y="391" class="body" text-anchor="start">Integer IDs in a fixed vocabulary</text>
+  <rect x="973" y="333" width="451" height="80" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="993" y="363" class="heading" text-anchor="start">Vocabulary and provenance</text>
+  <text x="993" y="391" class="body" text-anchor="start">Token numbers encode identity</text>
+  <path d="M412 373 H462" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M908 373 H961" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 455 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="484" class="note" text-anchor="start">Declared metadata and masks describe the representation. The examples have independent identities and no shared outcome.</text>
+</svg>

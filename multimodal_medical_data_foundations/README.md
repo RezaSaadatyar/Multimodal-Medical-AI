@@ -4,7 +4,7 @@ MMAI01 | Presented by Reza Saadatyar (2026).
 
 This study develops the mathematical, biomedical, computational and data-governance foundations required for multimodal medical AI, from Python and numerical reasoning to time-eligible encounter linkage and reproducibly loadable cohorts.
 
-**Status:** Initial implementation; full notebook execution and scientific validation pending. The teaching pathway uses explicitly labelled synthetic examples. Independent lightweight tests have been performed; no original medical dataset has been downloaded or evaluated.
+**Status:** Source and teaching materials revised. Execution of the revised notebooks and tests is pending. The study uses synthetic examples.
 
 ![MMAI01 conceptual learning programme and actual data dependencies](images/study_overview.svg)
 
@@ -31,11 +31,11 @@ Potential sources for later authorised work include MIMIC-IV/ED/CXR/ECG and HEST
 
 The learning order is 01–06. Notebooks 01, 02, 03 and 04 are computationally independent. Notebook 05 consumes the current stage 03 cohort and candidate events. Notebook 06 consumes the stage 03 cohort plus stage 05 selected event metadata and availability masks.
 
-The scientific modules under [code/src/](code/src/) separate numerical foundations, representation validation, relational SQL, individual modality preparation, time-aware linkage and cohort construction. All new trainable deep-learning examples use PyTorch; the remaining tasks use appropriate scientific and data-engineering libraries.
+Each notebook pairs the numbered workflow with expandable methods and a supplementary teaching diagram. Notebook 01 gives each fitted model and baseline a separate cell. The scientific modules under [code/src/](code/src/) separate numerical foundations, representation validation, relational SQL, individual modality preparation, time-aware linkage and cohort construction. All new trainable deep-learning examples use PyTorch; the remaining tasks use appropriate scientific and data-engineering libraries.
 
 ## 3. Main Results
 
-Full notebook execution is pending; no research metric, clinical performance or empirical generalisation result has been produced. Nine independent lightweight tests passed locally against the corresponding scientific source blobs, covering numerical reference agreement, autograd, array/schema validity, filtering and causality, expression scale, optional visual-feature interface, SQL reference joins, identity/time selection, grouped splitting, training-only fitting and manifest recovery. A separate small synthetic CSV handoff from stages 03 through 05 to 06 also passed. Notebook JSON, cell identifiers, empty execution metadata, image links and SVG structure were checked from the prepared files. Complete local notebook-cell compilation and rendered visual inspection of the exact SVGs remain pending. These checks establish only the tested synthetic behaviour, not complete Colab execution or clinical validity.
+On the previous source revision, nine lightweight synthetic tests and a small CSV handoff through stages 03, 05 and 06 passed. Those checks covered numerical agreement, array and schema validation, SQL joins, time-aware selection, grouped splitting, training-only fitting and manifest recovery. The revised source has been checked statically. Full Colab execution and results for this revision are pending.
 
 ## 4. Running and Reviewing the Study
 
@@ -57,7 +57,7 @@ Do not download, upload or process restricted datasets in an unauthorised enviro
 | --- | --- |
 | [code/notebooks/](code/notebooks/) | Six implemented learning stages |
 | [code/src/](code/src/) | Six reusable scientific Python modules |
-| [images/](images/) | Seven editable, conceptual scientific SVGs |
+| [images/](images/) | One study overview, six notebook overview SVGs and six supplementary teaching SVGs |
 | [output/](output/) | Stage-owned runtime tables, arrays, manifests and computed plots |
 | [Independent tests](../tests/test_mmai01_foundations.py) | Numerical and synthetic scientific reference checks |
 | [Research Methods and Evidence](RESEARCH_METHODS_AND_EVIDENCE.md) | Detailed protocol, methods, limitations and output contracts |
@@ -73,7 +73,7 @@ Key interfaces to be generated during execution:
 | 05 | `05_pairs.csv`, `05_availability.csv`, linkage audit and known-reference comparisons |
 | 06 | `06_cohort.csv`, `06_split.csv`, `06_features.csv`, `06_data_manifest.json`, accounting and coverage |
 
-No runtime research results or data are distributed by this initial implementation.
+The source revision includes the notebooks and editable diagrams. The listed runtime files are generated when the corresponding notebook is run.
 
 ## 6. Interpretation and Scope
 

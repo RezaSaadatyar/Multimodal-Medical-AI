@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="501" viewBox="0 0 1460 501" role="img" aria-labelledby="title description">
+  <title id="title">Relational keys and candidate-event cardinality</title>
+  <desc id="description">One patient can have many encounters; one encounter can have many candidate events. An optional note matches a text event by the full key. Event counts are grouped before joining to the encounter table.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="499" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Relational keys and candidate-event cardinality</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.03 | One-to-many joins in the fictional clinical source</text>
+  <rect x="36" y="111" width="278" height="155" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="141" class="heading" text-anchor="start">Patient</text>
+  <text x="56" y="169" class="body" text-anchor="start">Namespace</text>
+  <text x="56" y="192" class="body" text-anchor="start">Patient ID</text>
+  <text x="56" y="215" class="body" text-anchor="start">Site ID</text>
+  <rect x="402" y="111" width="289" height="155" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="422" y="141" class="heading" text-anchor="start">Encounter</text>
+  <text x="422" y="169" class="body" text-anchor="start">Patient key + encounter ID</text>
+  <text x="422" y="192" class="body" text-anchor="start">Index and outcome horizon</text>
+  <text x="422" y="215" class="body" text-anchor="start">Observed or censored target</text>
+  <rect x="779" y="111" width="291" height="155" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="799" y="141" class="heading" text-anchor="start">Candidate event</text>
+  <text x="799" y="169" class="body" text-anchor="start">Encounter key and event ID</text>
+  <text x="799" y="192" class="body" text-anchor="start">Modality and event hour</text>
+  <text x="799" y="215" class="body" text-anchor="start">Available-at hour</text>
+  <rect x="1158" y="111" width="266" height="155" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1178" y="141" class="heading" text-anchor="start">Note</text>
+  <text x="1178" y="169" class="body" text-anchor="start">Matches a text event</text>
+  <text x="1178" y="192" class="body" text-anchor="start">Event and encounter keys</text>
+  <text x="1178" y="215" class="body" text-anchor="start">Fictional narrative</text>
+  <path d="M321 190 H394" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="358" y="178" class="note" text-anchor="middle">1 to many</text>
+  <path d="M698 190 H771" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="735" y="178" class="note" text-anchor="middle">1 to many</text>
+  <path d="M1077 190 H1150" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1114" y="178" class="note" text-anchor="middle">0 or 1</text>
+  <rect x="36" y="300" width="1388" height="118" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="330" class="heading" text-anchor="start">Produce one row per encounter</text>
+  <text x="56" y="358" class="body" text-anchor="start">Group candidate events by the complete encounter key, then left-join those counts to encounters.</text>
+  <text x="56" y="381" class="body" text-anchor="start">Retain unmatched candidates in the source audit and keep their availability separate from acquisition rank.</text>
+  <path d="M36 447 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="476" class="note" text-anchor="start">Namespace, patient ID and encounter ID establish encounter correspondence. Candidate counts are descriptive.</text>
+</svg>

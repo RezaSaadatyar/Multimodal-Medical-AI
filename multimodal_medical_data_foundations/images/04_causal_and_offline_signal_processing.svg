@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="526" viewBox="0 0 1460 526" role="img" aria-labelledby="title description">
+  <title id="title">Causal filtering and offline signal preparation</title>
+  <desc id="description">Causal filtering uses only the signal prefix available by the current sample and is checked by changing the future tail. Offline forward-backward filtering uses the full record; offline resampling follows a separate anti-alias step.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="524" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Causal filtering and offline signal preparation</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.04 | The samples required by each processing route</text>
+  <rect x="36" y="113" width="343" height="143" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="143" class="heading" text-anchor="start">Synthetic ECG</text>
+  <text x="56" y="171" class="body" text-anchor="start">250 Hz, amplitude in mV</text>
+  <text x="56" y="194" class="body" text-anchor="start">Butterworth band: 0.5–40 Hz</text>
+  <text x="56" y="217" class="body" text-anchor="start">Sample n defines the prefix</text>
+  <rect x="494" y="113" width="414" height="143" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="514" y="143" class="heading" text-anchor="start">Causal route</text>
+  <text x="514" y="171" class="body" text-anchor="start">Uses samples up to and including n</text>
+  <text x="514" y="194" class="body" text-anchor="start">One forward pass</text>
+  <text x="514" y="217" class="body" text-anchor="start">Inspect phase delay and transients</text>
+  <rect x="1001" y="113" width="423" height="143" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1021" y="143" class="heading" text-anchor="start">Compare the causal prefix</text>
+  <text x="1021" y="171" class="body" text-anchor="start">Filter the original and altered signal</text>
+  <text x="1021" y="194" class="body" text-anchor="start">Change samples after n only</text>
+  <text x="1021" y="217" class="body" text-anchor="start">Earlier outputs must agree</text>
+  <rect x="494" y="286" width="414" height="143" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="514" y="316" class="heading" text-anchor="start">Offline route</text>
+  <text x="514" y="344" class="body" text-anchor="start">Processes the full record</text>
+  <text x="514" y="367" class="body" text-anchor="start">Forward and backward passes</text>
+  <text x="514" y="390" class="body" text-anchor="start">Response magnitude squared</text>
+  <rect x="1001" y="286" width="423" height="143" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1021" y="316" class="heading" text-anchor="start">Offline downsampling</text>
+  <text x="1021" y="344" class="body" text-anchor="start">Use the filtered sequence</text>
+  <text x="1021" y="367" class="body" text-anchor="start">Polyphase anti-alias filtering</text>
+  <text x="1021" y="390" class="body" text-anchor="start">Factor 2 gives a 125 Hz sample grid</text>
+  <path d="M389 184 H483" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M420 184 V357 H483" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M920 184 H989" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M920 357 H989" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 472 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="501" class="note" text-anchor="start">The saved ECG uses offline-filtered samples. The prefix check verifies that later samples do not change the earlier causal output.</text>
+</svg>

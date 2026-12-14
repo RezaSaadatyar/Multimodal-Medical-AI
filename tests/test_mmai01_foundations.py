@@ -22,6 +22,7 @@ from preparation import (filter_signal, downsample_integer, prepare_channels,
                          physical_resample, normalise_counts, validate_mip_features)
 from linkage import link_candidates, availability_table, simulated_dropout
 from cohort import (grouped_split, validate_split, fit_training_transform,
+                    reconcile_stage_inputs,
                     save_manifest, load_manifest)
 
 
@@ -126,6 +127,12 @@ def test_relational_join_independent_reference(synthetic_tables):
         relational_audit(broken)
     assert synthetic_tables["labs"].available_h.gt(synthetic_tables["labs"].event_h).all()
 
+    encounters = synthetic_tables["encounters"].copy()
+    encounters.loc[0, "horizon_h"] = encounters.loc[0, "index_h"]
+    filtered, _, _ = sql_cohort({**synthetic_tables, "encounters": encounters})
+    assert len(filtered) == len(c) - 1
+    assert encounters.loc[0, "encounter_id"] not in set(filtered.encounter_id)
+
 
 def test_time_boundary_and_deterministic_ties(synthetic_tables):
     c,*_ = sql_cohort(synthetic_tables)
@@ -146,6 +153,29 @@ def test_time_boundary_and_deterministic_ties(synthetic_tables):
     remaining, removed = simulated_dropout(present,.5)
     assert np.array_equal(present,remaining|removed)
     assert not (remaining & removed).any()
+
+
+def test_reconcile_checks_unlabelled_encounter_presence(synthetic_tables):
+    cohort, _, _ = sql_cohort(synthetic_tables)
+    events = synthetic_tables["events"]
+    pairs, audit = link_candidates(cohort, events)
+    masks = availability_table(cohort, pairs, audit)
+
+    reconciled = reconcile_stage_inputs(cohort, pairs, masks)
+    assert len(reconciled) == len(cohort)
+    assert reconciled.ehr_event_id.notna().eq(reconciled.ehr_present).all()
+
+    bad_masks = masks.copy()
+    unlabelled = cohort.loc[cohort.outcome.isna(), "encounter_id"].iloc[0]
+    row = bad_masks.encounter_id.eq(unlabelled)
+    bad_masks.loc[row, "image_present"] = ~bad_masks.loc[row, "image_present"]
+    with pytest.raises(ValueError, match="Pair/presence mismatch for image"):
+        reconcile_stage_inputs(cohort, pairs, bad_masks)
+
+    bad_events = events.copy()
+    bad_events.loc[bad_events.index[0], "event_id"] = None
+    with pytest.raises(ValueError, match="Missing event identity"):
+        link_candidates(cohort, bad_events)
 
 
 def test_grouped_partition_and_train_only_fit(synthetic_tables):

@@ -2,7 +2,7 @@
 
 MMAI01 | Presented by Reza Saadatyar (2026).
 
-**Status:** Initial implementation; full notebook execution and scientific validation pending.
+**Status:** Source and teaching materials revised. Execution of the revised notebooks and tests is pending.
 
 This document explains the implemented teaching tasks, data contracts, scientific safeguards and current verification. The [study README](README.md) contains the learning order and execution links. All diagrams are conceptual unless explicitly generated from actual execution.
 
@@ -87,15 +87,13 @@ The numerical learning example uses independent simulated rows with deterministi
 
 ### MMAI01.06 — Cohort governance and reproducibility
 
-[Notebook 06](code/notebooks/06_multimodal_cohort_governance_reproducibility.ipynb) reconciles the stage 03 cohort and stage 05 selected events/availability. It excludes unknown or invalid targets, checks identity/time boundaries, and extracts an eligible pulse feature. It retains modality presence and event IDs as metadata. Candidate counts, discharge information, outcome and identity do not enter the feature vector. Median imputation and standardisation fit on Train only; the saved feature order, missing flags, median, mean and scale support reproducible transformation. The v1 manifest loads explicit current files, validates origin/release, group independence, keys, target/horizon and feature order.
+[Notebook 06](code/notebooks/06_multimodal_cohort_governance_reproducibility.ipynb) reconciles the stage 03 cohort and stage 05 selected events/availability. It checks identity, timing and pair/presence agreement across all input encounters, then excludes unknown or invalid targets and retains the eligible pulse feature. It retains modality presence and event IDs as metadata. Candidate counts, discharge information, outcome and identity do not enter the feature vector. Median imputation and standardisation fit on Train only; the saved feature order, missing flags, median, mean and scale support reproducible transformation. The v1 manifest loads explicit current files, validates origin/release, group independence, keys, target/horizon and feature order.
 
 ## 6. Results and Comparative Analysis
 
-Full notebook execution is pending. No computed notebook plots, empirical scores or clinical results have been generated or published. Nine independent lightweight tests were executed locally using the final corresponding six scientific source blobs and the test source blob. These tests passed. An initial CSV roundtrip failure revealed numeric inference of the textual release field; explicit string typing was added at the loader and upstream notebook read boundaries. This repair was verified in the independent test suite.
+Nine lightweight tests and a small synthetic CSV handoff through stages 03, 05 and 06 passed on the previous source revision. An early CSV check on that revision identified numeric inference of the release field, and the earlier repair explicitly read it as text.
 
-A separate small synthetic CSV handoff through stages 03, 05 and 06 was checked successfully, including source version typing, presence flags, grouped partitions, training-only transformation and manifest roundtrip. All six source modules and the test file compiled locally; their Git blob SHA values matched the prepared versions. All six notebook JSON documents and cell metadata, relative image links and seven SVG source structures were inspected. Complete local compilation of every notebook code cell and visual rendering of the exact seven SVGs were not completed because the working container could not retrieve the repository blobs directly. These checks remain outstanding; no full runtime or visual certification is claimed.
-
-The observed evidence is software and synthetic reference behaviour only. Successful tests do not establish correctness for every source release, real-patient linkage, external generalisation or a complete Colab execution.
+The revised source keeps textual event identifiers, checks identity and availability across the complete handoff before label filtering, and compares the full preprocessing fit under a held-out shift. Added regression cases cover filtered SQL scope, missing event identity and disagreement between selected events and availability. The current checks were static, covering Python syntax, notebook structure and figure references. Execution of the notebooks, tests and updated reference cases is pending.
 
 ## 7. Robustness, Uncertainty and Additional Analyses
 
@@ -105,7 +103,7 @@ Sampling uncertainty in notebook 01 assumes independent observations. Patient gr
 
 ## 8. Current Outputs and Reproducibility
 
-The [README](README.md) lists the six notebooks and seven conceptual figures. Current outputs are written to the study output directory with flat stage prefixes. Stages 01, 02 and 04 are independent examples; stages 03, 05 and 06 form the actual file dependency path.
+The [README](README.md) lists the six notebooks. The figure collection includes the study overview, six notebook overviews and six supplementary teaching diagrams. Current outputs are written to the study output directory with flat stage prefixes. Stages 01, 02 and 04 are independent examples; stages 03, 05 and 06 form the actual file dependency path.
 
 | Consumer | Required named inputs | Producer |
 | --- | --- | --- |
@@ -116,13 +114,13 @@ The [README](README.md) lists the six notebooks and seven conceptual figures. Cu
 
 The seven shared Core files remain unchanged. Existing stage output ZIP helpers package and restore named current files. The manifest loader does not use historical fallbacks. See [data guidance](../data/README.md) for storage, permissions and publication limits. No runtime result files are included in Git.
 
-Independent test command: `python -m pytest -q tests/test_mmai01_foundations.py`. The tests ran locally on CPU with NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0 and PyTorch 2.10.0+cpu. These are observed test versions, not new compulsory dependency pins.
+Independent test command: `python -m pytest -q tests/test_mmai01_foundations.py`. The previous revision’s tests ran locally on CPU with NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0 and PyTorch 2.10.0+cpu. These are observed test versions, not new compulsory dependency pins.
 
 ## 9. Discussion, Limitations and Future Work
 
 The current synthetic path is intended to teach methods and establish reference behaviour. It cannot demonstrate clinical performance or the actual distribution of measurements, missingness and outcomes. The fictional target has no disease model. MIP feature compatibility is demonstrated only with simulated inputs; HEST and MIMIC are candidate sources and no source acquisition, individual permission, clinical linkage, release-specific adapter or real-data experiment has been established.
 
-Future work should verify the actual source release, licence, cloud/secure-environment permission, cohort semantics, acquisition and available-at times, outcome horizon, modality pairing, independent units and data access. The real-data route remains deferred until these conditions are met; restricted data must never be transferred to an unauthorised service. Advanced encoders, fusion, clinical prediction and specialised omics belong to later MMAI studies. Initial implementation is not final scientific validation.
+Future work should verify the actual source release, licence, cloud/secure-environment permission, cohort semantics, acquisition and available-at times, outcome horizon, modality pairing, independent units and data access. The real-data route remains deferred until these conditions are met; restricted data must never be transferred to an unauthorised service. Advanced encoders, fusion, clinical prediction and specialised omics belong to later MMAI studies. Execution of the revised source remains pending.
 
 ### References and source documentation
 

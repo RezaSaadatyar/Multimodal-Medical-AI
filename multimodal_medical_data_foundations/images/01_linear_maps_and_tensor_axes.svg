@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="486" viewBox="0 0 1460 486" role="img" aria-labelledby="title description">
+  <title id="title">A linear map and its tensor axes</title>
+  <desc id="description">A three-feature observation is multiplied by a two-by-three matrix to obtain two outputs. Applying the same matrix across a batch retains the observation axis.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="484" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">A linear map and its tensor axes</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.01 | Connecting matrix multiplication to batched three-feature inputs</text>
+  <rect x="36" y="113" width="312" height="170" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="143" class="heading" text-anchor="start">Input vector x</text>
+  <text x="56" y="171" class="body" text-anchor="start">3 features for 1 observation</text>
+  <text x="56" y="194" class="body" text-anchor="start">Shape (3,)</text>
+  <rect x="56" y="220" width="49" height="38" rx="7" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="80" y="246" class="mono" text-anchor="middle">x₁</text>
+  <rect x="118" y="220" width="49" height="38" rx="7" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="142" y="246" class="mono" text-anchor="middle">x₂</text>
+  <rect x="180" y="220" width="49" height="38" rx="7" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="204" y="246" class="mono" text-anchor="middle">x₃</text>
+  <rect x="435" y="113" width="583" height="170" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="455" y="143" class="heading" text-anchor="start">Weight matrix W</text>
+  <text x="455" y="171" class="body" text-anchor="start">2 output rows × 3 input columns</text>
+  <text x="455" y="194" class="body" text-anchor="start">One weighted sum per row</text>
+  <rect x="753" y="168" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="784" y="190" class="mono" text-anchor="middle">w₁₁</text>
+  <rect x="827" y="168" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="858" y="190" class="mono" text-anchor="middle">w₁₂</text>
+  <rect x="901" y="168" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="932" y="190" class="mono" text-anchor="middle">w₁₃</text>
+  <rect x="753" y="208" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="784" y="230" class="mono" text-anchor="middle">w₂₁</text>
+  <rect x="827" y="208" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="858" y="230" class="mono" text-anchor="middle">w₂₂</text>
+  <rect x="901" y="208" width="62" height="32" rx="5" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="932" y="230" class="mono" text-anchor="middle">w₂₃</text>
+  <rect x="1105" y="113" width="319" height="170" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1125" y="143" class="heading" text-anchor="start">Output vector y</text>
+  <text x="1125" y="171" class="body" text-anchor="start">2 weighted sums</text>
+  <text x="1125" y="194" class="body" text-anchor="start">Shape (2,)</text>
+  <rect x="1125" y="220" width="49" height="38" rx="7" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1149" y="246" class="mono" text-anchor="middle">y₁</text>
+  <rect x="1187" y="220" width="49" height="38" rx="7" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1211" y="246" class="mono" text-anchor="middle">y₂</text>
+  <path d="M360 198 H421" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M1031 198 H1091" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="36" y="309" width="1388" height="97" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="339" class="heading" text-anchor="start">Batch of B observations</text>
+  <text x="56" y="367" class="body" text-anchor="start">Input shape (B, 3) times W transposed (3, 2) gives (B, 2). Each observation is transformed independently.</text>
+  <path d="M36 432 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="461" class="note" text-anchor="start">Conceptual shape example. The notebook also checks dot products, projections and basic matrix decompositions.</text>
+</svg>

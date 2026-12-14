@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="540" viewBox="0 0 1460 540" role="img" aria-labelledby="title description">
+  <title id="title">When is an event eligible at the prediction index?</title>
+  <desc id="description">Time relative to the prediction index. An event in the lookback with availability by the index is eligible. Events available after the index or with missing timing are rejected.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="538" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">When is an event eligible at the prediction index?</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.05 | Acquisition and available-at time are separate information boundaries</text>
+  <rect x="36" y="111" width="1388" height="338" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <rect x="444" y="182" width="606" height="229" rx="2" fill="#EAF3FA" stroke="#EAF3FA" stroke-width="1.5"/>
+  <text x="747" y="207" class="heading" text-anchor="middle">Inclusive acquisition lookback</text>
+  <text x="444" y="164" class="body" text-anchor="middle">−6 h</text>
+  <text x="1050" y="164" class="body" text-anchor="middle">0 h, prediction index</text>
+  <path d="M444 175 V414" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <path d="M1050 175 V414" fill="none" stroke="#173453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <path d="M385 417 H1300" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="62" y="255" class="heading" text-anchor="start">Eligible event</text>
+  <text x="62" y="317" class="heading" text-anchor="start">Late availability</text>
+  <text x="62" y="380" class="heading" text-anchor="start">Unknown availability</text>
+  <path d="M646 249 H949" fill="none" stroke="#17635C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="646" cy="249" r="6" fill="#17635C" stroke="#17635C" stroke-width="2"/>
+  <circle cx="949" cy="249" r="6" fill="#FFFFFF" stroke="#17635C" stroke-width="2"/>
+  <text x="646" y="274" class="note" text-anchor="middle">−4 h</text>
+  <text x="949" y="274" class="note" text-anchor="middle">−1 h</text>
+  <path d="M747 311 H1151" fill="none" stroke="#8A3E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="747" cy="311" r="6" fill="#8A3E36" stroke="#8A3E36" stroke-width="2"/>
+  <circle cx="1151" cy="311" r="6" fill="#FFFFFF" stroke="#8A3E36" stroke-width="2"/>
+  <text x="747" y="336" class="note" text-anchor="middle">−3 h</text>
+  <text x="1151" y="336" class="note" text-anchor="middle">+1 h</text>
+  <circle cx="848" cy="374" r="6" fill="#8A3E36" stroke="#8A3E36" stroke-width="2"/>
+  <text x="848" y="398" class="note" text-anchor="middle">−2 h</text>
+  <text x="887" y="380" class="note" text-anchor="start">Availability unknown</text>
+  <circle cx="61" cy="478" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="75" y="483" class="note" text-anchor="start">Acquisition</text>
+  <circle cx="192" cy="478" r="6" fill="#FFFFFF" stroke="#245E9D" stroke-width="2"/>
+  <text x="206" y="483" class="note" text-anchor="start">Available to the method</text>
+  <text x="1424" y="483" class="note" text-anchor="end">Selection also requires matching identity and modality.</text>
+  <path d="M36 498 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="523" class="note" text-anchor="start">Illustrative times. The notebook plots actual synthetic examples and records all rejection reasons separately.</text>
+</svg>

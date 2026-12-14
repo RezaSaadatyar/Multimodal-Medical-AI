@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="527" viewBox="0 0 1460 527" role="img" aria-labelledby="title description">
+  <title id="title">Patient-level partitions and training-only preprocessing</title>
+  <desc id="description">The synthetic encounter cohort is partitioned by patient. Training alone fits imputation and standardisation. Fixed parameters are applied to Train, Validation and Test; original missingness is preserved.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="525" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Patient-level partitions and training-only preprocessing</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI01.06 | Encounter features share a fixed transformation across partitions</text>
+  <rect x="36" y="190" width="315" height="155" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="220" class="heading" text-anchor="start">Eligible encounters</text>
+  <text x="56" y="248" class="body" text-anchor="start">Patients may have repeat visits</text>
+  <text x="56" y="271" class="body" text-anchor="start">Group by namespace and patient</text>
+  <text x="56" y="294" class="body" text-anchor="start">Keep each patient in one split</text>
+  <rect x="444" y="115" width="235" height="92" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="464" y="145" class="heading" text-anchor="start">Train</text>
+  <text x="464" y="173" class="body" text-anchor="start">Fit permitted</text>
+  <rect x="444" y="221" width="235" height="92" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="464" y="251" class="heading" text-anchor="start">Validation</text>
+  <text x="464" y="279" class="body" text-anchor="start">Use fixed fit</text>
+  <rect x="444" y="327" width="235" height="92" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="464" y="357" class="heading" text-anchor="start">Test</text>
+  <text x="464" y="385" class="body" text-anchor="start">Use fixed fit</text>
+  <rect x="755" y="115" width="345" height="92" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="775" y="145" class="heading" text-anchor="start">Fit preprocessing</text>
+  <text x="775" y="173" class="body" text-anchor="start">Median, then mean and scale</text>
+  <rect x="1181" y="187" width="243" height="162" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1201" y="217" class="heading" text-anchor="start">Transform rows</text>
+  <text x="1201" y="245" class="body" text-anchor="start">Fill missing pulse</text>
+  <text x="1201" y="268" class="body" text-anchor="start">Standardise pulse</text>
+  <text x="1201" y="291" class="body" text-anchor="start">Store missing flag</text>
+  <text x="1201" y="314" class="body" text-anchor="start">Retain encounter key</text>
+  <path d="M395 267 V161 H432" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M395 267 V267 H432" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M395 267 V373 H432" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M362 267 H394" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M690 161 H742" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M1112 161 H1143 V205 H1169" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M690 190 H718 V232 H1169" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1005" y="218" class="note" text-anchor="middle">Training rows</text>
+  <path d="M690 267 H1169" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M690 373 H1143 V299 H1169" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1005" y="251" class="note" text-anchor="middle">Validation rows</text>
+  <text x="1005" y="357" class="note" text-anchor="middle">Test rows</text>
+  <text x="1300" y="145" class="note" text-anchor="middle">Fit Train parameters once</text>
+  <path d="M36 473 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="502" class="note" text-anchor="start">The fitted parameters and feature order are stored with the current manifest. The held-out shift check compares the complete fit.</text>
+</svg>
