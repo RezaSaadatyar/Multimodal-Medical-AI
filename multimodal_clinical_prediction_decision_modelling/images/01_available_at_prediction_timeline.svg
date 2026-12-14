@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="563" viewBox="0 0 1460 563" role="img" aria-labelledby="title description">
+  <title id="title">Which records are available at the prediction index?</title>
+  <desc id="description">A 24-hour observation window precedes time zero and a separate 24-hour outcome window follows it. One observation is eligible before time zero, another is released later, and an earlier record lies outside the observation window.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="561" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Which records are available at the prediction index?</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI04.01 | The measurement time and release time must both precede or equal the index</text>
+  <rect x="36" y="112" width="1388" height="347" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <rect x="447" y="163" width="351" height="250" rx="2" fill="#EAF3FA" stroke="#EAF3FA" stroke-width="1.5"/>
+  <rect x="798" y="163" width="351" height="250" rx="2" fill="#E1F2EE" stroke="#E1F2EE" stroke-width="1.5"/>
+  <text x="622" y="190" class="heading" text-anchor="middle">24-hour observation window</text>
+  <text x="973" y="190" class="heading" text-anchor="middle">24-hour outcome horizon</text>
+  <text x="447" y="143" class="body" text-anchor="middle">−24 h</text>
+  <path d="M447 156 V416" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <text x="798" y="143" class="body" text-anchor="middle">0 h: index</text>
+  <path d="M798 156 V416" fill="none" stroke="#173453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <text x="1149" y="143" class="body" text-anchor="middle">+24 h</text>
+  <path d="M1149 156 V416" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <text x="54" y="240" class="heading" text-anchor="start">Eligible at the index</text>
+  <text x="54" y="306" class="heading" text-anchor="start">Released after the index</text>
+  <text x="54" y="372" class="heading" text-anchor="start">Outside the lookback</text>
+  <path d="M710 234 H769" fill="none" stroke="#17635C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="710" cy="234" r="6" fill="#17635C" stroke="#17635C" stroke-width="2"/>
+  <circle cx="769" cy="234" r="6" fill="#FFFFFF" stroke="#17635C" stroke-width="2"/>
+  <path d="M754 300 H813" fill="none" stroke="#8A3E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="754" cy="300" r="6" fill="#8A3E36" stroke="#8A3E36" stroke-width="2"/>
+  <circle cx="813" cy="300" r="6" fill="#FFFFFF" stroke="#8A3E36" stroke-width="2"/>
+  <path d="M359 366 H374" fill="none" stroke="#8A3E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="359" cy="366" r="6" fill="#8A3E36" stroke="#8A3E36" stroke-width="2"/>
+  <circle cx="374" cy="366" r="6" fill="#FFFFFF" stroke="#8A3E36" stroke-width="2"/>
+  <path d="M350 421 H1275" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1291" y="426" class="note" text-anchor="start">Time</text>
+  <circle cx="54" cy="483" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="72" y="488" class="note" text-anchor="start">Measurement</text>
+  <circle cx="233" cy="483" r="6" fill="#FFFFFF" stroke="#245E9D" stroke-width="2"/>
+  <text x="251" y="488" class="note" text-anchor="start">Release to the predictor</text>
+  <path d="M36 509 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="538" class="note" text-anchor="start">Illustrative records. The post-index horizon defines the synthetic target and supplies no predictor information.</text>
+</svg>

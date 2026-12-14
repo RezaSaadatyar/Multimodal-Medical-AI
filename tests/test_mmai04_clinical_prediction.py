@@ -112,6 +112,14 @@ def test_prediction_contract_and_paired_uncertainty(clinical):
     assert paired_brier_difference(a,b)==(0.,0.,0.)
     lo,hi=grouped_bootstrap_brier(a);assert 0<=lo<=hi<=1
     with pytest.raises(ValueError):paired_brier_difference(a.iloc[:-1],b)
+    with pytest.raises(ValueError, match="evaluation contexts"):
+        paired_brier_difference(a, b.assign(cohort="simulated_shift"))
+
+    invalid_threshold = a.copy()
+    invalid_threshold.loc[invalid_threshold.index[0], "threshold"] = np.nan
+    with pytest.raises(ValueError, match="target or threshold"):
+        validate_predictions(invalid_threshold)
+
     bad=pd.concat([a,a]);
     with pytest.raises(ValueError,match='Duplicate'):validate_predictions(bad)
 

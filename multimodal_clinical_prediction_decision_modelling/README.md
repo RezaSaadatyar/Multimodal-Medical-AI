@@ -2,7 +2,7 @@
 
 MMAI04 | Presented by Reza Saadatyar (2026).
 
-This study develops the scientific and computational foundations of outcome-specific clinical prediction, from statistical risk models to multimodal neural models, time-to-event prognosis, multi-outcome clinical transformers and budget-constrained information acquisition. **Status:** Initial implementation; full notebook execution and scientific validation remain pending. The default experiments use explicitly simulated data, not clinical records. No clinical result is claimed.
+This study develops the scientific and computational foundations of outcome-specific clinical prediction, from statistical risk models to multimodal neural models, time-to-event prognosis, multi-outcome clinical transformers and budget-constrained information acquisition. **Status:** The seven notebooks, supporting code and teaching diagrams have been revised. Full notebook execution and scientific validation remain pending. The default experiments use explicitly simulated data, not clinical records. No clinical result is claimed.
 
 ![Conceptual workflow of the seven clinical prediction and decision modelling stages](images/study_overview.svg)
 
@@ -32,7 +32,7 @@ Candidate sources (not acquired or selected clinical cohorts): [MIMIC-IV 3.1](ht
 
 ## 3. Main Results
 
-No full notebook runs or final experiments have been performed. The repository is intended to contain source code, teaching material and conceptual diagrams only at initial delivery. Numerical metrics and plots must be produced by executing the notebooks. Component-level checks on synthetic fixtures assess specified properties, not clinical performance or independent reproduction.
+No full notebook runs or final experiments have been performed. The revision has passed static source and diagram checks. Numerical metrics and plots must be produced by executing the notebooks. Component-level checks on synthetic fixtures assess specified properties, not clinical performance or independent reproduction.
 
 ## 4. Running and Reviewing the Study
 

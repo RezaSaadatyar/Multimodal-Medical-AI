@@ -2,7 +2,7 @@
 
 MMAI04 | Presented by Reza Saadatyar (2026).
 
-**Status:** Initial implementation; full execution, final performance estimates, real-data compatibility and scientific validation pending. This document records the implemented design and expected evidence, not a results paper. See the [study README](README.md) for the learning sequence and execution guidance.
+**Status:** Source revision checked statically. Full execution, performance estimates, real-data compatibility and scientific validation are pending. This document records the implemented design and expected evidence, not a results paper. See the [study README](README.md) for the learning sequence and execution guidance.
 
 ## 1. Research Objective and Scope
 
@@ -71,7 +71,7 @@ The independent simulator uses complete binary feature values conditional on a b
 
 ### 5.6 Clinical benchmarking (07)
 
-Read saved predictions, source/task/release, condition, split, model, observation and patient keys. Verify target/key consistency and survival horizon structure. Recompute classification/regression metrics, bin reliability, raw vs calibrated Brier, subgroup support and patient-clustered uncertainty. Preserve survival and acquisition metrics as independent task families. The research decision-curve net benefit is `TP/n - FP/n * p_t/(1-p_t)` compared with all/none reference strategies; it is a utility illustration under threshold assumptions, not treatment guidance. Risk–coverage curves retain coverage and selective error; no Test threshold is selected. The surgical pre/intra/postoperative example teaches landmark-specific information boundaries without accessing surgical records.
+Read saved predictions, source/task/release, condition, split, model, observation and patient keys. Verify target/key consistency and survival horizon structure. Paired Brier comparisons also verify the source, release, task, cohort, condition and split when supplied with the prediction records. Recompute classification/regression metrics, bin reliability, raw vs calibrated Brier, subgroup support and patient-clustered uncertainty. Preserve survival and acquisition metrics as independent task families. The research decision-curve net benefit is `TP/n - FP/n * p_t/(1-p_t)` compared with all/none reference strategies; it is a utility illustration under threshold assumptions, not treatment guidance. Risk–coverage curves retain coverage and selective error; no Test threshold is selected. The surgical pre/intra/postoperative example teaches landmark-specific information boundaries without accessing surgical records.
 
 ## 6. Results and Comparative Analysis
 
@@ -83,11 +83,11 @@ The default experiments include separate complete-case/available-input compariso
 
 ## 8. Current Outputs and Reproducibility
 
-The scientific modules are import-safe and located in [code/src](code/src/). Each notebook embeds its own editable conceptual SVG in [images](images/); the overview belongs in the README. The actual numerical plots are saved only on execution. Use the current-file contract in the README. Stages 02 and 03 require 01 task/cohort/split; 03 additionally uses 02 predictions; 04–06 have their own data and split; 07 restores 02–06 current predictions and configurations as applicable. No previous-study saved artefact is compulsory. The earlier Stage A candidate `06_cohort_manifest.parquet` from MMAI01 is not the currently documented output there; the default independent pathway does not rely on that file. No earlier study is altered to force compatibility.
+The scientific modules are import-safe and located in [code/src](code/src/). Each notebook embeds its own editable conceptual SVG in [images](images/). Supplementary diagrams explain timing eligibility, train/validation boundaries and acquisition state where those topics are introduced. The actual numerical plots are saved only on execution. Use the current-file contract in the README. Stages 02 and 03 require 01 task/cohort/split; 03 additionally uses 02 predictions; 04–06 have their own data and split; 07 restores 02–06 current predictions and configurations as applicable. No previous-study saved artefact is compulsory. The earlier Stage A candidate `06_cohort_manifest.parquet` from MMAI01 is not the currently documented output there; the default independent pathway does not rely on that file. No earlier study is altered to force compatibility.
 
 Each stage writes its owned flat `NN_`-prefixed output files and the existing shared `download_outputs_from_colab` helper packages them. `ensure_stage_inputs` restores named inputs from a compatible flat stage ZIP, refuses partial-set mixing and unsafe member paths, and does not retrain missing models. The study saves configuration/environment and starting code revision when actually executed. Use a fixed revision for final experiments and compatible package versions; no full Colab environment execution has been certified. Additional XGBoost and scikit-survival dependencies are declared in the study's [requirements-optional.txt](requirements-optional.txt). Neural state dictionaries are for trusted local synthetic runs and are ignored by Git. The classical models and survival forest do not require downstream fitted-object files because stage 07 reads frozen predictions; replay requires rerunning the relevant producer using its configuration. Save large or restricted artefacts in permitted caches; do not package or publish restricted records.
 
-Scientific component verification is intentionally distinct from owner execution. Refer to the delivery report for the exact checks performed and skipped. The source package contains no generated experimental predictions or checkpoints.
+This revision was checked by static Python analysis, notebook structure checks, output filename comparison and rendering of the added teaching SVGs. The notebooks and tests await execution. The source package contains no generated experimental predictions or checkpoints.
 
 ## 9. Discussion, Limitations and Future Work
 

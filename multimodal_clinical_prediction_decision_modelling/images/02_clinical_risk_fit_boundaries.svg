@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="512" viewBox="0 0 1460 512" role="img" aria-labelledby="title description">
+  <title id="title">Train, select and evaluate a clinical risk model</title>
+  <desc id="description">Training fits imputation, scaling and model parameters. Validation selects candidates, calibrates probabilities and sets thresholds. Internal Test and independent simulated shift reuse the selected pipeline without adaptation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="510" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Train, select and evaluate a clinical risk model</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI04.02 | One fixed predictor, calibrator and decision threshold per selected model</text>
+  <rect x="36" y="141" width="342" height="174" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="171" class="heading" text-anchor="start">Training</text>
+  <text x="56" y="199" class="body" text-anchor="start">Fit median imputation and scaling</text>
+  <text x="56" y="222" class="body" text-anchor="start">Fit candidate estimator parameters</text>
+  <text x="56" y="245" class="body" text-anchor="start">Resample only in the relevant fit</text>
+  <rect x="478" y="141" width="391" height="174" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="498" y="171" class="heading" text-anchor="start">Validation</text>
+  <text x="498" y="199" class="body" text-anchor="start">Compare candidate average precision</text>
+  <text x="498" y="222" class="body" text-anchor="start">Fit the probability calibrator</text>
+  <text x="498" y="245" class="body" text-anchor="start">Select the decision threshold</text>
+  <rect x="969" y="103" width="455" height="135" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="989" y="133" class="heading" text-anchor="start">Internal Test</text>
+  <text x="989" y="161" class="body" text-anchor="start">Score held-out patient groups</text>
+  <text x="989" y="184" class="body" text-anchor="start">Use fixed probabilities and threshold</text>
+  <rect x="969" y="264" width="455" height="135" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="989" y="294" class="heading" text-anchor="start">Independent simulated shift</text>
+  <text x="989" y="322" class="body" text-anchor="start">Apply the selected available-input fit</text>
+  <text x="989" y="345" class="body" text-anchor="start">Report the shifted cohort separately</text>
+  <path d="M391 222 H465" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M882 222 H919 V170 H956" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M919 222 V330 H956" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="36" y="438" class="note" text-anchor="start">The same Validation partition supports model selection, calibration and threshold tuning.</text>
+  <path d="M36 458 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="487" class="note" text-anchor="start">Complete-case logistic regression is fitted separately for the multimodal comparison. Real-world transportability remains untested.</text>
+</svg>
