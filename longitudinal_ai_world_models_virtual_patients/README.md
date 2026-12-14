@@ -2,7 +2,7 @@
 
 MMAI05 | Presented by Reza Saadatyar (2026).
 
-**Status:** Initial scientific implementation prepared. Seven notebooks, scientific modules and conceptual figures are provided. Full notebook execution, main model training, empirical evaluation and clinical validation are pending. The study is educational and does not implement a clinical digital twin or treatment recommendation system.
+**Status:** The seven notebooks and supporting scientific code have been revised. Full notebook execution, main model training, empirical evaluation and clinical validation are pending. The study is educational and does not implement a clinical digital twin or treatment recommendation system.
 
 ![MMAI05 conceptual overview showing longitudinal histories, separate forecast and generation methods, and reliability evaluation](images/study_overview.svg)
 
@@ -30,11 +30,11 @@ The direct state forecast compares persistence, historical mean/trend, mixed eff
 
 ## 3. Main Results
 
-No main experiments have been executed. No performance values or clinical results are supplied. Focused local CPU tests exercised known-reference time alignment, patient separation, mathematical calculations, model gradients, masking, generation, interval definitions and scenario replay. Small synthetic interface tests were also performed at one training epoch with reduced configured populations, not the main experiments. Parquet round-trip and full Colab runtime verification remain pending. The figures are scientific schematics, not quantitative findings.
+No main experiments have been executed. No performance values or clinical results are supplied. On the previous revision, focused local CPU tests exercised known-reference time alignment, patient separation, mathematical calculations, model gradients, masking, generation, interval definitions and scenario replay. Small, one-epoch synthetic interface checks were also performed on that revision. This revision was checked statically. Parquet round-trip and full Colab runtime verification remain pending. The figures are scientific schematics, not quantitative findings.
 
 ## 4. Running and Reviewing the Study
 
-Start with [Notebook 01](code/notebooks/01_longitudinal_data_patient_state.ipynb). In a published checkout, open it in [Google Colab](https://colab.research.google.com/github/RezaSaadatyar/Multimodal-Medical-AI/blob/main/longitudinal_ai_world_models_virtual_patients/code/notebooks/01_longitudinal_data_patient_state.ipynb), or use VS Code connected to Colab. For a locally delivered file bundle, first incorporate its contents into the actual repository; the bundle is not a standalone replacement for Shared Core. Choose a fixed reviewed repository revision for all main runs. The setup cells use the existing helper in explicit fixed-checkout mode; update the checkout deliberately between experiments, not during a run. No routine package upgrade is performed. Install only missing compatible packages from the stage setup; `pyarrow` is needed for Parquet and `statsmodels` for mixed effects. Neural ODE integration uses native differentiable PyTorch RK4, not a compulsory `torchdiffeq` installation. Spline-based additive regression uses scikit-learn, not `pyGAM`. CPU is the default for the teaching settings; only the direct neural forecast exposes an optional CUDA setting. GPU and hosted Colab execution have not been verified.
+Start with [Notebook 01](code/notebooks/01_longitudinal_data_patient_state.ipynb). In a published checkout, open it in [Google Colab](https://colab.research.google.com/github/RezaSaadatyar/Multimodal-Medical-AI/blob/main/longitudinal_ai_world_models_virtual_patients/code/notebooks/01_longitudinal_data_patient_state.ipynb), or use VS Code connected to Colab. Choose a fixed reviewed repository revision for all main runs. The setup cells use the existing helper in explicit fixed-checkout mode; update the checkout deliberately between experiments, not during a run. No routine package upgrade is performed. Install only missing compatible packages from the stage setup; `pyarrow` is needed for Parquet and `statsmodels` for mixed effects. Neural ODE integration uses native differentiable PyTorch RK4, not a compulsory `torchdiffeq` installation. Spline-based additive regression uses scikit-learn, not `pyGAM`. CPU is the default for the teaching settings; only the direct neural forecast exposes an optional CUDA setting. GPU and hosted Colab execution have not been verified.
 
 Run in the learning order 01–07. Computational dependencies are narrower:
 

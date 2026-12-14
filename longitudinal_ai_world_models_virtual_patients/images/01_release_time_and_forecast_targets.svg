@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="554" viewBox="0 0 1460 554" role="img" aria-labelledby="title description">
+  <title id="title">Build history from released records at the forecast origin</title>
+  <desc id="description">An acquired proxy enters its release-time cell only by the forecast origin. A record released after the origin is excluded. Future latent values are reserved for permitted loss and scoring.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="552" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Build history from released records at the forecast origin</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI05.01 | Simulated patient history and separately defined future targets</text>
+  <rect x="36" y="112" width="1388" height="344" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <rect x="510" y="171" width="553" height="251" rx="2" fill="#EAF3FA" stroke="#EAF3FA" stroke-width="1.5"/>
+  <text x="785" y="198" class="heading" text-anchor="middle">History grid of values, masks and gaps</text>
+  <path d="M1063 164 V422" fill="none" stroke="#173453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <text x="1063" y="151" class="heading" text-anchor="middle">Origin at month 12</text>
+  <path d="M510 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="510" y="443" class="note" text-anchor="middle">0</text>
+  <path d="M694 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="694" y="443" class="note" text-anchor="middle">4</text>
+  <path d="M878 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="878" y="443" class="note" text-anchor="middle">8</text>
+  <path d="M1063 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1063" y="443" class="note" text-anchor="middle">12</text>
+  <path d="M1247 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1247" y="443" class="note" text-anchor="middle">16</text>
+  <path d="M1340 411 V423" fill="none" stroke="#B8CFDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1340" y="443" class="note" text-anchor="middle">18</text>
+  <path d="M505 417 H1398" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="58" y="254" class="heading" text-anchor="start">Eligible release</text>
+  <text x="58" y="310" class="heading" text-anchor="start">Delayed beyond origin</text>
+  <text x="58" y="377" class="heading" text-anchor="start">Future state reference</text>
+  <path d="M786 248 H832" fill="none" stroke="#17635C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="786" cy="248" r="6" fill="#17635C" stroke="#17635C" stroke-width="2"/>
+  <circle cx="832" cy="248" r="6" fill="#FFFFFF" stroke="#17635C" stroke-width="2"/>
+  <path d="M1017 304 H1109" fill="none" stroke="#8A3E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1017" cy="304" r="6" fill="#8A3E36" stroke="#8A3E36" stroke-width="2"/>
+  <circle cx="1109" cy="304" r="6" fill="#FFFFFF" stroke="#8A3E36" stroke-width="2"/>
+  <circle cx="1109" cy="371" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="1109" y="393" class="note" text-anchor="middle">+1</text>
+  <circle cx="1201" cy="371" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="1201" y="393" class="note" text-anchor="middle">+3</text>
+  <circle cx="1340" cy="371" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="1340" y="393" class="note" text-anchor="middle">+6</text>
+  <circle cx="55" cy="481" r="6" fill="#245E9D" stroke="#245E9D" stroke-width="2"/>
+  <text x="71" y="486" class="note" text-anchor="start">Acquisition</text>
+  <circle cx="194" cy="481" r="6" fill="#FFFFFF" stroke="#245E9D" stroke-width="2"/>
+  <text x="210" y="486" class="note" text-anchor="start">Release</text>
+  <path d="M36 500 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="529" class="note" text-anchor="start">The fixed target horizons are one, three and six simulated months. History tensors contain only released measurements.</text>
+</svg>

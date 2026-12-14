@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="550" viewBox="0 0 1460 550" role="img" aria-labelledby="title description">
+  <title id="title">Patient-level calibration for horizon and joint forecast coverage</title>
+  <desc id="description">A per-horizon score groups observed errors by patient at one horizon. A joint score uses the maximum across scheduled horizons among patients with observed targets at each horizon. Test coverage uses the corresponding support.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="548" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Patient-level calibration for horizon and joint forecast coverage</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI05.07 | Fixed predictions and disjoint Calibration and Test patients</text>
+  <rect x="36" y="192" width="345" height="137" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="222" class="heading" text-anchor="start">Frozen forecast inputs</text>
+  <text x="56" y="250" class="body" text-anchor="start">Prediction and observed target</text>
+  <text x="56" y="273" class="body" text-anchor="start">Patient, origin and horizon keys</text>
+  <text x="56" y="296" class="body" text-anchor="start">Disjoint Calibration and Test</text>
+  <rect x="479" y="117" width="402" height="127" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="499" y="147" class="heading" text-anchor="start">Horizon-specific score</text>
+  <text x="499" y="175" class="body" text-anchor="start">Maximum error over patient origins</text>
+  <text x="499" y="198" class="body" text-anchor="start">Use observed targets at this horizon</text>
+  <rect x="479" y="284" width="402" height="141" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="499" y="314" class="heading" text-anchor="start">Simultaneous score</text>
+  <text x="499" y="342" class="body" text-anchor="start">Maximum over all horizons</text>
+  <text x="499" y="365" class="body" text-anchor="start">Require targets at every horizon</text>
+  <text x="499" y="388" class="body" text-anchor="start">In both Calibration and Test</text>
+  <rect x="979" y="117" width="445" height="127" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="999" y="147" class="heading" text-anchor="start">Per-horizon coverage</text>
+  <text x="999" y="175" class="body" text-anchor="start">Apply that horizon’s fixed threshold</text>
+  <text x="999" y="198" class="body" text-anchor="start">Report observed patient support</text>
+  <rect x="979" y="284" width="445" height="141" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="999" y="314" class="heading" text-anchor="start">Joint coverage</text>
+  <text x="999" y="342" class="body" text-anchor="start">Apply the common fixed threshold</text>
+  <text x="999" y="365" class="body" text-anchor="start">All required horizons must be covered</text>
+  <text x="999" y="388" class="body" text-anchor="start">Report complete-horizon support</text>
+  <path d="M393 258 H430 V179 H467" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M430 258 V347 H467" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M893 179 H967" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M893 347 H967" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 496 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="525" class="note" text-anchor="start">Missing targets can change the supported population and the assumptions for interpreting coverage.</text>
+</svg>

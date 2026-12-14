@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="549" viewBox="0 0 1460 549" role="img" aria-labelledby="title description">
+  <title id="title">Separate normative reference and phenotype populations</title>
+  <desc id="description">Reference subjects split into norm-fitting, scale-calibration and reference-test roles. An independent population uses residuals from the fixed spline norm to fit and test trajectory phenotypes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="547" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Separate normative reference and phenotype populations</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI05.04 | Fit, calibrate and evaluate each population in its own role</text>
+  <rect x="36" y="112" width="355" height="151" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="142" class="heading" text-anchor="start">Reference-eligible subjects</text>
+  <text x="56" y="170" class="body" text-anchor="start">Training fits conditional norms</text>
+  <text x="56" y="193" class="body" text-anchor="start">Calibration estimates residual scale</text>
+  <text x="56" y="216" class="body" text-anchor="start">Reference Test evaluates the bands</text>
+  <rect x="489" y="112" width="422" height="151" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="509" y="142" class="heading" text-anchor="start">Fitted conditional reference</text>
+  <text x="509" y="170" class="body" text-anchor="start">Ridge, spline, GP or mixed effects</text>
+  <text x="509" y="193" class="body" text-anchor="start">Keep reference support flags</text>
+  <text x="509" y="216" class="body" text-anchor="start">Save expected mean and deviation</text>
+  <rect x="1009" y="112" width="415" height="151" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="142" class="heading" text-anchor="start">Reference-test evaluation</text>
+  <text x="1029" y="170" class="body" text-anchor="start">Evaluate errors and coverage</text>
+  <text x="1029" y="193" class="body" text-anchor="start">Record out-of-support visits</text>
+  <text x="1029" y="216" class="body" text-anchor="start">Approximate reference bands</text>
+  <rect x="36" y="301" width="355" height="149" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="331" class="heading" text-anchor="start">Separate phenotype subjects</text>
+  <text x="56" y="359" class="body" text-anchor="start">Development fits the phenotype</text>
+  <text x="56" y="382" class="body" text-anchor="start">Held-out subjects are assigned</text>
+  <text x="56" y="405" class="body" text-anchor="start">Recorded groups are simulated</text>
+  <rect x="489" y="301" width="422" height="149" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="509" y="331" class="heading" text-anchor="start">Trajectory residual features</text>
+  <text x="509" y="359" class="body" text-anchor="start">Subtract the fixed spline norm</text>
+  <text x="509" y="382" class="body" text-anchor="start">Fit scaler and latent representation</text>
+  <text x="509" y="405" class="body" text-anchor="start">Use phenotype Training only</text>
+  <rect x="1009" y="301" width="415" height="149" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="331" class="heading" text-anchor="start">Held-out trajectory grouping</text>
+  <text x="1029" y="359" class="body" text-anchor="start">Assign frozen cluster centres</text>
+  <text x="1029" y="382" class="body" text-anchor="start">Compare grouping across seeds</text>
+  <text x="1029" y="405" class="body" text-anchor="start">Compare simulated group agreement</text>
+  <path d="M403 184 H477" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 184 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M403 373 H477" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 373 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M700 275 V289" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 495 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="524" class="note" text-anchor="start">Reference deviations and clusters describe the simulated subjects. Clinical and biological interpretation would require separate evidence.</text>
+</svg>

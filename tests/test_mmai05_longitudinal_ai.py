@@ -67,6 +67,12 @@ def test_current_npz_and_parquet_roundtrip(tmp_path,windows):
     np.testing.assert_array_equal(a['x'],b['x']);assert m2.equals(m)
     changed={k:v.copy() for k,v in a.items()};changed['x'][0,0,0]=123.;save_stage(tmp_path,m,changed,s)
     _,c=load_stage(tmp_path);assert c['x'][0,0,0]==123.
+    corrupted = {key: value.copy() for key, value in a.items()}
+    corrupted["delta"][0, 0, 0] = -1.
+    save_stage(tmp_path, m, corrupted, s)
+    with pytest.raises(ValueError, match="array/manifest"):
+        load_stage(tmp_path)
+    save_stage(tmp_path, m, a, s)
     m2.loc[0,'patient_id']='wrong';m2.to_parquet(tmp_path/'01_state_manifest.parquet',index=False)
     with pytest.raises(ValueError):load_stage(tmp_path)
 
@@ -179,6 +185,23 @@ def test_conformal_quantile_and_joint_coverage():
     f=pd.DataFrame(rows,columns=['patient_id','origin','horizon','split','model','target','prediction','lower','upper','task'])
     report=interval_audit(f,.2);assert report.coverage.eq(1.).all() and 'joint' in report['mode'].unique()
     test=f[f.split.eq('test')].copy();test['condition']='mask';audit=stress_audit(f,test,.2);assert audit.coverage.eq(1.).all()
+
+
+
+def test_joint_intervals_count_only_complete_horizon_support():
+    rows = []
+    for role, patients in (("calibration", ("a", "b", "c")), ("test", ("d", "e", "f"))):
+        for patient in patients:
+            for horizon in (1., 3.):
+                target = np.nan if patient in ("c", "f") and horizon == 3. else 1.
+                rows.append((patient, horizon, role, "model", target, 0.))
+    frame = pd.DataFrame(rows, columns=["patient_id", "horizon", "split", "model", "target", "prediction"])
+    report = interval_audit(frame, alpha=.4)
+    joint = report[report["mode"].eq("joint")].iloc[0]
+    assert joint.calibration_patients == joint.patients == 2
+    assert joint.coverage == 1.
+    first = report[(report["mode"] == "horizon") & (report.horizon == 1.)].iloc[0]
+    assert first.calibration_patients == first.patients == 3
 
 
 def test_matched_keys_and_paired_errors():
