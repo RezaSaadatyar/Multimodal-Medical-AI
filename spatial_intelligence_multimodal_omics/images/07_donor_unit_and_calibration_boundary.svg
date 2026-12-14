@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="518" viewBox="0 0 1460 518" role="img" aria-labelledby="title description">
+  <title id="title">Evaluate molecular estimates at the independent donor level</title>
+  <desc id="description">Multiple spots from a test donor provide repeated observations. Compatible values are summarised within donors and compared with a baseline using paired donor-level resampling.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="516" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Evaluate molecular estimates at the independent donor level</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI06.07 | Example of matched source, assay unit and target support</text>
+  <rect x="36" y="178" width="361" height="149" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="208" class="heading" text-anchor="start">Held-out molecular rows</text>
+  <text x="56" y="236" class="body" text-anchor="start">Donor and section remain keyed</text>
+  <text x="56" y="259" class="body" text-anchor="start">Preserve reference and estimate</text>
+  <text x="56" y="282" class="body" text-anchor="start">Keep source, task and assay unit</text>
+  <rect x="500" y="102" width="411" height="133" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="520" y="132" class="heading" text-anchor="start">Donor-level comparison</text>
+  <text x="520" y="160" class="body" text-anchor="start">Aggregate compatible errors within donor</text>
+  <text x="520" y="183" class="body" text-anchor="start">Match donor and unit to the baseline</text>
+  <rect x="500" y="267" width="411" height="133" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="520" y="297" class="heading" text-anchor="start">Interval and abstention audit</text>
+  <text x="520" y="325" class="body" text-anchor="start">Use independent Calibration donors</text>
+  <text x="520" y="348" class="body" text-anchor="start">Summarise Test coverage and width</text>
+  <rect x="1009" y="102" width="415" height="133" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="132" class="heading" text-anchor="start">Paired uncertainty</text>
+  <text x="1029" y="160" class="body" text-anchor="start">Resample independent donors</text>
+  <text x="1029" y="183" class="body" text-anchor="start">Retain the paired error difference</text>
+  <rect x="1009" y="267" width="415" height="133" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="297" class="heading" text-anchor="start">Selective reliability</text>
+  <text x="1029" y="325" class="body" text-anchor="start">Report retained fraction and error</text>
+  <text x="1029" y="348" class="body" text-anchor="start">Preserve task and assay scale</text>
+  <path d="M409 248 H451 V169 H488" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M451 248 V334 H488" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 169 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 334 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 464 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="493" class="note" text-anchor="start">Many spots improve within-donor description. The number of independent donor draws governs donor-level uncertainty.</text>
+</svg>

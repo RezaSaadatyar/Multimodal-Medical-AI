@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="520" viewBox="0 0 1460 520" role="img" aria-labelledby="title description">
+  <title id="title">Pair spatial assays in a shared physical frame</title>
+  <desc id="description">Source pixel coordinates transform into the reference micrometre frame. Stable spot keys connect the matching assay records, and a physical graph is formed only within sections.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="518" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Pair spatial assays in a shared physical frame</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI06.04 | Known identity and geometry in one simulated section</text>
+  <rect x="36" y="111" width="360" height="138" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="141" class="heading" text-anchor="start">Image-derived spot data</text>
+  <text x="56" y="169" class="body" text-anchor="start">Source, donor, section and spot keys</text>
+  <text x="56" y="192" class="body" text-anchor="start">Source pixels: x column and y row</text>
+  <text x="56" y="215" class="body" text-anchor="start">Retain the coordinate frame</text>
+  <rect x="36" y="273" width="360" height="138" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="303" class="heading" text-anchor="start">RNA spot records</text>
+  <text x="56" y="331" class="body" text-anchor="start">Same source-native spot identity</text>
+  <text x="56" y="354" class="body" text-anchor="start">Assay and ordered feature IDs</text>
+  <text x="56" y="377" class="body" text-anchor="start">Keep the reference unit</text>
+  <rect x="490" y="161" width="421" height="145" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="510" y="191" class="heading" text-anchor="start">Matched coordinate contract</text>
+  <text x="510" y="219" class="body" text-anchor="start">Apply the specified affine transform</text>
+  <text x="510" y="242" class="body" text-anchor="start">Verify geometry and correspondence</text>
+  <text x="510" y="265" class="body" text-anchor="start">Retain error and eligibility metadata</text>
+  <rect x="1009" y="111" width="415" height="138" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="141" class="heading" text-anchor="start">Known-reference checks</text>
+  <text x="1029" y="169" class="body" text-anchor="start">Fit from known corresponding landmarks</text>
+  <text x="1029" y="192" class="body" text-anchor="start">Check held-out error and inverse</text>
+  <text x="1029" y="215" class="body" text-anchor="start">Report errors in physical units</text>
+  <rect x="1009" y="273" width="415" height="138" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1029" y="303" class="heading" text-anchor="start">Within-section neighbours</text>
+  <text x="1029" y="331" class="body" text-anchor="start">Use the common micrometre frame</text>
+  <text x="1029" y="354" class="body" text-anchor="start">Connect spots inside a fixed radius</text>
+  <text x="1029" y="377" class="body" text-anchor="start">Keep independent donor roles</text>
+  <path d="M408 180 H446 V214 H478" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M408 342 H446 V257 H478" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 214 H963 V180 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M923 257 H963 V342 H997" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 466 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="495" class="note" text-anchor="start">A geometric transform supports alignment. Measured or simulated correspondence is established by the supplied source identities.</text>
+</svg>

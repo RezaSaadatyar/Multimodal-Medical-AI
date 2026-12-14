@@ -12,7 +12,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, f1_score
 from sklearn.preprocessing import StandardScaler
-from assay_data import KEY, check_keys, check_counts, log_normalise, donor_split, attach_split
+from assay_data import check_keys, check_counts, log_normalise, attach_split
 
 
 # ======================= 02. AnnData and Sparse Counts =======================

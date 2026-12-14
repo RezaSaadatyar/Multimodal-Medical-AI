@@ -165,3 +165,23 @@ def test_independent_modalities():
 def test_metrics_and_enrichment():
     assert np.isnan(corr([1,1],[2,3]));assert np.isclose(corr([1,2,3],[3,2,1]),-1)
     r=enrichment({'a','b'},{'a','b','c','d'},{'a_set':{'a','b'},'b_set':{'c','d'}});assert np.isclose(r.iloc[0].p,1/6) and np.isclose(r.iloc[0].BH_q,1/3)
+
+
+def test_paired_donor_errors_reject_different_assay_units():
+    data = pd.DataFrame({
+        "task_id": ["t"] * 4, "source": ["s"] * 4,
+        "split": ["test"] * 4, "donor_id": ["d1", "d2", "d1", "d2"],
+        "model": ["conditional_gaussian"] * 2 + ["ridge"] * 2,
+        "unit": ["log_RNA"] * 2 + ["relative_intensity"] * 2,
+        "MAE": [1., 2., 2., 3.],
+    })
+    different = paired_bootstrap(data, "t", "conditional_gaussian")
+    assert np.isnan(different["difference"])
+    matched = paired_bootstrap(data.assign(unit="log_RNA"), "t", "conditional_gaussian")
+    assert matched["n"] == 2 and matched["difference"] == -1.
+
+
+def test_no_enrichment_sets_in_the_eligible_universe():
+    output = enrichment({"a"}, {"a", "b"}, {"outside": {"c"}})
+    assert output.empty
+    assert list(output.columns) == ["set", "overlap", "set_size", "p", "BH_q"]
