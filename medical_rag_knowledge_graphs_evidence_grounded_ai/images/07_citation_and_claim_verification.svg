@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="397" viewBox="0 0 1220 397" role="img" aria-labelledby="title description">
+<title id="title">Verify citations, quoted spans and answers separately</title>
+<desc id="description">One answer claim is checked against its cited, eligible source and exact quote boundaries. A separate path compares the claim set to the independent query reference. Only inference-visible features enter the Validation-fitted correctness score.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="383" rx="18"/>
+<text x="28" y="45" class="title">Verify citations, quoted spans and answers separately</text>
+<text x="28" y="72" class="sub">MMAI09.07 | Independent evidence audit and calibrated selective answering</text>
+<path class="arrow" d="M276 217 H307 V139 H343"/>
+<path class="arrow" d="M276 217 H307 V280 H343"/>
+<path class="arrow" d="M733 139 H777"/>
+<path class="arrow" d="M733 280 H777"/>
+<rect x="28" y="164" width="248" height="107" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="189" class="label">Saved model response</text>
+<text x="43" y="213" class="body">Claim text and passage ID</text>
+<text x="43" y="233" class="body">Question, variant and backend</text>
+<text x="43" y="253" class="body">Context and token count</text>
+<rect x="343" y="91" width="390" height="109" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="358" y="116" class="label">Resolve the citation and actual span</text>
+<text x="358" y="140" class="body">Match the source revision and scope</text>
+<text x="358" y="160" class="body">Locate the complete quote in source characters</text>
+<rect x="777" y="91" width="415" height="109" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="792" y="116" class="label">Source audit outputs</text>
+<text x="792" y="140" class="body">Report citation validity and quote support</text>
+<text x="792" y="160" class="body">Record source offsets or flag unsupported claims</text>
+<rect x="343" y="228" width="390" height="109" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="358" y="253" class="label">Use independent reference judgements</text>
+<text x="358" y="277" class="body">Use the reference claims for this query</text>
+<text x="358" y="297" class="body">Check correctness and unanswerable cases</text>
+<rect x="777" y="228" width="415" height="109" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="792" y="253" class="label">Answer metrics and selective policy</text>
+<text x="792" y="277" class="body">Calibrate observable signals on Validation</text>
+<text x="792" y="297" class="body">Apply the frozen threshold on supported Test runs</text>
+<path d="M28 349 H1192" stroke="#c5dbec"/>
+<text x="28" y="373" class="note">Exact quote support is measured on eligible source text. Correctness uses the independent answer reference.</text>
+</svg>

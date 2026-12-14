@@ -1,5 +1,6 @@
 # ==================== Presented by: Reza Saadatyar (2026) ====================
 """Independent, synthetic typed link-prediction comparison in PyTorch."""
+
 from __future__ import annotations
 
 import copy
@@ -23,16 +24,29 @@ def synthetic_link_task(n=24):
     """
     if n < 12 or n % 3:
         raise ValueError("Use at least 12 molecules, divisible by three")
-    entities = [f"M{i:02d}" for i in range(n)] + [f"P{i}" for i in range(3)] + [f"A{i}" for i in range(3)]
+    entities = (
+        [f"M{i:02d}" for i in range(n)]
+        + [f"P{i}" for i in range(3)]
+        + [f"A{i}" for i in range(3)]
+    )
     rows = []
     for i in range(n):
         rows.append((i, 0, n + i % 3, "train"))
-        rows.append((i, 1, n + 3 + i % 3, "train" if i < n // 2 else
-                     "validation" if i < 3 * n // 4 else "test"))
+        rows.append(
+            (
+                i,
+                1,
+                n + 3 + i % 3,
+                "train" if i < n // 2 else "validation" if i < 3 * n // 4 else "test",
+            )
+        )
         rows.append((i, 2, n + (i + 1) % 3, "train"))
     table = pd.DataFrame(rows, columns=["head", "relation", "tail", "split"])
-    candidates = {0: list(range(n, n + 3)), 1: list(range(n + 3, n + 6)),
-                  2: list(range(n, n + 3))}
+    candidates = {
+        0: list(range(n, n + 3)),
+        1: list(range(n + 3, n + 6)),
+        2: list(range(n, n + 3)),
+    }
     validate_link_split(table, candidates, len(entities))
     return table, entities, ["belongs_to", "has_assay", "neighbour_pathway"], candidates
 
@@ -47,7 +61,9 @@ def validate_link_split(table, candidates, n_entities):
     held = table[table.split != "train"]
     support = set(train["head"]) | set(train["tail"])
     if not (set(held["head"]) | set(held["tail"])) <= support:
-        raise ValueError("This protocol is transductive; unseen entities need another protocol")
+        raise ValueError(
+            "This protocol is transductive; unseen entities need another protocol"
+        )
     for h, r, t in table[["head", "relation", "tail"]].itertuples(index=False, name=None):
         if not 0 <= h < n_entities or t not in candidates[r]:
             raise ValueError("Invalid typed triple")
@@ -138,65 +154,149 @@ def filtered_ranks(model, evaluation, known, candidates, device):
             if not np.isfinite(values).all():
                 raise ValueError("Nonfinite link score")
             true = values[eligible.index(t)]
-            rank = 1 + np.count_nonzero(values > true) + (
-                np.count_nonzero(values == true) - 1) / 2
-            rows.append(dict(head=h, relation=r, tail=t, rank=float(rank),
-                             candidates=len(eligible), reciprocal_rank=1 / rank,
-                             hits1=float(rank <= 1), hits3=float(rank <= 3)))
+            rank = (
+                1
+                + np.count_nonzero(values > true)
+                + (np.count_nonzero(values == true) - 1) / 2
+            )
+            rows.append(
+                dict(
+                    head=h,
+                    relation=r,
+                    tail=t,
+                    rank=float(rank),
+                    candidates=len(eligible),
+                    reciprocal_rank=1 / rank,
+                    hits1=float(rank <= 1),
+                    hits3=float(rank <= 3),
+                )
+            )
     return pd.DataFrame(rows)
 
 
 # ============================ 08. fit link models ============================
-def fit_link_models(table, entities, relation_names, candidates, *, device="cpu",
-                    epochs=60, seed=42, dim=24, lr=0.01):
-    """Validation-selected epoch; test labels only enter final scoring/filter."""
+LINK_MODELS = ("transe", "rotate", "gcn_distmult")
+
+
+def fit_link_model(
+    name,
+    table,
+    entities,
+    relation_names,
+    candidates,
+    *,
+    device="cpu",
+    epochs=60,
+    seed=42,
+    dim=24,
+    lr=0.01,
+):
+    """Fit one predictor; Validation MRR selects the final epoch."""
     validate_link_split(table, candidates, len(entities))
+    if name not in LINK_MODELS or epochs < 1:
+        raise ValueError("Choose a supported link predictor and at least one epoch.")
     keys = ["head", "relation", "tail"]
-    train = torch.tensor(table.loc[table.split == "train", keys].to_numpy(),
-                         dtype=torch.long, device=device)
+    train = torch.tensor(
+        table.loc[table.split == "train", keys].to_numpy(), dtype=torch.long, device=device
+    )
     validation = table.loc[table.split == "validation", keys].to_numpy().tolist()
-    test = table.loc[table.split == "test", keys].to_numpy().tolist()
     train_known = train.cpu().tolist()
     val_known = train_known + validation
-    all_known = val_known + test
-    metrics, predictions, history = [], [], []
-    for name in ("transe", "rotate", "gcn_distmult"):
-        random.seed(seed)
-        torch.manual_seed(seed)
-        rng = np.random.default_rng(seed)
-        args = (len(entities), len(relation_names))
-        model = (TransE(*args, dim) if name == "transe" else
-                 RotatE(*args, dim) if name == "rotate" else
-                 GraphEncoder(*args, train.cpu(), dim)).to(device)
-        optimiser = torch.optim.Adam(model.parameters(), lr=lr)
-        best, selected, state = -np.inf, None, None
-        started = time.perf_counter()
-        for epoch in range(1, epochs + 1):
-            model.train()
-            negatives = negative_samples(train, candidates, rng)
-            optimiser.zero_grad()
-            pos, neg = model(train), model(negatives)
-            loss = F.softplus(-(pos - neg)).mean()
-            if not torch.isfinite(loss):
-                raise ValueError("Nonfinite training loss")
-            loss.backward()
-            optimiser.step()
-            val = filtered_ranks(model, validation, val_known, candidates, device)
-            mrr = float(val.reciprocal_rank.mean())
-            history.append(dict(model=name, epoch=epoch, loss=float(loss.detach().cpu()),
-                                validation_mrr=mrr))
-            if mrr > best:
-                best, selected, state = mrr, epoch, copy.deepcopy(model.state_dict())
-        duration = time.perf_counter() - started
-        model.load_state_dict(state)
-        for split, cases, known in (("validation", validation, val_known),
-                                    ("test", test, all_known)):
-            part = filtered_ranks(model, cases, known, candidates, device)
-            part["model"], part["split"] = name, split
-            predictions.append(part)
-            metrics.append(dict(model=name, split=split, triples=len(part),
-                                mrr=part.reciprocal_rank.mean(), hits1=part.hits1.mean(),
-                                hits3=part.hits3.mean(), selected_epoch=selected,
-                                train_seconds=duration,
-                                parameters=sum(p.numel() for p in model.parameters())))
-    return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True), pd.DataFrame(history)
+    random.seed(seed)
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    args = (len(entities), len(relation_names))
+    model = (
+        TransE(*args, dim)
+        if name == "transe"
+        else RotatE(*args, dim)
+        if name == "rotate"
+        else GraphEncoder(*args, train.cpu(), dim)
+    ).to(device)
+    optimiser = torch.optim.Adam(model.parameters(), lr=lr)
+    best, selected, state = -np.inf, None, None
+    history = []
+    started = time.perf_counter()
+    for epoch in range(1, epochs + 1):
+        model.train()
+        negatives = negative_samples(train, candidates, rng)
+        optimiser.zero_grad()
+        pos, neg = model(train), model(negatives)
+        loss = F.softplus(-(pos - neg)).mean()
+        if not torch.isfinite(loss):
+            raise ValueError("Nonfinite training loss")
+        loss.backward()
+        optimiser.step()
+        val = filtered_ranks(model, validation, val_known, candidates, device)
+        mrr = float(val.reciprocal_rank.mean())
+        history.append(
+            dict(model=name, epoch=epoch, loss=float(loss.detach().cpu()), validation_mrr=mrr)
+        )
+        if mrr > best:
+            best, selected, state = mrr, epoch, copy.deepcopy(model.state_dict())
+    duration = time.perf_counter() - started
+    model.load_state_dict(state)
+
+    test = table.loc[table.split == "test", keys].to_numpy().tolist()
+    metrics, predictions = [], []
+    for split, cases, known in (
+        ("validation", validation, val_known),
+        ("test", test, val_known + test),
+    ):
+        part = filtered_ranks(model, cases, known, candidates, device)
+        part["model"], part["split"] = name, split
+        predictions.append(part)
+        metrics.append(
+            dict(
+                model=name,
+                split=split,
+                triples=len(part),
+                mrr=part.reciprocal_rank.mean(),
+                hits1=part.hits1.mean(),
+                hits3=part.hits3.mean(),
+                selected_epoch=selected,
+                train_seconds=duration,
+                parameters=sum(p.numel() for p in model.parameters()),
+            )
+        )
+    return (
+        pd.DataFrame(metrics),
+        pd.concat(predictions, ignore_index=True),
+        pd.DataFrame(history),
+    )
+
+
+def fit_link_models(
+    table,
+    entities,
+    relation_names,
+    candidates,
+    *,
+    device="cpu",
+    epochs=60,
+    seed=42,
+    dim=24,
+    lr=0.01,
+):
+    """Run all three models with the same split, candidates and fit settings."""
+    results = [
+        fit_link_model(
+            name,
+            table,
+            entities,
+            relation_names,
+            candidates,
+            device=device,
+            epochs=epochs,
+            seed=seed,
+            dim=dim,
+            lr=lr,
+        )
+        for name in LINK_MODELS
+    ]
+    metrics, predictions, history = zip(*results)
+    return (
+        pd.concat(metrics, ignore_index=True),
+        pd.concat(predictions, ignore_index=True),
+        pd.concat(history, ignore_index=True),
+    )

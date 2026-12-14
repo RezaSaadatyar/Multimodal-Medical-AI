@@ -1,5 +1,6 @@
 # ==================== Presented by: Reza Saadatyar (2026) ====================
 """Lexical, dense, approximate and hybrid ranking on eligible evidence."""
+
 from __future__ import annotations
 
 import math
@@ -15,8 +16,7 @@ from sklearn.preprocessing import normalize
 
 from rag_corpus import eligible, public_index_mask
 
-RANK_COLUMNS = ("query_id", "chunk_id", "rank", "score", "method", "split",
-                "latency_ms")
+RANK_COLUMNS = ("query_id", "chunk_id", "rank", "score", "method", "split", "latency_ms")
 
 
 # ================================ 01. tokens =================================
@@ -41,8 +41,16 @@ class BM25:
         self.postings = inverted_index(texts)
         self.lengths = np.array([len(tokens(t)) for t in texts], dtype=float)
         self.n = len(texts)
-        self.fit_mask = np.ones(self.n, dtype=bool) if fit_mask is None else np.asarray(fit_mask, dtype=bool)
-        if len(self.fit_mask) != self.n or not self.fit_mask.any() or not self.lengths[self.fit_mask].mean():
+        self.fit_mask = (
+            np.ones(self.n, dtype=bool)
+            if fit_mask is None
+            else np.asarray(fit_mask, dtype=bool)
+        )
+        if (
+            len(self.fit_mask) != self.n
+            or not self.fit_mask.any()
+            or not self.lengths[self.fit_mask].mean()
+        ):
             raise ValueError("Nonempty token index snapshot required")
         self.fit_n = int(self.fit_mask.sum())
         self.avg = self.lengths[self.fit_mask].mean()
@@ -120,17 +128,31 @@ def medcpt_vectors(chunks, queries, cache_dir, device, revisions=None, batch_siz
     def encode(model_id, items, max_length, paired):
         rev = revisions.get(model_id) or HfApi().model_info(model_id).sha
         tok = AutoTokenizer.from_pretrained(model_id, revision=rev, cache_dir=cache_dir)
-        model = AutoModel.from_pretrained(model_id, revision=rev, cache_dir=cache_dir,
-                                         trust_remote_code=False).to(device).eval()
+        model = (
+            AutoModel.from_pretrained(
+                model_id, revision=rev, cache_dir=cache_dir, trust_remote_code=False
+            )
+            .to(device)
+            .eval()
+        )
         vectors = []
         with torch.inference_mode():
             for i in range(0, len(items), batch_size):
-                batch = items[i:i + batch_size]
-                enc = tok(batch, padding=True, truncation=True, max_length=max_length,
-                          return_tensors="pt").to(device)
+                batch = items[i : i + batch_size]
+                enc = tok(
+                    batch,
+                    padding=True,
+                    truncation=True,
+                    max_length=max_length,
+                    return_tensors="pt",
+                ).to(device)
                 vectors.append(model(**enc).last_hidden_state[:, 0].cpu().numpy())
-        config[model_id] = {"revision": rev, "max_length": max_length,
-                            "pooling": "CLS", "article_pairs": paired}
+        config[model_id] = {
+            "revision": rev,
+            "max_length": max_length,
+            "pooling": "CLS",
+            "article_pairs": paired,
+        }
         return np.concatenate(vectors)
 
     articles = [[str(d), str(t)] for d, t in zip(chunks.doc_id, chunks.text)]
@@ -169,8 +191,7 @@ def rank_corpus(chunks, queries, *, top_k=5, rrf_constant=60, medcpt=None):
     rows, approximation = [], []
     for pos, q in enumerate(queries.to_dict("records")):
         mask = eligible(chunks, q).to_numpy()
-        scores = {}
-        durations = {}
+        scores, ranks, durations = {}, {}, {}
         for name, fn in (
             ("tfidf", lambda: (x @ qx[pos].T).toarray().ravel()),
             ("bm25", lambda: bm25.score(q["question"])),
@@ -178,41 +199,87 @@ def rank_corpus(chunks, queries, *, top_k=5, rrf_constant=60, medcpt=None):
         ):
             start = time.perf_counter()
             scores[name] = fn()
+            ranks[name] = rank_indices(scores[name], mask, ids, top_k)
             durations[name] = (time.perf_counter() - start) * 1000
         if medcpt is not None:
             start = time.perf_counter()
             scores["medcpt"] = medcpt[0] @ medcpt[1][pos]
+            ranks["medcpt"] = rank_indices(scores["medcpt"], mask, ids, top_k)
             durations["medcpt"] = (time.perf_counter() - start) * 1000
-        ranks = {m: rank_indices(s, mask, ids, top_k) for m, s in scores.items()}
         start = time.perf_counter()
         candidates = ann.candidates(qd[pos], mask, max(top_k, 2 * top_k))
         amask = np.zeros(len(ids), dtype=bool)
         amask[candidates] = True
-        scores["lsa_ann"] = scores["lsa_dense"]
+        scores["lsa_ann"] = np.zeros(len(ids), dtype=xd.dtype)
+        scores["lsa_ann"][candidates] = xd[candidates] @ qd[pos]
         ranks["lsa_ann"] = rank_indices(scores["lsa_ann"], amask, ids, top_k)
         durations["lsa_ann"] = (time.perf_counter() - start) * 1000
         dense = ranks["lsa_dense"]
-        approximation.append(dict(query_id=q["query_id"], split=q["split"],
-                                  candidate_count=len(candidates),
-                                  exact_neighbour_recall=len(set(dense) & set(ranks["lsa_ann"])) / max(1, len(dense))))
+        approximation.append(
+            dict(
+                query_id=q["query_id"],
+                split=q["split"],
+                candidate_count=len(candidates),
+                exact_neighbour_recall=len(set(dense) & set(ranks["lsa_ann"]))
+                / max(1, len(dense)),
+            )
+        )
         start = time.perf_counter()
         dense_name = "medcpt" if medcpt is not None else "lsa_dense"
         scores["hybrid_rrf"] = reciprocal_rank_fusion(
-            [ranks["bm25"], ranks[dense_name]], len(ids), rrf_constant)
+            [ranks["bm25"], ranks[dense_name]], len(ids), rrf_constant
+        )
         union = np.zeros(len(ids), dtype=bool)
         union[ranks["bm25"] + ranks[dense_name]] = True
         ranks["hybrid_rrf"] = rank_indices(scores["hybrid_rrf"], mask & union, ids, top_k)
         durations["hybrid_rrf"] = (time.perf_counter() - start) * 1000
         for method, order in ranks.items():
             for rank, idx in enumerate(order, 1):
-                rows.append(dict(query_id=q["query_id"], chunk_id=ids[idx],
-                                 rank=rank, score=float(scores[method][idx]),
-                                 method=method, split=q["split"],
-                                 latency_ms=durations[method]))
+                rows.append(
+                    dict(
+                        query_id=q["query_id"],
+                        chunk_id=ids[idx],
+                        rank=rank,
+                        score=float(scores[method][idx]),
+                        method=method,
+                        split=q["split"],
+                        latency_ms=durations[method],
+                    )
+                )
     return pd.DataFrame(rows, columns=RANK_COLUMNS), pd.DataFrame(approximation)
 
 
-# ============================ 09. ranking metrics ============================
+# ========================== 09. Validate Saved Rankings ==========================
+def validate_rankings(ranking, chunks, queries, *, method=None):
+    """Validate restored results before consuming them as current evidence."""
+    if ranking.duplicated(["method", "query_id", "chunk_id"]).any():
+        raise ValueError("Duplicate ranked evidence.")
+    if not set(ranking.query_id) <= set(queries.query_id) or not set(ranking.chunk_id) <= set(
+        chunks.chunk_id
+    ):
+        raise ValueError("Ranking refers to a different corpus or query roster.")
+    query_lookup = queries.set_index("query_id")
+    source_lookup = chunks.set_index("chunk_id")
+    seen = set()
+    for (name, qid), part in ranking.groupby(["method", "query_id"], dropna=False):
+        query = query_lookup.loc[qid]
+        ranks = part["rank"].to_numpy(float)
+        if not np.array_equal(np.sort(ranks), np.arange(1, len(part) + 1)):
+            raise ValueError("Ranks must be consecutive and unique per query and method.")
+        if not part.split.eq(query["split"]).all():
+            raise ValueError("Ranking split differs from the query manifest.")
+        allowed = source_lookup.loc[part.chunk_id]
+        if not eligible(allowed, query.to_dict()).all():
+            raise ValueError("Ranked evidence violates the query time or patient boundary.")
+        if name == method:
+            seen.add(qid)
+    if method is not None:
+        for query in queries.to_dict("records"):
+            if query["query_id"] not in seen and eligible(chunks, query).any():
+                raise ValueError(f"Missing {method} results for query {query['query_id']}.")
+
+
+# ============================ 10. Ranking Metrics ============================
 def ranking_metrics(ranking, queries, qrels, k=5, methods=None):
     """Per-query metrics; no-answer queries have undefined recall/MRR/nDCG."""
     if k < 1 or ranking.duplicated(["method", "query_id", "chunk_id"]).any():
@@ -222,28 +289,49 @@ def ranking_metrics(ranking, queries, qrels, k=5, methods=None):
     for method in methods:
         part = ranking[ranking.method == method]
         for q in queries.to_dict("records"):
-            rel = qrels[qrels.query_id == q["query_id"]].set_index("chunk_id").relevance.to_dict()
+            rel = (
+                qrels[qrels.query_id == q["query_id"]]
+                .set_index("chunk_id")
+                .relevance.to_dict()
+            )
             found = part[part.query_id == q["query_id"]].sort_values("rank").head(k)
             flags = [rel.get(cid, 0) for cid in found.chunk_id]
             hits = sum(v > 0 for v in flags)
             dcg = sum((2**v - 1) / math.log2(i + 2) for i, v in enumerate(flags))
-            ideal = sum((2**v - 1) / math.log2(i + 2)
-                        for i, v in enumerate(sorted(rel.values(), reverse=True)[:k]))
+            ideal = sum(
+                (2**v - 1) / math.log2(i + 2)
+                for i, v in enumerate(sorted(rel.values(), reverse=True)[:k])
+            )
             first = next((i + 1 for i, v in enumerate(flags) if v), None)
-            rows.append(dict(method=method, query_id=q["query_id"], group_id=q["group_id"],
-                             split=q["split"], query_type=q["query_type"], k=k,
-                             relevant=len(rel), retrieved=len(found),
-                             precision_at_k=hits / k,
-                             recall_at_k=hits / len(rel) if rel else np.nan,
-                             mrr=(1 / first if first else 0.0) if rel else np.nan,
-                             ndcg=dcg / ideal if ideal else np.nan,
-                             latency_ms=found.latency_ms.iloc[0] if len(found) else np.nan))
+            rows.append(
+                dict(
+                    method=method,
+                    query_id=q["query_id"],
+                    group_id=q["group_id"],
+                    split=q["split"],
+                    query_type=q["query_type"],
+                    k=k,
+                    relevant=len(rel),
+                    retrieved=len(found),
+                    precision_at_k=hits / k,
+                    recall_at_k=hits / len(rel) if rel else np.nan,
+                    mrr=(1 / first if first else 0.0) if rel else np.nan,
+                    ndcg=dcg / ideal if ideal else np.nan,
+                    latency_ms=found.latency_ms.iloc[0] if len(found) else np.nan,
+                )
+            )
     return pd.DataFrame(rows)
 
 
-# =========================== 10. summarise ranking ===========================
+# =========================== 11. Summarise Ranking ===========================
 def summarise_ranking(metrics):
     columns = ["precision_at_k", "recall_at_k", "mrr", "ndcg", "latency_ms"]
-    return metrics.groupby(["method", "split", "query_type", "k"], dropna=False).agg(
-        queries=("query_id", "size"), answerable=("relevant", lambda s: int((s > 0).sum())),
-        **{c: (c, "mean") for c in columns}).reset_index()
+    return (
+        metrics.groupby(["method", "split", "query_type", "k"], dropna=False)
+        .agg(
+            queries=("query_id", "size"),
+            answerable=("relevant", lambda s: int((s > 0).sum())),
+            **{c: (c, "mean") for c in columns},
+        )
+        .reset_index()
+    )

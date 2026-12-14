@@ -1,9 +1,8 @@
 # ==================== Presented by: Reza Saadatyar (2026) ====================
 """Typed evidence graphs, scoped traversal, RDF and contextual tools."""
+
 from __future__ import annotations
 
-import re
-from collections import defaultdict
 from urllib.parse import quote
 
 import networkx as nx
@@ -12,13 +11,35 @@ import pandas as pd
 
 from rag_corpus import eligible
 from rag_extraction import vocabulary
-from rag_retrieval import RANK_COLUMNS, reciprocal_rank_fusion, rank_indices, tokens
+from rag_retrieval import (
+    RANK_COLUMNS,
+    reciprocal_rank_fusion,
+    rank_indices,
+    tokens,
+    validate_rankings,
+)
 
-EDGE_COLUMNS = ("edge_id", "subject", "predicate", "object", "assertion",
-                "temporal", "experiencer", "chunk_id", "source_url", "revision",
-                "start", "end", "evidence", "available_at", "patient_id",
-                "encounter_id", "status")
+EDGE_COLUMNS = (
+    "edge_id",
+    "subject",
+    "predicate",
+    "object",
+    "assertion",
+    "temporal",
+    "experiencer",
+    "chunk_id",
+    "source_url",
+    "revision",
+    "start",
+    "end",
+    "evidence",
+    "available_at",
+    "patient_id",
+    "encounter_id",
+    "status",
+)
 NODE_COLUMNS = ("node_id", "node_type", "label")
+GRAPH_RAG_METHODS = ("hybrid_rrf", "graph", "text_graph_rrf")
 PATH_COLUMNS = ("query_id", "anchor", "depth", "path", "edge_ids", "chunk_id")
 
 
@@ -30,14 +51,16 @@ def evidence_graph(chunks, entities, relations):
     text is retained exactly and edge offsets are document-relative.
     """
     lookup = chunks.set_index("chunk_id", drop=False)
-    if not set(entities.doc_id) <= set(lookup.index) or not set(relations.doc_id) <= set(lookup.index):
+    if not set(entities.doc_id) <= set(lookup.index) or not set(relations.doc_id) <= set(
+        lookup.index
+    ):
         raise ValueError("Extraction references an unknown chunk")
     nodes, edges = {}, []
     for ent in entities.to_dict("records"):
         src = lookup.loc[ent["doc_id"]]
         if not 0 <= int(ent["start"]) < int(ent["end"]) <= len(src.text):
             raise ValueError("Entity outside evidence")
-        if src.text[int(ent["start"]):int(ent["end"])] != ent["surface"]:
+        if src.text[int(ent["start"]) : int(ent["end"])] != ent["surface"]:
             raise ValueError("Entity surface does not match source")
         cid = ent["concept_id"]
         if cid:
@@ -49,15 +72,27 @@ def evidence_graph(chunks, entities, relations):
         start, end = int(row["start"]), int(row["end"])
         if not 0 <= start < end <= len(src.text) or src.text[start:end] != row["evidence"]:
             raise ValueError("Relation evidence span invalid")
-        edges.append(dict(edge_id=f"X{i:04d}", subject=row["subject"],
-                          predicate=row["predicate"], object=row["object"],
-                          assertion=row["assertion"], temporal=row["temporal"],
-                          experiencer=row["experiencer"], chunk_id=src.chunk_id,
-                          source_url=src.source_url, revision=src.revision,
-                          start=int(src.start) + start, end=int(src.start) + end,
-                          evidence=row["evidence"], available_at=src.available_at,
-                          patient_id=src.patient_id, encounter_id=src.encounter_id,
-                          status="extracted_assertion"))
+        edges.append(
+            dict(
+                edge_id=f"X{i:04d}",
+                subject=row["subject"],
+                predicate=row["predicate"],
+                object=row["object"],
+                assertion=row["assertion"],
+                temporal=row["temporal"],
+                experiencer=row["experiencer"],
+                chunk_id=src.chunk_id,
+                source_url=src.source_url,
+                revision=src.revision,
+                start=int(src.start) + start,
+                end=int(src.start) + end,
+                evidence=row["evidence"],
+                available_at=src.available_at,
+                patient_id=src.patient_id,
+                encounter_id=src.encounter_id,
+                status="extracted_assertion",
+            )
+        )
     nodes = pd.DataFrame(nodes.values(), columns=NODE_COLUMNS)
     edges = pd.DataFrame(edges, columns=EDGE_COLUMNS)
     validate_graph(nodes, edges, chunks)
@@ -84,7 +119,10 @@ def validate_graph(nodes, edges, chunks):
                 raise ValueError(f"Source mismatch: {key}")
         start = int(row["start"]) - int(source.start)
         end = int(row["end"]) - int(source.start)
-        if not 0 <= start < end <= len(source.text) or source.text[start:end] != row["evidence"]:
+        if (
+            not 0 <= start < end <= len(source.text)
+            or source.text[start:end] != row["evidence"]
+        ):
             raise ValueError("Graph evidence offset mismatch")
     return True
 
@@ -105,11 +143,17 @@ def graph_quality(edges):
     keys = ["subject", "predicate", "object", "patient_id", "encounter_id"]
     if edges.empty:
         return pd.DataFrame(columns=keys + ["assertions", "edges", "conflict"])
-    result = edges.groupby(keys, dropna=False).agg(
-        assertions=("assertion", lambda s: "|".join(sorted(set(s)))),
-        edges=("edge_id", "size")).reset_index()
+    result = (
+        edges.groupby(keys, dropna=False)
+        .agg(
+            assertions=("assertion", lambda s: "|".join(sorted(set(s)))),
+            edges=("edge_id", "size"),
+        )
+        .reset_index()
+    )
     result["conflict"] = result.assertions.map(
-        lambda s: {"affirmed", "negated"} <= set(s.split("|")))
+        lambda s: {"affirmed", "negated"} <= set(s.split("|"))
+    )
     return result
 
 
@@ -121,8 +165,10 @@ def rdf_assertions(nodes, edges):
     ns = Namespace("https://example.org/mmai09/synthetic/")
     graph = Graph()
     graph.bind("mm", ns)
+
     def uri(identifier):
         return URIRef(str(ns) + quote(str(identifier), safe=""))
+
     for kind in nodes.node_type.unique():
         graph.add((ns[str(kind)], RDF.type, OWL.Class))
     for row in nodes.to_dict("records"):
@@ -134,17 +180,34 @@ def rdf_assertions(nodes, edges):
         graph.add((assertion, RDF.subject, uri(row["subject"])))
         graph.add((assertion, RDF.predicate, ns[row["predicate"]]))
         graph.add((assertion, RDF.object, uri(row["object"])))
-        for field in ("assertion", "temporal", "experiencer", "chunk_id", "source_url",
-                      "revision", "available_at", "patient_id", "encounter_id",
-                      "status", "start", "end", "evidence"):
-            graph.add((assertion, ns[field], Literal(row[field])))
+        for field in (
+            "assertion",
+            "temporal",
+            "experiencer",
+            "chunk_id",
+            "source_url",
+            "revision",
+            "available_at",
+            "patient_id",
+            "encounter_id",
+            "status",
+            "start",
+            "end",
+            "evidence",
+        ):
+            value = (
+                pd.to_datetime(row[field], utc=True).to_pydatetime()
+                if field == "available_at"
+                else row[field]
+            )
+            graph.add((assertion, ns[field], Literal(value)))
     return graph
 
 
 # =============================== 06. rdf query ===============================
-def rdf_query(graph, concept):
-    """Public evidence-only, parameter-bound SPARQL query."""
-    from rdflib import URIRef
+def rdf_query(graph, concept, index_time=None):
+    """Query public assertions and optionally bind an as-of timestamp."""
+    from rdflib import Literal, URIRef
 
     query = """
     PREFIX mm: <https://example.org/mmai09/synthetic/>
@@ -152,12 +215,23 @@ def rdf_query(graph, concept):
     SELECT ?statement ?object ?polarity ?source WHERE {
       ?statement rdf:subject ?concept ; rdf:object ?object ;
                  mm:assertion ?polarity ; mm:chunk_id ?source ;
-                 mm:patient_id "" ; mm:encounter_id "" .
+                 mm:patient_id "" ; mm:encounter_id "" ;
+                 mm:available_at ?available .
+      FILTER (!BOUND(?cutoff) || ?available <= ?cutoff)
     } ORDER BY ?statement
     """
-    bound = URIRef("https://example.org/mmai09/synthetic/" + quote(concept, safe=""))
-    return pd.DataFrame([tuple(map(str, r)) for r in graph.query(query, initBindings={"concept": bound})],
-                        columns=["statement", "object", "polarity", "source"])
+    bindings = {
+        "concept": URIRef("https://example.org/mmai09/synthetic/" + quote(concept, safe=""))
+    }
+    if index_time is not None:
+        cutoff = pd.to_datetime(index_time, utc=True)
+        if pd.isna(cutoff):
+            raise ValueError("A valid as-of timestamp is required.")
+        bindings["cutoff"] = Literal(cutoff.to_pydatetime())
+    return pd.DataFrame(
+        [tuple(map(str, r)) for r in graph.query(query, initBindings=bindings)],
+        columns=["statement", "object", "polarity", "source"],
+    )
 
 
 # Parameterised read-only equivalent for an authorised Neo4j property graph.
@@ -189,6 +263,7 @@ def graph_retrieval(chunks, queries, nodes, edges, text_rankings, top_k=5):
     import time
 
     validate_graph(nodes, edges, chunks)
+    validate_rankings(text_rankings, chunks, queries, method="hybrid_rrf")
     ids = chunks.chunk_id.tolist()
     position = {cid: i for i, cid in enumerate(ids)}
     vocab = vocabulary()
@@ -196,9 +271,11 @@ def graph_retrieval(chunks, queries, nodes, edges, text_rankings, top_k=5):
     for q in queries.to_dict("records"):
         start_time = time.perf_counter()
         allowed = scoped_edges(edges, chunks, q)
-        allowed = allowed[(allowed.assertion == "affirmed") &
-                          (allowed.temporal == "current") &
-                          (allowed.experiencer != "relative")]
+        allowed = allowed[
+            (allowed.assertion == "affirmed")
+            & (allowed.temporal == "current")
+            & (allowed.experiencer != "relative")
+        ]
         graph = property_graph(nodes, allowed)
         anchors = sorted({vocab[t][1] for t in tokens(q["question"]) if t in vocab})
         scores = np.zeros(len(ids))
@@ -218,16 +295,26 @@ def graph_retrieval(chunks, queries, nodes, edges, text_rankings, top_k=5):
                     depth = len(current)
                     cid = edge["chunk_id"]
                     scores[position[cid]] = max(scores[position[cid]], 1 / depth)
-                    paths.append(dict(query_id=q["query_id"], anchor=anchor, depth=depth,
-                                      path=" | ".join(route), edge_ids=" | ".join(current),
-                                      chunk_id=cid))
+                    paths.append(
+                        dict(
+                            query_id=q["query_id"],
+                            anchor=anchor,
+                            depth=depth,
+                            path=" | ".join(route),
+                            edge_ids=" | ".join(current),
+                            chunk_id=cid,
+                        )
+                    )
                     queue.append((target, route, current))
         mask = eligible(chunks, q).to_numpy()
         graph_rank = rank_indices(scores, mask & (scores > 0), ids, top_k)
         graph_ms = (time.perf_counter() - start_time) * 1000
-        text_part = text_rankings[(text_rankings.query_id == q["query_id"]) &
-                                  (text_rankings.method == "hybrid_rrf")].sort_values("rank")
-        text_rank = [position[cid] for cid in text_part.chunk_id if mask[position[cid]]][:top_k]
+        text_part = text_rankings[
+            (text_rankings.query_id == q["query_id"]) & (text_rankings.method == "hybrid_rrf")
+        ].sort_values("rank")
+        text_rank = [position[cid] for cid in text_part.chunk_id if mask[position[cid]]][
+            :top_k
+        ]
         start_time = time.perf_counter()
         fusion = reciprocal_rank_fusion([text_rank, graph_rank], len(ids))
         hybrid_rank = rank_indices(fusion, mask & (fusion > 0), ids, top_k)
@@ -237,9 +324,17 @@ def graph_retrieval(chunks, queries, nodes, edges, text_rankings, top_k=5):
             ("text_graph_rrf", hybrid_rank, fusion, graph_ms + fusion_ms),
         ]:
             for rank, idx in enumerate(ranking, 1):
-                rows.append(dict(query_id=q["query_id"], chunk_id=ids[idx], rank=rank,
-                                 score=float(values[idx]), method=name, split=q["split"],
-                                 latency_ms=duration))
+                rows.append(
+                    dict(
+                        query_id=q["query_id"],
+                        chunk_id=ids[idx],
+                        rank=rank,
+                        score=float(values[idx]),
+                        method=name,
+                        split=q["split"],
+                        latency_ms=duration,
+                    )
+                )
     return pd.DataFrame(rows, columns=RANK_COLUMNS), pd.DataFrame(paths, columns=PATH_COLUMNS)
 
 
@@ -252,9 +347,11 @@ def synthetic_patient_events():
         ("P01", "V02", "2025-03-01", "toy:condition:eczema", "negated"),
         ("P02", "V03", "2025-01-01", "toy:condition:anaemia", "affirmed"),
     ]
-    frame = pd.DataFrame(rows, columns=["patient_id", "encounter_id", "available_at",
-                                       "concept_id", "assertion"])
-    frame["event_id"] = [f"PE{i+1:03d}" for i in range(len(frame))]
+    frame = pd.DataFrame(
+        rows,
+        columns=["patient_id", "encounter_id", "available_at", "concept_id", "assertion"],
+    )
+    frame["event_id"] = [f"PE{i + 1:03d}" for i in range(len(frame))]
     frame["source_url"] = "synthetic:mmai09:patient-events"
     frame["revision"] = "fictional-v1"
     frame["source_kind"] = "synthetic"
@@ -289,7 +386,10 @@ def patient_query(graph, patient_id, encounter_id, index_time):
     rows = []
     for node in graph.successors(encounter):
         event = graph.nodes[node]
-        if event.get("node_type") == "Event" and pd.to_datetime(event["available_at"], utc=True) <= cutoff:
+        if (
+            event.get("node_type") == "Event"
+            and pd.to_datetime(event["available_at"], utc=True) <= cutoff
+        ):
             rows.append(dict(event))
     return rows
 
@@ -297,31 +397,78 @@ def patient_query(graph, patient_id, encounter_id, index_time):
 # ========================= 12. context tool examples =========================
 def context_tool_examples():
     """Separate toy surgical phase and molecular evidence tool contracts."""
-    surgical = pd.DataFrame([
-        ("SIM-CASE", "preparation", "2025-01-01T10:00:00Z", "SP1", "Synthetic preparation observation"),
-        ("SIM-CASE", "dissection", "2025-01-01T10:10:00Z", "SP2", "Synthetic dissection observation"),
-        ("SIM-CASE", "dissection", "2025-01-01T10:30:00Z", "SP3", "Synthetic future observation"),
-        ("OTHER-CASE", "dissection", "2025-01-01T10:05:00Z", "SP4", "Other fictional case"),
-    ], columns=["case_id", "phase", "available_at", "evidence_id", "text"])
-    molecular = pd.DataFrame([
-        ("SIM-SPECIMEN", "GENE-X", "RNA", 1.2, "arbitrary_unit", "measured", "MO1"),
-        ("SIM-SPECIMEN", "GENE-X", "protein", 0.8, "arbitrary_unit", "estimated", "MO2"),
-        ("OTHER-SPECIMEN", "GENE-X", "RNA", 3.1, "arbitrary_unit", "measured", "MO3"),
-    ], columns=["specimen_id", "target", "modality", "value", "unit", "observation_status", "evidence_id"])
+    surgical = pd.DataFrame(
+        [
+            (
+                "SIM-CASE",
+                "preparation",
+                "2025-01-01T10:00:00Z",
+                "SP1",
+                "Synthetic preparation observation",
+            ),
+            (
+                "SIM-CASE",
+                "dissection",
+                "2025-01-01T10:10:00Z",
+                "SP2",
+                "Synthetic dissection observation",
+            ),
+            (
+                "SIM-CASE",
+                "dissection",
+                "2025-01-01T10:30:00Z",
+                "SP3",
+                "Synthetic future observation",
+            ),
+            (
+                "OTHER-CASE",
+                "dissection",
+                "2025-01-01T10:05:00Z",
+                "SP4",
+                "Other fictional case",
+            ),
+        ],
+        columns=["case_id", "phase", "available_at", "evidence_id", "text"],
+    )
+    molecular = pd.DataFrame(
+        [
+            ("SIM-SPECIMEN", "GENE-X", "RNA", 1.2, "arbitrary_unit", "measured", "MO1"),
+            ("SIM-SPECIMEN", "GENE-X", "protein", 0.8, "arbitrary_unit", "estimated", "MO2"),
+            ("OTHER-SPECIMEN", "GENE-X", "RNA", 3.1, "arbitrary_unit", "measured", "MO3"),
+        ],
+        columns=[
+            "specimen_id",
+            "target",
+            "modality",
+            "value",
+            "unit",
+            "observation_status",
+            "evidence_id",
+        ],
+    )
     return surgical, molecular
 
 
 # ============================ 13. surgical lookup ============================
 def surgical_lookup(table, case_id, phase, index_time):
-    mask = (table.case_id == case_id) & (table.phase == phase) & (
-        pd.to_datetime(table.available_at, utc=True) <= pd.to_datetime(index_time, utc=True))
+    mask = (
+        (table.case_id == case_id)
+        & (table.phase == phase)
+        & (
+            pd.to_datetime(table.available_at, utc=True)
+            <= pd.to_datetime(index_time, utc=True)
+        )
+    )
     return table.loc[mask].copy()
 
 
 # =========================== 14. molecular lookup ============================
 def molecular_lookup(table, specimen_id, target, modality, include_estimated=False):
-    mask = ((table.specimen_id == specimen_id) & (table.target == target) &
-            (table.modality == modality))
+    mask = (
+        (table.specimen_id == specimen_id)
+        & (table.target == target)
+        & (table.modality == modality)
+    )
     if not include_estimated:
         mask &= table.observation_status == "measured"
     return table.loc[mask].copy()

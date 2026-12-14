@@ -33,15 +33,15 @@ Stage 01 creates lossless character-offset chunks of at most 100 whitespace word
 
 The extraction route preserves text offsets and BIO labels. Learned token features are fitted on training annotations; the controlled dictionary is an illustrative baseline, not a clinical terminology system. The optional real annotation route validates document format and offsets and reports exclusions rather than silently reinterpreting incompatible nested or multi-label annotations.
 
-Graphs retain typed concept IDs, relation direction, evidence spans, source revision, timestamps and qualifiers. Observed extraction assertions and inferred links are distinct. Graph construction does not consume gold evaluation relations. Patient-event filtering checks patient, encounter and time; no cross-source patient matches are manufactured.
+Graphs retain typed concept IDs, relation direction, evidence spans, source revision, timestamps and qualifiers. Observed extraction assertions and inferred links are distinct. Graph construction does not consume gold evaluation relations. The public SPARQL example uses the earliest query cutoff and timezone-aware RDF timestamps. The exported schema records that cutoff. Patient-event filtering checks patient, encounter and time; no cross-source patient matches are manufactured.
 
 ## 4. Experimental Design and Evaluation
 
-- Retrieval: compare TF-IDF, BM25, LSA dense, approximate LSA and reciprocal-rank fusion at K=5 on matched queries; optional MedCPT changes the dense branch. Precision divides hits by K; recall divides by positive judgements. MRR uses first relevant rank and nDCG uses graded relevance. No-answer recall/MRR/nDCG are undefined, not zero. Approximate exact-neighbour recall is separate from relevance.
+- Retrieval: compare TF-IDF, BM25, LSA dense, approximate LSA and reciprocal-rank fusion at K=5 on matched queries; optional MedCPT changes the dense branch. Precision divides hits by K; recall divides by positive judgements. MRR uses first relevant rank and nDCG uses graded relevance. No-answer recall/MRR/nDCG are undefined, not zero. Approximate exact-neighbour recall is separate from relevance. Approximate LSA scores only short-listed candidates. Reported query latency measures scoring and ranking within a method. Fusion latency measures the fusion stage over existing rankings.
 - Generation: compare no retrieval, retrieved, reranked, decomposed, evidence-removed, heuristic distractor and future-attempt contexts. Keep the same backend within comparisons. Distinguish attempted, invalid, abstained and retrieval-only cases. The fictional extractive baseline cannot represent LLM parametric memory.
 - Extraction: exact span and concept/relation precision, recall and F1; evaluate qualified assertions separately. Optional real relation classification is conditional on supplied concepts and is not end-to-end entity-plus-relation extraction.
 - Link prediction: independent transductive typed task with training edges used for fitting and graph message passing, validation-selected epoch and filtered test tail ranking. MRR/Hits@K assess ranking within typed candidates; ties use average rank. Unseen-entity and biomedical graph generalisation are not established.
-- Evidence: exact reference coverage, citation validity, literal source support, provenance, controlled contradiction, answer coverage, selective error and exploratory calibration. Exact quote support is not semantic entailment. Paired group bootstrap resamples topic groups, not individual claims. Calibration requires at least ten answered validation examples and three examples per class, a conservative teaching rule; otherwise report insufficient support. The small default split may not permit calibration.
+- Evidence: exact reference coverage, citation validity, literal source support, provenance, controlled contradiction, answer coverage, selective error and exploratory calibration. Quote support checks complete words in the eligible cited passage, allowing whitespace and case differences while recording the start and end offsets in the source document. Semantic entailment requires a separate reference. Paired group bootstrap resamples topic groups, not individual claims. Calibration requires at least ten answered validation examples and three examples per class, a conservative teaching rule; otherwise report insufficient support. The small default split may not permit calibration.
 
 ## 5. Methods, Models and Configurations
 
@@ -81,7 +81,7 @@ The graph representation includes a directed property graph, qualified RDF reifi
 
 ## 6. Results and Comparative Analysis
 
-Pending actual execution of the notebooks. No performance values, plots of measured results or claims of model superiority are supplied. The SVGs are explanatory scientific diagrams, not empirical figures.
+Notebook structure, source syntax, saved file names and figure links passed static review. Notebook execution and the focused tests remain pending. No performance values, plots of measured results or claims of model superiority are supplied. The SVGs are explanatory scientific diagrams, not empirical figures.
 
 ## 7. Robustness, Uncertainty and Additional Analyses
 
@@ -93,7 +93,7 @@ Controls include future evidence, incorrect citation, context removal, qualifier
 | --- | --- | --- |
 | 01 | 01_chunks.csv, 01_queries.csv, 01_qrels.csv; lexical ranks and source config | 02–07 as required |
 | 02 | 02_rankings.csv, 02_metrics.csv, 02_summary.csv, 02_ann_neighbour_recall.csv, 02_config.json | 03, 06, 07 |
-| 03 | 03_answers.csv, 03_contexts.csv, 03_answer_summary.csv, 03_config.json | 07 |
+| 03 | 03_answers.csv, 03_contexts.csv, 03_answer_summary.csv, 03_config.json (expected branch and intervention roster) | 07 |
 | 04 | Annotation documents, entity/relation references and predictions; 04_corpus_entities.csv, 04_corpus_relations.csv, extraction metrics/config | 05 |
 | 05 | 05_nodes.csv, 05_edges.csv, graph QC, RDF, queries, fictional patient-event outputs and schema | 06 |
 | 06 | 06_rankings.csv, 06_paths.csv, 06_answers.csv, 06_contexts.csv; retrieval metrics, separate link triples/predictions/history/config and tool examples | 07 |

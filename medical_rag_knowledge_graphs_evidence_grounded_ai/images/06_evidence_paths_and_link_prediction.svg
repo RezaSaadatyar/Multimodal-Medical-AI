@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="393" viewBox="0 0 1220 393" role="img" aria-labelledby="title description">
+<title id="title">Keep GraphRAG evidence separate from link predictions</title>
+<desc id="description">The top row traverses eligible extracted assertions and returns citable source passages. The lower row fits typed link predictors on a separate synthetic graph and evaluates held-out triples.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="379" rx="18"/>
+<text x="28" y="45" class="title">Keep GraphRAG evidence separate from link predictions</text>
+<text x="28" y="72" class="sub">MMAI09.06 | Two independent tasks with different inputs and reference units</text>
+<path class="arrow" d="M325 143 H365"/>
+<path class="arrow" d="M751 143 H791"/>
+<path class="arrow" d="M325 278 H365"/>
+<path class="arrow" d="M751 278 H791"/>
+<rect x="28" y="94" width="297" height="105" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="119" class="label">Source-linked assertions</text>
+<text x="43" y="143" class="body">Source spans and qualifiers</text>
+<text x="43" y="163" class="body">Query time filters eligible edges</text>
+<rect x="365" y="94" width="386" height="105" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="380" y="119" class="label">Traverse paths and fuse rankings</text>
+<text x="380" y="143" class="body">Follow at most two affirmed hops</text>
+<text x="380" y="163" class="body">Combine graph and text candidates by RRF</text>
+<rect x="791" y="94" width="401" height="105" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="806" y="119" class="label">Evaluate evidence retrieval</text>
+<text x="806" y="143" class="body">Reference unit is a judged passage</text>
+<text x="806" y="163" class="body">Give the answer backend only citable spans</text>
+<rect x="28" y="228" width="297" height="105" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="43" y="253" class="label">Separate synthetic triples</text>
+<text x="43" y="277" class="body">Typed entities and held-out edges</text>
+<text x="43" y="297" class="body">Keep the same tail candidates</text>
+<rect x="365" y="228" width="386" height="105" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="380" y="253" class="label">Fit three link predictors</text>
+<text x="380" y="277" class="body">TransE, RotatE and GCN–DistMult</text>
+<text x="380" y="297" class="body">Validation MRR selects each checkpoint</text>
+<rect x="791" y="228" width="401" height="105" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="806" y="253" class="label">Evaluate filtered tail ranking</text>
+<text x="806" y="277" class="body">Reference unit is a known held-out triple</text>
+<text x="806" y="297" class="body">Report MRR and Hits separately</text>
+<path d="M28 345 H1192" stroke="#c5dbec"/>
+<text x="28" y="369" class="note">Only source-linked passages enter the answer context. Held-out triple ranking uses a separate synthetic benchmark.</text>
+</svg>
