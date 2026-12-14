@@ -2,7 +2,7 @@
 
 MMAI03 | Presented by Reza Saadatyar (2026).
 
-This study introduces governed cross-modal correspondence, common embedding spaces, retrieval and supervised fusion, followed by availability-aware robustness assessment. It is a runnable educational implementation using simulated paired representations. Full notebook execution, real-data compatibility and scientific validation remain pending. No clinical result is claimed.
+This study introduces governed cross-modal correspondence, common embedding spaces, retrieval and supervised fusion, followed by availability-aware robustness assessment. The revised notebooks use simulated paired representations. Execution, real-data compatibility and scientific validation are pending.
 
 ![Six-stage conceptual cross-modal learning and fusion programme](images/study_overview.svg)
 
@@ -22,16 +22,16 @@ Candidate medical sources are MIMIC-CXR 2.1.0, MIMIC-IV-ECG 1.0 linked to an eli
 | --- | --- | --- |
 | 01 | [Cross-modal Learning Foundations and Paired Data Representation](code/notebooks/01_cross_modal_foundations_paired_data.ipynb) | Independent synthetic data |
 | 02 | [Contrastive Learning, Joint Embeddings and Cross-modal Alignment](code/notebooks/02_contrastive_learning_joint_embeddings.ipynb) | 01 |
-| 03 | [Multimodal Retrieval and Cross-modal Matching](code/notebooks/03_multimodal_retrieval_matching.ipynb) | 01 split and 02 embeddings |
+| 03 | [Multimodal Retrieval and Cross-modal Matching](code/notebooks/03_multimodal_retrieval_matching.ipynb) | 01 pair manifest and split, plus 02 embeddings |
 | 04 | [Early, Intermediate and Late Fusion Architectures](code/notebooks/04_early_intermediate_late_fusion.ipynb) | 01 |
 | 05 | [Attention, Gated Fusion, Graph Networks and Multiple Kernel Learning](code/notebooks/05_attention_gated_graph_kernel_fusion.ipynb) | 01 and 04 predictions |
 | 06 | [Missing-modalities, Adaptive Fusion and Comparative Evaluation](code/notebooks/06_missing_modalities_adaptive_fusion.ipynb) | 01, 04 and 05 states/predictions |
 
-Stages 02–03 examine alignment and retrieval; stages 04–06 examine supervised fusion and robustness. Stage 04 does not require stages 02 or 03. All deep-learning components use PyTorch. Classical projections, retrieval and kernels use NumPy, SciPy and scikit-learn.
+Stages 02–03 examine alignment and retrieval. Stages 04–06 examine supervised fusion and robustness. Independent model cells share their stage’s input and split definitions. Editable supplementary diagrams sit beside the methods they explain. Stage 04 does not require stages 02 or 03. All deep-learning components use PyTorch. Classical projections, retrieval and kernels use NumPy, SciPy and scikit-learn.
 
 ## 3. Main Results
 
-No complete notebook run, final experiment or medical-data evaluation has been performed. Local component tests verify selected mathematics and interfaces only. The numerical results, plots and interpretation must be obtained from the actual Colab runs; no placeholder performance values are supplied.
+No complete notebook run, final experiment or medical-data evaluation has been performed. Earlier local component checks covered selected mathematics and interfaces. The revised source has been checked statically. The numerical results, plots and interpretation must be obtained from the actual Colab runs; no placeholder performance values are supplied.
 
 ## 4. Running and Reviewing the Study
 

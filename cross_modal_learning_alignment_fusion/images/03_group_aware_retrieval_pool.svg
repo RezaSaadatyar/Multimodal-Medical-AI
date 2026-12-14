@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="545" viewBox="0 0 1460 545" role="img" aria-labelledby="title description">
+  <title id="title">Group-aware retrieval keeps eligible positives</title>
+  <desc id="description">A query is compared with a relevant candidate, a same-group nonrelevant candidate and a candidate from a different group. Relevant items stay eligible, while same-group nonrelevant items are excluded before cosine ranking.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="543" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Group-aware retrieval keeps eligible positives</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI03.03 | Relevance, candidate filtering and ranking apply within one held-out partition</text>
+  <rect x="36" y="204" width="331" height="106" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="234" class="heading" text-anchor="start">Query</text>
+  <text x="56" y="262" class="body" text-anchor="start">Pair and group are known</text>
+  <text x="56" y="285" class="body" text-anchor="start">Compare within one partition</text>
+  <rect x="469" y="112" width="424" height="91" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="489" y="142" class="heading" text-anchor="start">Relevant candidate</text>
+  <text x="489" y="170" class="body" text-anchor="start">Same relevance ID</text>
+  <rect x="469" y="213" width="424" height="91" rx="13" fill="#FCEEE9" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="489" y="243" class="heading" text-anchor="start">Same-group nonrelevant</text>
+  <text x="489" y="271" class="body" text-anchor="start">Different relevance ID</text>
+  <rect x="469" y="314" width="424" height="91" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="489" y="344" class="heading" text-anchor="start">Candidate from another group</text>
+  <text x="489" y="372" class="body" text-anchor="start">Different relevance ID</text>
+  <rect x="1001" y="112" width="423" height="91" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1021" y="142" class="heading" text-anchor="start">Keep as a positive</text>
+  <text x="1021" y="170" class="body" text-anchor="start">Count towards Recall@K</text>
+  <rect x="1001" y="213" width="423" height="91" rx="13" fill="#FCEEE9" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1021" y="243" class="heading" text-anchor="start">Exclude before ranking</text>
+  <text x="1021" y="271" class="body" text-anchor="start">Omit from the eligible pool</text>
+  <rect x="1001" y="314" width="423" height="91" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1021" y="344" class="heading" text-anchor="start">Keep as a negative</text>
+  <text x="1021" y="372" class="body" text-anchor="start">Compare by the same score</text>
+  <path d="M379 258 H417 V157 H457" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M417 258 H457" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M417 258 V359 H457" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M905 157 H989" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M905 258 H989" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M905 359 H989" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="36" y="454" class="body" text-anchor="start">Rank eligible candidates for each query. Recall@K measures the fraction of its eligible positives found.</text>
+  <path d="M36 491 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="520" class="note" text-anchor="start">Queries without eligible positives remain in the error analysis. Recall@K is undefined for those queries.</text>
+</svg>

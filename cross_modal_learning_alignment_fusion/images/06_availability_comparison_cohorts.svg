@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="524" viewBox="0 0 1460 524" role="img" aria-labelledby="title description">
+  <title id="title">Available-input coverage and controlled complete-case comparisons</title>
+  <desc id="description">All held-out rows are scored with their original availability. The complete-case subset forms a separate common reference for matched comparisons, mask and pairing perturbations and budget interventions.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="522" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Available-input coverage and controlled complete-case comparisons</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI03.06 | Apply the same fitted models to two distinct synthetic evaluation populations</text>
+  <rect x="36" y="177" width="339" height="143" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="207" class="heading" text-anchor="start">Held-out partition</text>
+  <text x="56" y="235" class="body" text-anchor="start">Fixed target and groups</text>
+  <text x="56" y="258" class="body" text-anchor="start">Original two-column input mask</text>
+  <text x="56" y="281" class="body" text-anchor="start">Separate Validation and Test</text>
+  <rect x="468" y="111" width="426" height="120" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="488" y="141" class="heading" text-anchor="start">Available-input population</text>
+  <text x="488" y="169" class="body" text-anchor="start">Retain all original mask patterns</text>
+  <text x="488" y="192" class="body" text-anchor="start">Record predicted and abstained rows</text>
+  <rect x="468" y="273" width="426" height="143" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="488" y="303" class="heading" text-anchor="start">Common complete-case subset</text>
+  <text x="488" y="331" class="body" text-anchor="start">Both modalities originally present</text>
+  <text x="488" y="354" class="body" text-anchor="start">Hold pair identities and targets fixed</text>
+  <text x="488" y="377" class="body" text-anchor="start">Introduce prespecified controls</text>
+  <rect x="993" y="111" width="431" height="120" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1013" y="141" class="heading" text-anchor="start">Original availability comparison</text>
+  <text x="1013" y="169" class="body" text-anchor="start">Coverage on the full population</text>
+  <text x="1013" y="192" class="body" text-anchor="start">Performance on scored observations</text>
+  <rect x="993" y="273" width="431" height="143" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1013" y="303" class="heading" text-anchor="start">Matched and intervened inputs</text>
+  <text x="1013" y="331" class="body" text-anchor="start">Matched, missing, wrong or corrupted</text>
+  <text x="1013" y="354" class="body" text-anchor="start">Fixed X-first budget scenarios</text>
+  <text x="1013" y="377" class="body" text-anchor="start">Compare coverage and paired Brier</text>
+  <path d="M388 249 H425 V171 H456" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M425 249 V344 H456" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M906 171 H981" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M906 344 H981" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M36 470 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="499" class="note" text-anchor="start">The cost units and interventions are synthetic. Comparisons on the complete-case subset match the original target keys.</text>
+</svg>

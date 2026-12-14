@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="509" viewBox="0 0 1460 509" role="img" aria-labelledby="title description">
+  <title id="title">Join independently ordered modality records by key</title>
+  <desc id="description">Independently ordered X and Y tables are aligned by a governed pair manifest that contains each native record ID. Availability and the shared group govern later fitting and evaluation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245E9D"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; }
+      .title { font-size: 29px; font-weight: 700; fill: #173453; }
+      .subtitle { font-size: 17px; fill: #506C7E; }
+      .heading { font-size: 20px; font-weight: 700; fill: #173453; }
+      .body { font-size: 17px; fill: #173453; }
+      .note { font-size: 15px; fill: #506C7E; }
+      .mono { font: 17px DejaVu Sans Mono, monospace; fill: #173453; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1458" height="507" rx="20" fill="#F4F9FD" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="36" y="46" class="title" text-anchor="start">Join independently ordered modality records by key</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">MMAI03.01 | Pairing requires known correspondence and prediction-time eligibility</text>
+  <rect x="36" y="126" width="321" height="137" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="56" y="156" class="heading" text-anchor="start">X feature table</text>
+  <text x="56" y="184" class="body" text-anchor="start">Native row order: b, a</text>
+  <text x="56" y="207" class="body" text-anchor="start">X values: 2, 1</text>
+  <text x="56" y="230" class="body" text-anchor="start">Key each array row by its X ID</text>
+  <rect x="1103" y="126" width="321" height="137" rx="13" fill="#EAF3FA" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="1123" y="156" class="heading" text-anchor="start">Y feature table</text>
+  <text x="1123" y="184" class="body" text-anchor="start">Native row order: r1, r2</text>
+  <text x="1123" y="207" class="body" text-anchor="start">Y values: 10, 20</text>
+  <text x="1123" y="230" class="body" text-anchor="start">Key each array row by its Y ID</text>
+  <rect x="447" y="118" width="566" height="151" rx="13" fill="#E1F2EE" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="467" y="148" class="heading" text-anchor="start">Known pair manifest</text>
+  <text x="467" y="176" class="body" text-anchor="start">First pair: X key a with Y key r1</text>
+  <text x="467" y="199" class="body" text-anchor="start">Second pair: X key b with Y key r2</text>
+  <text x="467" y="222" class="body" text-anchor="start">Join the two arrays by their native IDs</text>
+  <path d="M370 195 H435" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M1090 195 H1025" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M730 280 V324" fill="none" stroke="#245E9D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="290" y="336" width="880" height="89" rx="13" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.5"/>
+  <text x="310" y="366" class="heading" text-anchor="start">Aligned rows in manifest order</text>
+  <text x="310" y="394" class="body" text-anchor="start">X values 1, 2 align to Y values 10, 20. Availability and group identity are checked separately.</text>
+  <path d="M36 455 H1424" fill="none" stroke="#B8CFDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="484" class="note" text-anchor="start">This worked example uses simulated labels. The group partition determines independent training and evaluation.</text>
+</svg>

@@ -97,6 +97,19 @@ def test_retrieval_ties_and_multiple_positive():
     _,m2,_=rank_pairs(x,x,f,method='exact_index')
     assert m2==m
 
+
+def test_retrieval_errors_without_recall_at_one():
+    keys = pd.DataFrame({
+        "pair_id": ["a", "b"], "group_id": ["g1", "g2"],
+        "relevance_id": ["r1", "r2"], "split": "test",
+    })
+    queries = np.eye(2)
+    _, metrics, errors = rank_pairs(queries, queries[::-1], keys, ks=(5,))
+    assert metrics["recall@5"] == 1
+    assert "hit@1" not in metrics
+    assert set(errors.query_id) == {"a", "b"}
+
+
 @pytest.mark.parametrize('kind',['x_only','y_only','early','intermediate','bilinear','tensor','gated','attention','adaptive','gcn','gat'])
 def test_forward_backward(kind):
     model=GraphFusion(3,4,kind) if kind in ('gcn','gat') else FusionModel(3,4,kind)
@@ -192,3 +205,21 @@ def test_mkl_checkpoint_inference(data,tmp_path):
     p=predict_suite(state,config,f.iloc[i],x[i],y[i],m,'baseline')
     q=predict_suite(restored,config2,f.iloc[i],x[i],y[i],m,'baseline')
     np.testing.assert_allclose(p.probability,q.probability,equal_nan=True)
+
+
+def test_adaptive_checkpoint_checks_availability_cohort(data, tmp_path):
+    from fusion_evaluation import prepare_fusion_fit
+
+    frame, x, y = data
+    _, config = prepare_fusion_fit(frame, x, y, adaptive=True)
+    state = {"adaptive": FusionModel(x.shape[1], y.shape[1], "adaptive")}
+    config["models"]["adaptive"] = {}
+    save_suite(tmp_path, 6, state, config)
+    restored, _ = load_suite(tmp_path, 6, frame, x, y)
+    assert "adaptive" in restored
+
+    changed = frame.copy()
+    choice = changed.index[changed.split.eq("validation") & changed.x_present][0]
+    changed.loc[choice, ["x_present", "y_present"]] = False
+    with pytest.raises(ValueError, match="Model fit cohort differs"):
+        load_suite(tmp_path, 6, changed, x, y)

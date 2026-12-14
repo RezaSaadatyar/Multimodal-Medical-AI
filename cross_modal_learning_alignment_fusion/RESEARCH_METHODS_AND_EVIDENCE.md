@@ -2,7 +2,7 @@
 
 MMAI03 | Presented by Reza Saadatyar (2026).
 
-This document describes the implemented teaching protocol and its boundaries. The six notebooks are developed but not fully executed; no final experimental evidence is available. See the [study README](README.md) for notebook links and execution instructions.
+This document describes the implemented teaching protocol and its boundaries. The revised notebooks have been checked statically. Execution and final experimental evidence remain pending. See the [study README](README.md) for notebook links and execution instructions.
 
 ## 1. Research Objective and Scope
 
@@ -73,7 +73,7 @@ Wrong-pair controls, modality removal, noise, availability patterns, budget and 
 | 05 | `05_advanced_predictions.parquet`, `05_graph_kernel_metrics.csv`, `05_advanced_config.json`, `05_model_state.pt` |
 | 06 | `06_missingness_predictions.parquet`, `06_fusion_comparison.csv`, `06_missingness_ablation.csv`, `06_adaptive_config.json`, `06_model_state.pt`, `06_paired_differences.csv` |
 
-All output files are flat and producer-prefixed. See [README](README.md) for recovery order. State dictionaries and the synthetic kernel reference basis are saved in Git-ignored `.pt` files and can be transferred with the trusted stage ZIP. Load weights only from the compatible run. The loader verifies task/source/release, feature dimensions and complete-case fit and validation keys. Prediction tables carry explicit pair/group/split/target keys, model, condition, availability and calibrated probability. Stage 06 checks regenerated matched-case predictions against stored stage 04/05 values. Configurations preserve code revision, fitted scaling, selected epochs or weights, calibration and seed. Optional real-data exchanges remain in authorised local storage. No dataset, checkpoint or clinical result is distributed.
+All output files are flat and producer-prefixed. Stage 03 checks embedded identity, relevance and availability against the current Stage 01 pair manifest and independently checks its split table. See [README](README.md) for recovery order. State dictionaries and the synthetic kernel reference basis are saved in Git-ignored `.pt` files and can be transferred with the trusted stage ZIP. Load weights only from the compatible run. The checkpoint loader verifies task, source, release, feature dimensions, model names and fit/validation keys for the declared complete-case or adaptive cohort. Prediction tables carry explicit pair/group/split/target keys, model, condition, availability and calibrated probability. Stage 06 checks regenerated matched-case predictions against stored stage 04/05 values. Configurations preserve code revision, fitted scaling, selected epochs or weights, calibration and seed. Optional real-data exchanges remain in authorised local storage. No dataset, checkpoint or clinical result is distributed.
 
 ## 9. Discussion, Limitations and Future Work
 
