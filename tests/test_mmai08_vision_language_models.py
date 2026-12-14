@@ -14,10 +14,10 @@ from vlm_architectures import (TinyVLM,shifted_loss,qa_batch,qa_tensors,predict_
                                BOS,LEFT,RIGHT,YES,EOS)
 from spatial_grounding import (world,voxel,volume_ml,physical_error,overlap,Grounder,
                                volumes,coordinate_grid,measurement_exchange)
-from multimodal_generation import fidelity,mip07_exchange,parse_report_tokens,report_reference
+from multimodal_generation import fidelity,mip07_exchange,parse_report_tokens,parse_report_json,report_reference
 from multimodal_instruction import messages,pil_image
 from vlm_evaluation import (answer_status,qa_summary,claim_errors,exact_roster,
-                            temperature_fit,risk_coverage,paired_bootstrap)
+                            temperature_fit,risk_coverage,paired_bootstrap,selective_test)
 
 torch.set_num_threads(1)
 
@@ -155,3 +155,48 @@ def test_pinned_processor_boundary_if_available():
     proc=AutoProcessor.from_pretrained(MODEL_ID,revision=REVISION,cache_dir=cache,local_files_only=True,trust_remote_code=False)
     batch,n=encode(proc,np.zeros((1,32,32),np.float32),'Is the left region present?','no')
     assert batch['labels'][:,:n].eq(-100).all() and batch['labels'][:,n:].ne(-100).any()
+
+
+
+def test_query_control_uses_the_query_and_ignores_image():
+    model = Grounder("text").eval()
+    with torch.no_grad():
+        model.head.weight.zero_()
+        model.head.bias.zero_()
+        model.head.weight[:, 0, 0, 0, 0] = 1
+        model.query.weight.zero_()
+        model.query.weight[1, 0] = 1
+        x = torch.zeros((2, 1, 2, 2, 2))
+        coords = torch.zeros((2, 3, 2, 2, 2))
+        query = torch.tensor([0, 1])
+        prediction = model(x, query, coords)
+        assert torch.all(prediction[0] == 0) and torch.all(prediction[1] == 1)
+        torch.testing.assert_close(prediction, model(x + 2, query, coords))
+
+
+def test_measurement_requires_all_regions_in_the_same_frame():
+    data = pd.DataFrame([dict(volume_id="a", region_id=0, frame="native_mm",
+                              unit="mL", source="phantom", release="v1",
+                              status="synthetic", value=2.)])
+    with pytest.raises(ValueError, match="region roster"):
+        measurement_exchange(data, ["a"], regions=(0, 1), frame="native_mm")
+    with pytest.raises(ValueError, match="coordinate frame"):
+        measurement_exchange(data, ["a"], regions=(0,), frame="other_mm")
+
+
+def test_generation_rejects_duplicate_json_and_non_object_output():
+    assert parse_report_json('{"left":"present","right":"absent"}')[0] == "valid"
+    assert parse_report_json('{"left":"present","left":"absent","right":"absent"}')[0] == "invalid"
+    assert parse_report_json('["left", "right"]')[0] == "invalid"
+
+
+def test_tied_binary_score_uses_no_and_selects_on_validation():
+    _, area = risk_coverage([0], [.5])
+    assert area == 0.
+    scores = pd.DataFrame(dict(split=["validation"] * 2, reference=[0, 1],
+                               p_yes=[.1, .9], p_no=[.9, .1]))
+    test = scores.assign(split="test", p_no=[.05, .51], p_yes=[.95, .49])
+    result = selective_test(scores, test, temperature=1.)
+    assert result["coverage"] == .5 and result["risk"] == 1.
+    with pytest.raises(ValueError, match="Validation"):
+        selective_test(test, test, temperature=1.)

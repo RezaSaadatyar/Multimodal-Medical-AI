@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="389" viewBox="0 0 1220 389" role="img" aria-labelledby="title description">
+<title id="title">Verify image conditioning before comparing VLM branches</title>
+<desc id="description">Image pixels and question form a processed prefix. For training, compare this prefix to the full multimodal sequence and supervise only the assistant suffix. In the held-out comparison, a contradictory image is substituted from a different group while keeping the question and original reference fixed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="375" rx="18"/>
+<text x="28" y="45" class="title">Verify image conditioning before comparing VLM branches</text>
+<text x="28" y="72" class="sub">MMAI08.03 | Single-image instruction and matched versus wrong-image evaluation</text>
+<path class="arrow" d="M313 142 H350"/>
+<path class="arrow" d="M736 142 H774"/>
+<path class="arrow" d="M313 270 H350"/>
+<path class="arrow" d="M736 270 H774"/>
+<rect x="28" y="93" width="285" height="103" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="118" class="label">Training instruction</text>
+<text x="43" y="142" class="body">Image pixels and a region question</text>
+<text x="43" y="162" class="body">Add the assistant answer for fitting</text>
+<rect x="350" y="93" width="386" height="103" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="365" y="118" class="label">Run the same multimodal processor</text>
+<text x="365" y="142" class="body">Verify identical prefix IDs and pixels</text>
+<text x="365" y="162" class="body">Mask prompt, image and padding labels</text>
+<rect x="774" y="93" width="418" height="103" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="789" y="118" class="label">Compute response-only loss</text>
+<text x="789" y="142" class="body">Only assistant suffix tokens provide targets</text>
+<text x="789" y="162" class="body">Validation selects weights for adapted branches</text>
+<rect x="28" y="221" width="285" height="105" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="246" class="label">Held-out case and question</text>
+<text x="43" y="270" class="body">Preserve original target and group</text>
+<text x="43" y="290" class="body">Supply only the processed prompt</text>
+<rect x="350" y="221" width="386" height="105" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="365" y="246" class="label">Matched and wrong-image inputs</text>
+<text x="365" y="270" class="body">Wrong image comes from a different group</text>
+<text x="365" y="290" class="body">Its reference for this region is contradictory</text>
+<rect x="774" y="221" width="418" height="105" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="789" y="246" class="label">Score matched case rows</text>
+<text x="789" y="270" class="body">Keep the original answer under both conditions</text>
+<text x="789" y="290" class="body">Record correctness, invalid output and refusals</text>
+<path d="M28 341 H1192" stroke="#c5dbec"/>
+<text x="28" y="365" class="note">The reference comes from synthetic region labels. Separate case groups define Train, Validation and Test.</text>
+</svg>

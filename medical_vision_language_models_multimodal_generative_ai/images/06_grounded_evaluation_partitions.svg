@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="393" viewBox="0 0 1220 393" role="img" aria-labelledby="title description">
+<title id="title">Fix the abstention policy before measuring Test risk</title>
+<desc id="description">Use matched Validation probabilities to fit temperature and select a confidence threshold. Apply the fixed threshold to held-out Test to calculate coverage and conditional error. Compare matched and perturbed answers in a separate paired bootstrap of complete case groups.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="379" rx="18"/>
+<text x="28" y="45" class="title">Fix the abstention policy before measuring Test risk</text>
+<text x="28" y="72" class="sub">MMAI08.06 | Matched connector QA and perturbation comparisons</text>
+<path class="arrow" d="M309 149 H353"/>
+<path class="arrow" d="M744 149 H785"/>
+<path class="arrow" d="M309 281 H353"/>
+<path class="arrow" d="M744 281 H785"/>
+<rect x="28" y="95" width="281" height="105" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="120" class="label">Matched Validation QA</text>
+<text x="43" y="144" class="body">NO/YES probabilities and labels</text>
+<text x="43" y="164" class="body">Use Validation cases only</text>
+<rect x="353" y="95" width="391" height="105" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="368" y="120" class="label">Fit the selective decision policy</text>
+<text x="368" y="144" class="body">Minimise Validation NLL for temperature</text>
+<text x="368" y="164" class="body">Set the threshold targeting 80% retention</text>
+<rect x="785" y="95" width="407" height="105" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="800" y="120" class="label">Apply the fixed policy to matched Test</text>
+<text x="800" y="144" class="body">Coverage is the fraction of cases accepted</text>
+<text x="800" y="164" class="body">Risk is the error rate among accepted cases</text>
+<rect x="28" y="228" width="281" height="105" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="253" class="label">Matched and perturbed Test</text>
+<text x="43" y="277" class="body">Use the same cases and references</text>
+<text x="43" y="297" class="body">Verify the entire expected roster</text>
+<rect x="353" y="228" width="391" height="105" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="368" y="253" class="label">Pair accuracy within each group</text>
+<text x="368" y="277" class="body">Average case differences within each group</text>
+<text x="368" y="297" class="body">Sample group differences with replacement</text>
+<rect x="785" y="228" width="407" height="105" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="800" y="253" class="label">Report paired differences and intervals</text>
+<text x="800" y="277" class="body">Match models and perturbations explicitly</text>
+<text x="800" y="297" class="body">Condition inference on the fitted models</text>
+<path d="M28 345 H1192" stroke="#c5dbec"/>
+<text x="28" y="369" class="note">Test confidence sweeps are descriptive. Pair comparisons sample whole synthetic groups and weight groups equally.</text>
+</svg>
