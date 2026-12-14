@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="421" viewBox="0 0 1230 421" role="img" aria-labelledby="title description">
+<title id="title">Compare different learners on matched biomedical QA cases</title>
+<desc id="description">Question and passage feed a classical model, a frozen biomedical encoder with a trained linear probe, and a prompt-only decoder. All three produce closed-set scores for the same case. The decoder also produces a separate greedy completion.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:28px;font-weight:700}.subtitle{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1216" height="407" rx="18"/>
+<text x="29" y="45" class="title">Compare different learners on matched biomedical QA cases</text>
+<text x="29" y="73" class="subtitle">MMAI07.03 | Closed-set predictions and a separate generation endpoint</text>
+<path class="arrow" d="M297 225 H324 V130 H350"/>
+<path class="arrow" d="M297 225 H350"/>
+<path class="arrow" d="M297 225 H324 V323 H350"/>
+<path class="arrow" d="M787 130 H823 V204 H864"/>
+<path class="arrow" d="M787 225 H864"/>
+<path class="arrow" d="M787 323 H823 V247 H864"/>
+<path class="arrow" d="M787 323 H864"/>
+<rect x="29" y="170" width="268" height="110" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="44" y="194" class="label">Matched input</text>
+<text x="44" y="219" class="body">Question and evidence passage</text>
+<text x="44" y="239" class="body">Same eligible cases and split</text>
+<text x="44" y="259" class="body">Separate reference answer</text>
+<rect x="350" y="91" width="437" height="77" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="365" y="115" class="label">Classical QA reference</text>
+<text x="365" y="140" class="body">Train class prior or TF-IDF with logistic regression</text>
+<rect x="350" y="187" width="437" height="77" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="365" y="211" class="label">Frozen BiomedBERT and trained probe</text>
+<text x="365" y="236" class="body">Pool valid contextual tokens and fit a linear classifier</text>
+<rect x="350" y="284" width="437" height="77" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="365" y="308" class="label">Prompt-only Qwen</text>
+<text x="365" y="333" class="body">Score each candidate completion and decode greedily</text>
+<rect x="864" y="174" width="337" height="108" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="879" y="198" class="label">Matched closed-set comparison</text>
+<text x="879" y="223" class="body">Compare no, maybe and yes predictions</text>
+<text x="879" y="243" class="body">Track case, split and model revision</text>
+<rect x="864" y="289" width="337" height="75" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="879" y="313" class="label">Separate greedy completion</text>
+<text x="879" y="338" class="body">Audit format, refusals and correctness</text>
+<path d="M29 372 H1201" stroke="#c5dbec"/>
+<text x="29" y="397" class="note">The case manifest is shared. Tokenizers and the encoder and decoder context budgets differ.</text>
+</svg>

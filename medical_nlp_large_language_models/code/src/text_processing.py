@@ -188,31 +188,37 @@ def scores(y, pred):
 
 
 # ============================ 03. Text Baselines =============================
-def fit_baselines(f):
-    """Fit vocabulary and IDF only on Train; select on Validation."""
-    validate_cases(f)
-    tr, va, te = (f[f.split == s] for s in ("train", "validation", "test"))
-    models = {
-        "count": make_pipeline(CountVectorizer(tokenizer=tokens, token_pattern=None,
-                                              lowercase=False, ngram_range=(1, 2)),
-                               LogisticRegression(max_iter=1000)),
-        "tfidf": make_pipeline(TfidfVectorizer(tokenizer=tokens, token_pattern=None,
-                                              lowercase=False, ngram_range=(1, 2)),
-                               LogisticRegression(max_iter=1000)),
-    }
-    result, preds = [], []
-    prior = tr.label.value_counts().idxmax()
-    for name, model in {"prior": None, **models}.items():
-        if model is not None:
-            model.fit(case_text(tr), tr.label)
-        for split, part in (("validation", va), ("test", te)):
-            pred = ([prior]*len(part) if model is None
-                    else model.predict(case_text(part)))
-            result.append(dict(model=name, split=split, **scores(part.label, pred)))
-            preds.extend(dict(case_id=k, model=name, split=split,
-                              label=y, prediction=z)
-                         for k, y, z in zip(part.case_id, part.label, pred))
-    return pd.DataFrame(result), pd.DataFrame(preds), models
+def fit_text_baseline(frame, name):
+    """Fit one baseline on Train and return Validation/Test metrics and rows."""
+    validate_cases(frame)
+    train, validation, test = (frame[frame.split.eq(split)]
+                               for split in ("train", "validation", "test"))
+    vectorisers = {"count": CountVectorizer, "tfidf": TfidfVectorizer}
+    if name == "prior":
+        model = None
+        prior = train.label.value_counts().idxmax()
+    else:
+        vectoriser = vectorisers[name](tokenizer=tokens, token_pattern=None,
+                                      lowercase=False, ngram_range=(1, 2))
+        model = make_pipeline(vectoriser, LogisticRegression(max_iter=1000))
+        model.fit(case_text(train), train.label)
+
+    metrics, predictions = [], []
+    for split, part in (("validation", validation), ("test", test)):
+        pred = [prior] * len(part) if model is None else model.predict(case_text(part))
+        metrics.append(dict(model=name, split=split, **scores(part.label, pred)))
+        predictions.extend(dict(case_id=case, model=name, split=split,
+                                label=label, prediction=value)
+                           for case, label, value in zip(part.case_id, part.label, pred))
+    return pd.DataFrame(metrics), pd.DataFrame(predictions), model
+
+
+def fit_baselines(frame):
+    """Run all classical baselines through the same Train-only fit."""
+    results = [fit_text_baseline(frame, name) for name in ("prior", "count", "tfidf")]
+    metrics, predictions, models = zip(*results)
+    return (pd.concat(metrics, ignore_index=True), pd.concat(predictions, ignore_index=True),
+            dict(zip(("count", "tfidf"), models[1:])))
 
 
 def fit_embedding_probe(frame, seed=42, max_vocab=2048, max_pairs=12000):

@@ -106,6 +106,53 @@ def masked_tokens(ids, valid, mask_id, generator=None):
     return ids.masked_fill(chosen, mask_id), ids.masked_fill(~chosen, -100)
 
 
+# ================== 03. Language Modelling Objective and Fit ==================
+def objective_loss(model, ids, valid, *, causal, mask_seed=None):
+    """Score shifted next tokens or selected bidirectional mask positions."""
+    if causal:
+        logits, _ = model(ids, valid)
+        return causal_loss(logits, ids, valid)
+    generator = None
+    if mask_seed is not None:
+        generator = torch.Generator(device=ids.device).manual_seed(mask_seed)
+    masked, target = masked_tokens(ids, valid, mask_id=4, generator=generator)
+    logits, _ = model(masked, valid, causal=False)
+    return token_loss(logits, target)
+
+
+def fit_educational_lm(model, partitions, *, objective, epochs, learning_rate):
+    """Train a single objective and reload its lowest Validation NLL weights."""
+    if objective not in {"causal", "masked"} or epochs < 1:
+        raise ValueError("Require a known LM objective and at least one epoch.")
+    causal = objective == "causal"
+    optimiser = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+    history, best, state = [], float("inf"), None
+    for epoch in range(epochs):
+        for split in ("train", "validation"):
+            training = split == "train"
+            model.train(training)
+            with torch.set_grad_enabled(training):
+                loss, count = objective_loss(
+                    model, *partitions[split], causal=causal,
+                    mask_seed=42 + epoch if training else 100)
+                if training:
+                    optimiser.zero_grad()
+                    loss.backward()
+                    optimiser.step()
+            nll = loss.item()
+            if not math.isfinite(nll):
+                raise FloatingPointError(f"Non-finite {objective} {split} loss.")
+            history.append(dict(objective=objective, epoch=epoch, split=split,
+                                nll=nll, valid_tokens=count))
+            if not training and nll < best:
+                best = nll
+                state = {key: value.detach().cpu().clone()
+                         for key, value in model.state_dict().items()}
+    model.load_state_dict(state)
+    return model.eval(), history
+
+
+# =========================== 04. Educational Decoding ========================
 @torch.no_grad()
 def generate(model, ids, steps=8, temperature=1., top_k=None, eos=2, top_p=1.,
              *, greedy=False):

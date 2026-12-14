@@ -28,7 +28,7 @@ from language_evaluation import (matched_predictions, labelled_nll,
                                  extraction_summary, extractive_qa_scores,
                                  report_cases, report_rule, report_errors, report_summary,
                                  parse_report_claims, report_qa_rule, score_report_qa,
-                                 verify_prediction_models)
+                                 verify_prediction_models, paired_group_bootstrap)
 
 
 # ============================ 01. Text and Splits ============================
@@ -263,6 +263,24 @@ def test_matched_prediction_identity():
         matched_predictions([a,b.assign(label="yes")])
     with pytest.raises(ValueError,match="Duplicate"):
         matched_predictions([a,a])
+
+
+def test_evaluation_rejects_group_leakage_and_unpaired_cases():
+    row = dict(case_id="1", group="g1", split="test", source="synthetic",
+               revision="v1", label="no", task="qa_closed_set", model="a",
+               prediction="no", p_no=.8, p_maybe=.1, p_yes=.1)
+    first = pd.DataFrame([row, dict(row, case_id="2"),
+                          dict(row, case_id="3", group="g2", label="yes")])
+    second = first.assign(model="b", prediction="maybe")
+    paired = pd.concat([first, second], ignore_index=True)
+    result = paired_group_bootstrap(paired, "a", "b", draws=10)
+    assert result["n_groups"] == 2
+    assert result["difference"] == pytest.approx(2 / 3)
+    with pytest.raises(ValueError, match="same Test cases"):
+        paired_group_bootstrap(pd.concat([first, second.iloc[:-1]]), "a", "b")
+    crossing = first.assign(split=["validation", "test", "test"])
+    with pytest.raises(ValueError, match="crosses evaluation splits"):
+        matched_predictions([crossing])
 
 
 def test_clinical_qualifiers_and_factuality_denominators():

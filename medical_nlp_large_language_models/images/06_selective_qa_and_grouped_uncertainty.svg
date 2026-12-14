@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="409" viewBox="0 0 1230 409" role="img" aria-labelledby="title description">
+<title id="title">Keep selection and held-out QA evaluation separate</title>
+<desc id="description">Validation probabilities fit a temperature and choose a confidence threshold. The fixed choices are applied to Test for coverage and conditional error. In a separate analysis, paired Test case groups are resampled to estimate uncertainty in the accuracy difference.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:28px;font-weight:700}.subtitle{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1216" height="395" rx="18"/>
+<text x="29" y="45" class="title">Keep selection and held-out QA evaluation separate</text>
+<text x="29" y="73" class="subtitle">MMAI07.06 | Closed-set answer probabilities, abstention and paired uncertainty</text>
+<path class="arrow" d="M310 151 H363"/>
+<path class="arrow" d="M710 151 H766"/>
+<path class="arrow" d="M310 300 H363"/>
+<path class="arrow" d="M710 300 H766"/>
+<rect x="29" y="102" width="281" height="95" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="44" y="126" class="label">Validation QA predictions</text>
+<text x="44" y="151" class="body">Confidence and known references</text>
+<text x="44" y="171" class="body">Only split used to fit the policy</text>
+<rect x="363" y="102" width="347" height="95" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="378" y="126" class="label">Fit the policy once</text>
+<text x="378" y="151" class="body">Estimate temperature by minimising NLL</text>
+<text x="378" y="171" class="body">Choose the 20th confidence percentile</text>
+<rect x="766" y="102" width="435" height="95" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="781" y="126" class="label">Apply the fixed policy to Test</text>
+<text x="781" y="151" class="body">Coverage = accepted cases / all cases</text>
+<text x="781" y="171" class="body">Risk = errors among accepted cases</text>
+<rect x="29" y="252" width="281" height="95" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="44" y="276" class="label">Paired Test predictions</text>
+<text x="44" y="301" class="body">Same source, revision and task</text>
+<text x="44" y="321" class="body">Same cases and group assignments</text>
+<rect x="363" y="252" width="347" height="95" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="378" y="276" class="label">Resample independent groups</text>
+<text x="378" y="301" class="body">Sample groups with replacement</text>
+<text x="378" y="321" class="body">Keep both models&#x27; rows together</text>
+<rect x="766" y="252" width="435" height="95" rx="10" fill="#ffffff" stroke="#adc8df"/>
+<text x="781" y="276" class="label">Report the paired accuracy difference</text>
+<text x="781" y="301" class="body">Compute a case-weighted difference per draw</text>
+<text x="781" y="321" class="body">Report uncertainty conditional on fitted models</text>
+<path d="M29 360 H1201" stroke="#c5dbec"/>
+<text x="29" y="385" class="note">Test risk–coverage sweeps are descriptive. Free generation and source-grounded extraction use separate metrics.</text>
+</svg>

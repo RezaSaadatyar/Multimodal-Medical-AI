@@ -2,6 +2,7 @@
 """Verified response-only labels and shared supervised training routine."""
 from __future__ import annotations
 
+import gc
 import json
 import math
 import random
@@ -13,9 +14,9 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from medical_lm import (chat_ids, messages, response_tokens, input_device, sync,
-                        eligible_cases)
-from text_processing import LABELS, validate_cases
+from medical_lm import (chat_ids, input_device, load_decoder, messages, predict_qa,
+                        sync, verify_tokenizer_config)
+from text_processing import validate_cases
 
 
 # ============================ 01. Assistant Labels ===========================
@@ -225,3 +226,34 @@ def train_model(model, tok, records, checkpoint, *, epochs=2, lr=2e-5,
                     selected_validation_nll=best,
                     selected_epoch=min(history, key=lambda row: row["validation_nll"])["epoch"])
     return pd.DataFrame(history), resource
+
+
+# ================== 03. Full SFT and Selected Checkpoint Reload =================
+def fit_full_sft(config, tok, records, table, cache, device, checkpoint, *,
+                 epochs, learning_rate, accumulation, batch_size):
+    """Train all model parameters and evaluate the selected saved checkpoint."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    torch.manual_seed(config["seed"])
+    model = load_decoder(config["model_id"], config["model_revision"], cache, device)
+    model.gradient_checkpointing_enable()
+    model.config.use_cache = False
+    if not all(parameter.requires_grad for parameter in model.parameters()):
+        raise RuntimeError("Full SFT requires every model parameter to be trainable.")
+    history, resource = train_model(
+        model, tok, records, checkpoint, epochs=epochs, lr=learning_rate,
+        accumulation=accumulation, batch_size=batch_size, seed=config["seed"])
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    tuned_tok = AutoTokenizer.from_pretrained(checkpoint, trust_remote_code=False)
+    model = AutoModelForCausalLM.from_pretrained(
+        checkpoint, trust_remote_code=False, use_safetensors=True).to(device)
+    verify_tokenizer_config(tuned_tok, config)
+    restore_records(table, tuned_tok, config["max_length"])
+    predictions = predict_qa(model, tuned_tok, table, config, "full_sft")
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+    return predictions, history, resource

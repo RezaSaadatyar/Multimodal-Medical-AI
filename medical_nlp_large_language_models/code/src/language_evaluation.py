@@ -24,6 +24,10 @@ def matched_predictions(tables):
     pred=pd.concat(tables,ignore_index=True)
     if pred.duplicated(["model","case_id"]).any():
         raise ValueError("Duplicate model/case prediction.")
+    if pred[["model", *KEYS]].isna().any().any():
+        raise ValueError("Missing model or reference identity.")
+    if pred.groupby(["source", "revision", "group"]).split.nunique().gt(1).any():
+        raise ValueError("Reference group crosses evaluation splits.")
     reference=None
     for _,part in pred.groupby("model"):
         key=part[KEYS].sort_values("case_id").reset_index(drop=True)
@@ -164,22 +168,55 @@ def evaluate_qa(pred):
 
 
 def paired_group_bootstrap(pred, model_a, model_b, draws=300, seed=42):
-    """Paired case-group bootstrap, conditional on fitted models."""
-    a=pred[(pred.model==model_a)&pred.split.eq("test")]
-    b=pred[(pred.model==model_b)&pred.split.eq("test")]
-    paired=a.merge(b,on=KEYS,suffixes=("_a","_b"),validate="one_to_one")
-    groups=list(paired.groupby("group"))
-    if len(groups)<2:
-        return {"model_a":model_a,"model_b":model_b,"n_groups":len(groups),
-                "difference":np.nan,"lower":np.nan,"upper":np.nan}
-    def delta(f):
-        return float(np.mean(f.prediction_a==f.label)-np.mean(f.prediction_b==f.label))
-    rng=np.random.default_rng(seed)
-    draws_=[delta(pd.concat([groups[i][1] for i in rng.integers(0,len(groups),len(groups))]))
-            for _ in range(draws)]
-    lo,hi=np.quantile(draws_,[.025,.975])
-    return dict(model_a=model_a,model_b=model_b,n_groups=len(groups),
-                difference=delta(paired),lower=lo,upper=hi)
+    """Resample matched Test groups and retain case-weighted accuracy differences."""
+    if draws < 1:
+        raise ValueError("Require at least one bootstrap draw.")
+    test = pred[pred.split.eq("test")]
+    a = test[test.model.eq(model_a)]
+    b = test[test.model.eq(model_b)]
+    paired = a.merge(b, on=KEYS, suffixes=("_a", "_b"), validate="one_to_one")
+    if paired.empty or len(paired) != len(a) or len(paired) != len(b):
+        raise ValueError("Paired comparison requires the same Test cases for both models.")
+    if paired[["source", "revision", "task"]].drop_duplicates().shape[0] != 1:
+        raise ValueError("Paired comparison requires a single source, revision and task.")
+    delta = paired.prediction_a.eq(paired.label).astype(int) - paired.prediction_b.eq(
+        paired.label).astype(int)
+    groups = paired.assign(delta=delta).groupby("group").delta.agg(["sum", "size"])
+    result = dict(model_a=model_a, model_b=model_b, n_groups=len(groups),
+                  difference=np.nan, lower=np.nan, upper=np.nan)
+    if len(groups) < 2:
+        return result
+
+    changes = groups["sum"].to_numpy()
+    sizes = groups["size"].to_numpy()
+    rng = np.random.default_rng(seed)
+    draws_ = []
+    for _ in range(draws):
+        selected = rng.integers(0, len(groups), len(groups))
+        draws_.append(changes[selected].sum() / sizes[selected].sum())
+    lower, upper = np.quantile(draws_, [.025, .975])
+    return dict(result, difference=float(delta.mean()), lower=lower, upper=upper)
+
+
+def free_generation_metrics(pred):
+    """Score greedy answer formatting and coverage separately from QA likelihood."""
+    if "invalid_generation" not in pred:
+        return pd.DataFrame()
+    free = pred[pred.invalid_generation.notna() & pred.split.eq("test")].copy()
+    free["correct_generation"] = free.generated_answer.eq(free.label)
+    rows = []
+    for name, part in free.groupby("model"):
+        valid = part[~part.invalid_generation.astype(bool)]
+        rows.append(dict(
+            model=name, task="qa_free_generation", split="test", n=len(part),
+            valid_output_coverage=len(valid) / len(part),
+            invalid_rate=1 - len(valid) / len(part),
+            empty_rate=part.generation_status.eq("empty").mean(),
+            explicit_refusal_rate=part.generation_status.eq("explicit_refusal").mean(),
+            invalid_format_rate=part.generation_status.eq("invalid_format").mean(),
+            full_accuracy=part.correct_generation.mean(),
+            accepted_accuracy=valid.correct_generation.mean() if len(valid) else np.nan))
+    return pd.DataFrame(rows)
 
 
 # ========================== 02. Clinical Qualifiers ==========================

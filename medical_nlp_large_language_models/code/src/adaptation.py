@@ -2,13 +2,16 @@
 """Transparent LoRA arithmetic and actual PEFT / bitsandbytes integration."""
 from __future__ import annotations
 
+import gc
 import math
+import tempfile
+from pathlib import Path
 
 import torch
 from torch import nn
 
-from medical_lm import load_decoder, input_device
-from instruction_data import collate, batch_loss
+from medical_lm import load_decoder, input_device, predict_qa, verify_tokenizer_config
+from instruction_data import collate, batch_loss, restore_records, train_model
 
 
 # =========================== 01. Low-rank Update =============================
@@ -36,7 +39,6 @@ def quantised_base(config, cache, device, compute_dtype):
     if device.type != "cuda":
         raise RuntimeError("This QLoRA route requires a supported NVIDIA GPU.")
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
-    import bitsandbytes as bnb
     quant = BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type="nf4",
                                bnb_4bit_use_double_quant=True,
                                bnb_4bit_compute_dtype=compute_dtype)
@@ -159,3 +161,37 @@ def reload_adapter(config, cache, device, checkpoint, meta):
         check_quantised(model)
     tok=AutoTokenizer.from_pretrained(checkpoint,trust_remote_code=False)
     return model.eval(),tok
+
+
+# =================== 03. One Adapter Fit and Verified Reload ===================
+def fit_adapter(config, tok, records, table, root, cache, device, *,
+                quantised, rank, alpha, epochs, learning_rate, accumulation):
+    """Train one route and score the saved Validation-selected adapter."""
+    torch.manual_seed(config["seed"])
+    model, meta = adapter_model(config, cache, device, quantised, rank, alpha)
+    meta.update(verify_gradients(model, tok, records["train"][0]))
+    method = meta["method"]
+    checkpoint_parent = cache / f"05_{method}"
+    checkpoint_parent.mkdir(parents=True, exist_ok=True)
+    checkpoint = Path(tempfile.mkdtemp(prefix="run-", dir=checkpoint_parent))
+    history, resource = train_model(
+        model, tok, records, checkpoint, epochs=epochs, lr=learning_rate,
+        accumulation=accumulation, seed=config["seed"])
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    model, reloaded_tok = reload_adapter(config, cache, device, checkpoint, meta)
+    verify_tokenizer_config(reloaded_tok, config)
+    restore_records(table, reloaded_tok, config["max_length"])
+    predictions = predict_qa(model, reloaded_tok, table, config, method)
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    resource.update(meta)
+    artefact = dict(meta, checkpoint=str(checkpoint.relative_to(root)),
+                    base_model=config["model_id"], base_revision=config["model_revision"],
+                    tokenizer_revision=config["tokenizer_revision"],
+                    format="PEFT safetensors and tokenizer directory")
+    return predictions, history, resource, artefact
