@@ -50,6 +50,8 @@ Binary metrics use label 1 as positive. AP is average precision, not trapezoidal
 
 Logistic regression estimates a sigmoid of an affine logit. The Training prevalence baseline and eligible feature model are specified before Test. The outcome-associated shortcut is a negative control. Paired group Brier differences average squared-probability error contrasts within groups and then across groups. The percentile bootstrap and exploratory Wilcoxon statistic quantify different aspects of paired evidence.
 
+The Test subgroup audit reports pointwise 95% Hoeffding intervals for group-balanced Brier score and recall of class 1, conditional on the fitted models. Each independent group contributes its mean eligible row score. All groups contribute to Brier score, and only groups with positive labels contribute to recall at the fixed 0.5 threshold. For $G$ eligible groups, the interval half-width before clipping is $\sqrt{\log(2/\alpha)/(2G)}$. Small subgroups can yield a full-range interval. With zero eligible groups, the estimate and bounds are missing. The interval metrics in `01_metrics.csv` use eligible independent groups as their denominator. These exploratory intervals do not test subgroup differences.
+
 ### 5.2 Probability and uncertainty (02)
 
 Three MLP members (24 hidden units, dropout 0.2, fixed seeds 21–23, 45 full-batch epochs) form an ensemble. A single member provides 25 stochastic dropout samples. Temperature is fitted by independent calibration NLL, and isotonic regression fits a monotone map. ECE uses 5/10/20 bins. Predictive entropy minus mean member entropy is an empirical disagreement proxy, not an exact Bayesian posterior. Member budgets differ.

@@ -164,3 +164,25 @@ def metric_rows(condition, values, n):
         rows.append((condition, key, value, denominator))
     return rows
 
+
+# ====================== 10. Bounded group-mean interval ======================
+def bounded_group_mean_interval(values, groups, *, confidence=.95):
+    """Pointwise Hoeffding interval for independent group means in [0, 1]."""
+    values = np.asarray(values, dtype=float)
+    groups = np.asarray(groups)
+    if values.ndim != 1 or values.shape != groups.shape or pd.isna(groups).any():
+        raise ValueError("Expected aligned values and known one-dimensional group IDs")
+    if not np.isfinite(values).all() or ((values < 0) | (values > 1)).any():
+        raise ValueError("Expected finite scores in [0, 1]")
+    if not 0 < confidence < 1:
+        raise ValueError("Confidence must be in (0, 1)")
+    if not len(values):
+        return dict(estimate=np.nan, low=np.nan, high=np.nan, groups=0)
+
+    group_scores = pd.DataFrame({"group": groups, "score": values})
+    means = group_scores.groupby("group")["score"].mean()
+    n_groups = len(means)
+    estimate = float(means.mean())
+    half_width = np.sqrt(np.log(2 / (1 - confidence)) / (2 * n_groups))
+    return dict(estimate=estimate, low=max(0., estimate - half_width),
+                high=min(1., estimate + half_width), groups=n_groups)

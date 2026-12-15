@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"trustworthy_explainable_causal_medical_ai"/"code"/"src"))
 
 from mmai12_common import (make_prediction_data, split_groups, binary_metrics,
-                           group_bootstrap_difference, save_config, save_metrics)
+                           bounded_group_mean_interval, group_bootstrap_difference,
+                           save_config, save_metrics)
 from mmai12_reliability import reliability, uncertainty
 from mmai12_conformal import conformal_quantile, class_sets, interval_scores, set_metrics, risk_coverage
 from mmai12_explanations import known_logit, integrated_gradients, exact_baseline_shap
@@ -41,6 +42,25 @@ def test_metrics_and_group_difference():
         binary_metrics(y, [0., 2., 0.])
     with pytest.raises(ValueError):
         group_bootstrap_difference(y, p, p, [0, np.nan, 1], draws=20)
+
+
+def test_subgroup_interval_counts_independent_groups():
+    values = np.full(100, .5)
+    groups = np.arange(100)
+    estimate = bounded_group_mean_interval(values, groups)
+    repeated = bounded_group_mean_interval(np.repeat(values, 2), np.repeat(groups, 2))
+    assert estimate == repeated
+    assert estimate["groups"] == 100
+    assert estimate["low"] < .5 < estimate["high"]
+
+    small = bounded_group_mean_interval([0., 1., 1.], [0, 1, 1])
+    assert small == dict(estimate=.5, low=0., high=1., groups=2)
+
+
+def test_subgroup_interval_without_positive_groups():
+    estimate = bounded_group_mean_interval([], [])
+    assert estimate["groups"] == 0
+    assert all(np.isnan(estimate[key]) for key in ("estimate", "low", "high"))
 
 
 def test_reliability_endpoints_and_disagreement():
