@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT/"trustworthy_explainable_causal_medical_ai"/"code"/"
 from mmai12_common import (make_prediction_data, split_groups, binary_metrics,
                            group_bootstrap_difference, save_config, save_metrics)
 from mmai12_reliability import reliability, uncertainty
-from mmai12_conformal import conformal_quantile, class_sets, interval_scores
+from mmai12_conformal import conformal_quantile, class_sets, interval_scores, set_metrics, risk_coverage
 from mmai12_explanations import known_logit, integrated_gradients, exact_baseline_shap
 from mmai12_mechanistic import TokenModel, token_fixture, patch_effects
 from mmai12_causal import structural_cohort, effective_n, balance
@@ -39,6 +39,8 @@ def test_metrics_and_group_difference():
     assert d["effect"] == d["low"] == d["high"] == 0
     with pytest.raises(ValueError):
         binary_metrics(y, [0., 2., 0.])
+    with pytest.raises(ValueError):
+        group_bootstrap_difference(y, p, p, [0, np.nan, 1], draws=20)
 
 
 def test_reliability_endpoints_and_disagreement():
@@ -46,6 +48,8 @@ def test_reliability_endpoints_and_disagreement():
     assert e == 0 and t.n.sum() == 2 and t.n.iloc[-1] == 1
     _, _, _, disagreement = uncertainty([[.2, .8], [.2, .8]])
     assert np.allclose(disagreement, 0)
+    with pytest.raises(ValueError):
+        uncertainty(np.empty((0, 2)))
 
 
 def test_conformal_rank_and_sets():
@@ -54,6 +58,12 @@ def test_conformal_rank_and_sets():
     p = np.array([[.9, .1], [.2, .8], [.7, .3], [.1, .9]])
     sets, q = class_sets(p, np.array([0, 1, 0, 1]), p, alpha=.4)
     assert sets.dtype == bool and sets.shape == p.shape
+    with pytest.raises(ValueError):
+        set_metrics([0, 1, 0, 0.5], sets)
+    with pytest.raises(ValueError):
+        risk_coverage([0], p, [.7])
+    with pytest.raises(ValueError):
+        class_sets(p, np.array([0, 1, 0, 1]), p, method="raps", lam=np.nan)
     assert np.allclose(interval_scores([1.], [0.], [2.]), [-1.])
     with pytest.raises(ValueError):
         interval_scores([1.], [2.], [0.])
@@ -93,6 +103,9 @@ def test_finite_model_witnesses():
     actions = ["retrieve_wrong_case", "release"]
     assert monitor_trace(replay(State(), actions, False), actions)
     assert not monitor_trace(replay(State(), actions, True), actions)
+    assert (1, "abstention_transition") in monitor_trace(
+        [State(), State(attempts=1)], ["abstain"]
+    )
 
 
 def test_fault_reference_and_missed_detection():
@@ -110,6 +123,9 @@ def test_current_metric_contract(tmp_path):
     save_metrics([("a", "brier", .1, 4)], tmp_path, 1)
     t = read_stage_metrics(tmp_path, 1)
     assert len(t) == 1 and t.value.iloc[0] == .1
+    save_metrics([(" ", "brier", .1, 4)], tmp_path, 1)
+    with pytest.raises(ValueError):
+        read_stage_metrics(tmp_path, 1)
     save_config(tmp_path, 1, "wrong_family", "fixture-revision", {})
     with pytest.raises(ValueError):
         read_stage_metrics(tmp_path, 1)

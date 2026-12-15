@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="335" viewBox="0 0 1220 335" role="img" aria-labelledby="title desc">
+  <title id="title">Conformal sets and selective prediction</title>
+  <desc id="desc">Validation and Calibration answer different questions. Training. Fit the probability model. Freeze class scores. Two development roles. Validation: choose acceptance. Calibration: fix set quantiles. Two evaluation conditions. Test: coverage and efficiency. Shift: stress the frozen rules. Horizon regression uses independent calibration per horizon. Exchangeability supports marginal coverage.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #233956; }
+    .title { font-size: 34px; font-weight: 700; fill: #102544; }
+    .intro { font-size: 18px; }
+    .card { font-size: 20px; font-weight: 700; fill: #102544; }
+    .body { font-size: 16px; }
+    .note { font-size: 16px; fill: #234264; }
+  </style>
+  <rect width="1220" height="335" rx="16" fill="#fff"/>
+  <rect x="1" y="1" width="1218" height="333" rx="15" fill="none" stroke="#bacbdd"/>
+  <rect x="42" y="30" width="38" height="5" rx="2.5" fill="#007b71"/>
+  <text x="42" y="77" class="title">Conformal sets and selective prediction</text>
+  <text x="42" y="106" class="intro">Validation and Calibration answer different questions.</text>
+  <g>
+    <rect x="42" y="135" width="352" height="125" rx="12" fill="#edf5fc" stroke="#bdcfdf"/>
+    <text x="62" y="168" class="card">Training</text>
+    <text x="62" y="203" class="body">Fit the probability model</text>
+    <text x="62" y="229" class="body">Freeze class scores</text>
+    <rect x="434" y="135" width="352" height="125" rx="12" fill="#ecf8f6" stroke="#b1d5ce"/>
+    <text x="454" y="168" class="card">Two development roles</text>
+    <text x="454" y="203" class="body">Validation: choose acceptance</text>
+    <text x="454" y="229" class="body">Calibration: fix set quantiles</text>
+    <rect x="826" y="135" width="352" height="125" rx="12" fill="#f2f6fc" stroke="#cbd6e7"/>
+    <text x="846" y="168" class="card">Two evaluation conditions</text>
+    <text x="846" y="203" class="body">Test: coverage and efficiency</text>
+    <text x="846" y="229" class="body">Shift: stress the frozen rules</text>
+  </g>
+  <g fill="none" stroke="#346e80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 400 198 H 423 M 417 191 L 424 198 L 417 205"/>
+    <path d="M 792 198 H 815 M 809 191 L 816 198 L 809 205"/>
+  </g>
+  <line x1="42" x2="1178" y1="283" y2="283" stroke="#cdd9e6"/>
+  <text x="42" y="308" class="note">Horizon regression uses independent calibration per horizon. Exchangeability supports marginal coverage.</text>
+</svg>

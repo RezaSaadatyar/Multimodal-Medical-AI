@@ -31,8 +31,15 @@ def structural_cohort(n=1600, seed=61, scenario="identified"):
 # =============================== 02. Crossfit ================================
 def crossfit(x, a, y, seed=62, folds=5, clip=.03):
     """Nuisance fits exclude each evaluated row; return per-unit pseudo-outcomes."""
-    if not 0 < clip < .5 or len(x) != len(a) or len(a) != len(y):
-        raise ValueError("Invalid arrays or clipping")
+    x = np.asarray(x, dtype=float)
+    a = np.asarray(a)
+    y = np.asarray(y, dtype=float)
+    if x.ndim != 2 or a.shape != (len(x),) or y.shape != a.shape:
+        raise ValueError("Expected aligned covariates, exposure and outcome")
+    if not np.isfinite(x).all() or not np.isfinite(y).all() or not np.isin(a, [0, 1]).all():
+        raise ValueError("Expected finite observations and binary exposure")
+    if not 0 < clip < .5 or not 2 <= folds <= len(a):
+        raise ValueError("Invalid clipping or number of folds")
     raw, m0, m1 = (np.empty(len(a)) for _ in range(3))
     for fit, held in KFold(folds, shuffle=True, random_state=seed).split(x):
         if len(np.unique(a[fit])) != 2:
@@ -98,3 +105,4 @@ def cate_meta_learners(x, a, y, x_test, seed=63):
     dr = RandomForestRegressor(n_estimators=60, min_samples_leaf=30,
                                random_state=seed).fit(x, pseudo).predict(x_test)
     return t, dr
+

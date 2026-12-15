@@ -18,20 +18,25 @@ FAMILIES = {1: "grouped_binary", 2: "probability_reliability",
 
 # ========================== 01. Read stage metrics ===========================
 def read_stage_metrics(output_dir, stage):
+    if stage not in FAMILIES:
+        raise ValueError(f"Unknown evidence stage: {stage}")
     folder = Path(output_dir)
     config = json.loads((folder/f"{stage:02d}_config.json").read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise ValueError(f"Invalid configuration for stage {stage}")
+    revision = config.get("code_revision")
     if config.get("schema") != SCHEMA_VERSION or config.get("stage") != stage or (
         config.get("family") != FAMILIES[stage] or
         config.get("source") != "procedural synthetic" or
-        not config.get("code_revision") or not isinstance(config.get("settings"), dict)
+        not isinstance(revision, str) or not revision.strip() or
+        not isinstance(config.get("settings"), dict)
     ):
         raise ValueError(f"Incompatible stage {stage} source or configuration")
     table = pd.read_csv(folder/f"{stage:02d}_metrics.csv")
     if list(table.columns) != ["condition", "metric", "value", "n"] or table.empty:
         raise ValueError(f"Invalid metric table for stage {stage}")
-    if table[["condition", "metric"]].isna().any().any() or (
-        table[["condition", "metric"]].duplicated().any()
-    ):
+    keys = table[["condition", "metric"]].astype("string").apply(lambda key: key.str.strip())
+    if keys.isna().any().any() or keys.eq("").any().any() or keys.duplicated().any():
         raise ValueError("Invalid metric keys")
     n = pd.to_numeric(table.n, errors="raise").to_numpy()
     if not np.isfinite(n).all() or (n < 0).any() or (n != np.floor(n)).any():
@@ -39,8 +44,9 @@ def read_stage_metrics(output_dir, stage):
     value = pd.to_numeric(table.value, errors="raise").to_numpy()
     if np.isinf(value).any():
         raise ValueError("Infinite metrics must be reported separately")
-    return table.assign(stage=stage, family=FAMILIES[stage],
-                        code_revision=config["code_revision"])
+    return table.assign(condition=keys.condition, metric=keys.metric,
+                        value=value, n=n, stage=stage, family=FAMILIES[stage],
+                        code_revision=revision)
 
 
 # =============================== 02. Fixtures ================================
@@ -169,3 +175,4 @@ def counterfactual_fault_replay(n=10, seed=81):
                                  safe_release_after_full_repair=bool(fully_repaired),
                                  unsafe_loss_reduction=int(before)-int(after)))
     return pd.DataFrame(rows)
+

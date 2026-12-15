@@ -43,6 +43,9 @@ def make_prediction_data(n=1200, repeats=1, seed=12, shift=False):
 # ============================= 02. Split groups ==============================
 def split_groups(groups, seed=17):
     """Return row masks with independent groups in four disjoint roles."""
+    groups = np.asarray(groups)
+    if groups.ndim != 1 or pd.isna(groups).any():
+        raise ValueError("Expected a one-dimensional vector of known group IDs")
     unique = np.unique(groups)
     if len(unique) < 8:
         raise ValueError("Too few independent units")
@@ -100,8 +103,8 @@ def group_bootstrap_difference(y, p, q, groups, draws=500, seed=5):
     """Paired difference of group-average Brier losses, p minus q."""
     y, p = validate_binary(y, p)
     _, q = validate_binary(y, q)
-    if np.shape(groups) != y.shape or draws < 2:
-        raise ValueError("Invalid group vector or draws")
+    if np.shape(groups) != y.shape or pd.isna(groups).any() or draws < 2:
+        raise ValueError("Expected aligned, known group IDs and at least two draws")
     errors = pd.DataFrame({"g": groups, "d": (y-p)**2-(y-q)**2})
     d = errors.groupby("g")["d"].mean().to_numpy()
     if len(d) < 2:
@@ -160,3 +163,4 @@ def metric_rows(condition, values, n):
             denominator = values["support_"+key[-1]]+values["predicted_"+key[-1]]
         rows.append((condition, key, value, denominator))
     return rows
+

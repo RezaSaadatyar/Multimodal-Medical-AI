@@ -1,6 +1,6 @@
 # Trustworthy, Explainable & Causal Medical AI: Research Methods and Evidence
 
-MMAI12 | **Status:** Initial implementation; full execution and scientific validation pending.
+MMAI12 | **Status:** Implementation reviewed at source level. Full execution and scientific validation are pending.
 
 See the [study README](README.md) for the approved sequence and [programme overview](../README.md) for the research boundaries.
 
@@ -56,7 +56,7 @@ Three MLP members (24 hidden units, dropout 0.2, fixed seeds 21–23, 45 full-ba
 
 ### 5.3 Conformal and selective prediction (03)
 
-The finite-sample rank is ceil((n+1)(1-alpha)); when rank exceeds n, use infinity. LAC uses one minus candidate probability. Deterministic APS sums probabilities through the candidate class; RAPS adds 0.05 times positive rank excess above 1. These are deterministic, not randomised variants. Alpha is 0.1. Residual and quantile regression intervals use independent calibration at horizons 1, 3 and 6. CQR expands/contracts sorted raw bounds by a calibrated score. Empty sets and intervals are retained. Weighted conformal requires justified density ratios and overlap; it is discussed, not implemented as a shift correction. Validation selects the largest fixed-grid threshold retaining at least 70% coverage.
+The finite-sample rank is ceil((n+1)(1-alpha)); when rank exceeds n, use infinity. LAC uses one minus candidate probability. Deterministic APS sums probabilities through the candidate class; RAPS adds 0.05 times positive rank excess above 1. These are deterministic, not randomised variants. Alpha is 0.1. Residual and quantile regression intervals use independent calibration at horizons 1, 3 and 6. CQR expands/contracts sorted raw bounds by a calibrated score. Empty sets and intervals are retained. Weighted conformal requires justified density ratios and overlap; it is discussed, not implemented as a shift correction. Validation selects the largest fixed-grid threshold retaining at least 70% coverage. The same threshold is evaluated on both Test and the observation-shift cohort.
 
 ### 5.4 Attribution and recourse (04)
 
@@ -64,7 +64,7 @@ Integrated gradients use trapezoidal integration (64 steps); exact Shapley enume
 
 ### 5.5 Internal intervention (05)
 
-One residual attention block (width 16, two heads) uses CLS readout and 80 fixed training epochs. Linear probes fit development activations with shuffled-label controls. Sparse autoencoder uses 32 latent features and L1 activation penalty 0.02. Paired clean/corrupt margins and clean, shuffled and zero patches quantify local effects. Restoration is undefined if contrast vanishes. Scripted claims compare token swaps and probability changes. The model is not an LLM; a licensed pretrained medical LLM/free-form rationale benchmark remains an optional extension.
+One residual attention block (width 16, two heads) uses CLS readout and 80 fixed training epochs. Linear probes fit development activations with shuffled-label controls. Sparse autoencoder uses 32 latent features and L1 activation penalty 0.02. Paired clean/corrupt margins and clean, shuffled and zero patches quantify local effects. The shuffled donor comes from a different case. Restoration is undefined if contrast vanishes. Scripted claims compare token swaps and probability changes. The model is not an LLM; a licensed pretrained medical LLM/free-form rationale benchmark remains an optional extension.
 
 ### 5.6 Causal estimation (06)
 
@@ -72,11 +72,11 @@ At time zero, baseline X precedes fictional exposure A and fixed endpoint Y. DAG
 
 ### 5.7 Formal verification (07)
 
-Breadth-first search explores reachable states and open-state edges from two initial authority conditions. Invariants cover eligible release, case/time scope, memory/adaptation authority and bounded attempts. A ranking argument proves termination only for the abstraction assuming available actions are taken. A separate trace monitor is not a universal proof. Weak policy deliberately permits invalid states. Optional Z3 checks an abstract Boolean formula; PRISM needs probabilistic transitions and is not used. No real clinical action is available.
+Breadth-first search explores reachable states and open-state edges from two initial authority conditions. Invariants cover eligible release, case/time scope, memory/adaptation authority and bounded attempts. A ranking argument proves termination only for the abstraction assuming available actions are taken. The trace monitor checks observed state invariants, authority changes, action-dependent progress, abstention and escalation at the attempt bound. Weak policy deliberately permits invalid states. Optional Z3 checks an abstract Boolean formula; PRISM needs probabilistic transitions and is not used. No real clinical action is available.
 
 ### 5.8 Integrated testing (08)
 
-Read explicitly named metrics/configs and validate family, source, schema, stage, revision presence, keys and denominator. Schema compatibility is not scientific certification. Fixtures distinguish benign missing note and unsafe faults. A plausible fabricated reference deliberately exposes the incomplete checker. Enumerate action pairs, replay selected failures, test metamorphic relations and repair one of two simultaneously injected scope faults against a matched reference. The loss reduction is scenario-specific, not causal responsibility. Report detection, false alarms, unsafe releases and subgroup results with separate denominators. No overall trustworthiness score.
+Read explicitly named metrics/configs and validate family, source, schema, stage, revision presence, keys and denominator. Schema compatibility is not scientific certification. Fixtures distinguish benign missing note and unsafe faults. A plausible fabricated reference deliberately exposes the incomplete checker. Enumerate action pairs, replay selected failures, check clean-fixture acceptance before testing optional-note invariance and repair one of two simultaneously injected scope faults against a matched reference. The loss reduction is scenario-specific, not causal responsibility. Report detection, false alarms, unsafe releases and subgroup results with separate denominators. No overall trustworthiness score.
 
 ## 6. Results and Comparative Analysis
 
@@ -105,6 +105,6 @@ The [source modules](code/src/) implement the calculations. The [focused test fi
 
 ## 9. Discussion, Limitations and Future Work
 
-This is initial development, not scientific completion. Simulations do not measure clinical performance, population fairness, treatment effectiveness or clinician-facing explanation quality. The controlled classifier is not a medical language-model benchmark. Formal properties apply only to the specified model and assumptions. Fault injection cannot establish comprehensive security. Real-model, linked-cohort, external and prospective validation require separate protocols, permissions and resources. Review actual outputs after execution and correct demonstrated defects without selecting on Test.
+The default route remains a synthetic teaching implementation awaiting scientific validation. Simulations do not measure clinical performance, population fairness, treatment effectiveness or clinician-facing explanation quality. The controlled classifier is not a medical language-model benchmark. Formal properties apply only to the specified model and assumptions. Fault injection cannot establish comprehensive security. Real-model, linked-cohort, external and prospective validation require separate protocols, permissions and resources. Review actual outputs after execution and correct demonstrated defects without selecting on Test.
 
 Method lineage: approved MMAI Blueprint V9, Part I MMAI12 and retained A08, formal workflow verification, fault injection, mechanistic interpretation and B008 conformal/causal extensions. This independent teaching design does not reproduce research-advert findings.

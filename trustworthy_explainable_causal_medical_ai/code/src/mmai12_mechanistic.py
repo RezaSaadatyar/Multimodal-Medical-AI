@@ -69,11 +69,13 @@ def margin(logits, y):
 
 # ============================= 05. Patch effects =============================
 def patch_effects(model, clean, corrupt, y, seed=7):
-    """Paired logit-margin changes; controls use same position and shape."""
+    """Paired margin changes, with a different-case shuffle when possible."""
     if clean.shape != corrupt.shape or len(clean) != len(y):
         raise ValueError("Paired fixtures must align")
     generator = torch.Generator().manual_seed(seed)
-    perm = torch.randperm(len(y), generator=generator)
+    order = torch.randperm(len(y), generator=generator)
+    permutation = torch.empty_like(order)
+    permutation[order] = order.roll(1)
     records = []
     with torch.no_grad():
         logits, states = model(clean, return_states=True)
@@ -82,9 +84,11 @@ def patch_effects(model, clean, corrupt, y, seed=7):
         contrast = original-damaged
         for layer in ("embedding", "block"):
             for pos in range(clean.shape[1]):
-                for control, source in [("clean", states[layer][:, pos]),
-                                        ("shuffled", states[layer][perm, pos]),
-                                        ("zero", torch.zeros_like(states[layer][:, pos]))]:
+                activation = states[layer][:, pos]
+                controls = [("clean", activation), ("zero", torch.zeros_like(activation))]
+                if len(y) > 1:
+                    controls.insert(1, ("shuffled", activation[permutation]))
+                for control, source in controls:
                     patched = margin(model(corrupt, patch=(layer, pos, source)), y)
                     effect = patched-damaged
                     for i in range(len(y)):

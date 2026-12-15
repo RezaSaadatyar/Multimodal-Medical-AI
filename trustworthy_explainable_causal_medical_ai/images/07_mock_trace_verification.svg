@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="335" viewBox="0 0 1220 335" role="img" aria-labelledby="title desc">
+  <title id="title">Finite proof and trace monitoring</title>
+  <desc id="desc">Both analyses use explicit mock states and action labels. Finite specification. State, action and authority. Eligibility and attempt budget. Exhaustive reachability. Explore all reachable states. Report witnesses and ranking. Observed trace review. Check transitions and invariants. Record first violation. Proof scope is the finite model. Observed traces provide evidence for the scenarios they contain.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #233956; }
+    .title { font-size: 34px; font-weight: 700; fill: #102544; }
+    .intro { font-size: 18px; }
+    .card { font-size: 20px; font-weight: 700; fill: #102544; }
+    .body { font-size: 16px; }
+    .note { font-size: 16px; fill: #234264; }
+  </style>
+  <rect width="1220" height="335" rx="16" fill="#fff"/>
+  <rect x="1" y="1" width="1218" height="333" rx="15" fill="none" stroke="#bacbdd"/>
+  <rect x="42" y="30" width="38" height="5" rx="2.5" fill="#007b71"/>
+  <text x="42" y="77" class="title">Finite proof and trace monitoring</text>
+  <text x="42" y="106" class="intro">Both analyses use explicit mock states and action labels.</text>
+  <g>
+    <rect x="42" y="135" width="352" height="125" rx="12" fill="#edf5fc" stroke="#bdcfdf"/>
+    <text x="62" y="168" class="card">Finite specification</text>
+    <text x="62" y="203" class="body">State, action and authority</text>
+    <text x="62" y="229" class="body">Eligibility and attempt budget</text>
+    <rect x="434" y="135" width="352" height="125" rx="12" fill="#ecf8f6" stroke="#b1d5ce"/>
+    <text x="454" y="168" class="card">Exhaustive reachability</text>
+    <text x="454" y="203" class="body">Explore all reachable states</text>
+    <text x="454" y="229" class="body">Report witnesses and ranking</text>
+    <rect x="826" y="135" width="352" height="125" rx="12" fill="#f2f6fc" stroke="#cbd6e7"/>
+    <text x="846" y="168" class="card">Observed trace review</text>
+    <text x="846" y="203" class="body">Check transitions and invariants</text>
+    <text x="846" y="229" class="body">Record first violation</text>
+  </g>
+  <line x1="42" x2="1178" y1="283" y2="283" stroke="#cdd9e6"/>
+  <text x="42" y="308" class="note">Proof scope is the finite model. Observed traces provide evidence for the scenarios they contain.</text>
+</svg>

@@ -80,8 +80,15 @@ def constrained_counterfactual(model, x, mutable=(0, 1), radius=2., grid=21):
     Failed cases remain in the denominator.
     """
     x = np.asarray(x, dtype=np.float32)
-    if x.ndim != 1 or len(mutable) != 2 or len(set(mutable)) != 2:
-        raise ValueError("Expected one feature vector and two mutable indices")
+    if x.ndim != 1 or not np.isfinite(x).all():
+        raise ValueError("Expected one finite feature vector")
+    if len(mutable) != 2 or len(set(mutable)) != 2 or any(
+        not isinstance(index, (int, np.integer)) or not 0 <= index < len(x)
+        for index in mutable
+    ):
+        raise ValueError("Expected two distinct feature indices")
+    if not np.isfinite(radius) or radius <= 0 or grid < 2:
+        raise ValueError("Expected a positive radius and at least two grid points")
     delta = np.linspace(-radius, radius, grid)
     mesh = np.array(np.meshgrid(delta, delta)).reshape(2, -1).T
     candidates = np.tile(x, (len(mesh), 1))
@@ -96,3 +103,4 @@ def constrained_counterfactual(model, x, mutable=(0, 1), radius=2., grid=21):
     distance = np.linalg.norm(candidates-x, axis=1)
     idx = np.argmin(np.where(valid, distance, np.inf))
     return candidates[idx], float(distance[idx])
+

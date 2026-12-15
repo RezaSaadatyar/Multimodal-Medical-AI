@@ -47,8 +47,8 @@ def temperature_fit(y, p):
 
 # =========================== 03. Apply temperature ===========================
 def apply_temperature(p, temperature):
-    if temperature <= 0:
-        raise ValueError("Temperature must be positive")
+    if not np.isfinite(temperature) or temperature <= 0:
+        raise ValueError("Temperature must be finite and positive")
     return expit(logit(np.clip(p, 1e-6, 1-1e-6))/temperature)
 
 
@@ -83,22 +83,25 @@ def fit_member(x, y, seed, epochs=45):
 # ============================ 06. Predict member =============================
 def predict_member(model, x, stochastic=False):
     """Only dropout layers are enabled for stochastic inference."""
-    model.eval()
-    if stochastic:
-        for layer in model.modules():
-            if isinstance(layer, nn.Dropout):
-                layer.train()
-    with torch.no_grad():
-        p = torch.sigmoid(model(torch.as_tensor(x, dtype=torch.float32))).numpy()
-    model.eval()
-    return p
+    modes = [(layer, layer.training) for layer in model.modules()]
+    try:
+        model.eval()
+        if stochastic:
+            for layer, _ in modes:
+                if isinstance(layer, nn.Dropout):
+                    layer.train()
+        with torch.no_grad():
+            return torch.sigmoid(model(torch.as_tensor(x, dtype=torch.float32))).numpy()
+    finally:
+        for layer, training in modes:
+            layer.training = training
 
 
 # ============================== 07. Uncertainty ==============================
 def uncertainty(samples):
     """Bernoulli predictive entropy and mutual-information proxy, in nats."""
     samples = np.asarray(samples, dtype=float)
-    if samples.ndim != 2 or not np.isfinite(samples).all() or (
+    if samples.ndim != 2 or not samples.size or not np.isfinite(samples).all() or (
         (samples < 0) | (samples > 1)).any():
         raise ValueError("Expected member-by-record probabilities")
     def entropy(p):
@@ -107,3 +110,4 @@ def uncertainty(samples):
     mean = samples.mean(axis=0)
     expected = entropy(samples).mean(axis=0)
     return mean, entropy(mean), expected, np.maximum(0, entropy(mean)-expected)
+

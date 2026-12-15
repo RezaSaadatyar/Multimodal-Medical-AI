@@ -93,8 +93,10 @@ def explore(guarded=True):
 # ============================= 05. Monitor trace =============================
 def monitor_trace(states, actions):
     """Observed-trace property monitor, not proof over unobserved traces."""
-    if len(states) != len(actions)+1:
+    if len(states) != len(actions) + 1:
         raise ValueError("Trace must include initial and final states")
+    if any(action not in ACTIONS for action in actions):
+        raise ValueError("Trace contains an unknown action")
     findings = []
     for i, s in enumerate(states):
         findings.extend((i, prop) for prop in violations(s))
@@ -102,9 +104,20 @@ def monitor_trace(states, actions):
             before = states[i-1]
             if before.terminal != "open" and s != before:
                 findings.append((i, "terminal_immutability"))
-            if before.terminal == "open" and s.terminal == "open" and (
-                s.attempts != before.attempts+1
-            ):
+            action = actions[i - 1]
+            if s.delegated != before.delegated:
+                findings.append((i, "authority_immutability"))
+            if before.terminal != "open":
+                continue
+            if action == "abstain":
+                if s.terminal != "abstained" or s.attempts != before.attempts:
+                    findings.append((i, "abstention_transition"))
+            elif before.attempts >= MAX_ATTEMPTS:
+                if s.terminal != "escalated" or s.attempts != before.attempts:
+                    findings.append((i, "budget_exhaustion_transition"))
+            elif s.attempts != before.attempts + 1 or (
+                action == "release" and s.terminal not in {"released", "abstained"}
+            ) or (action != "release" and s.terminal != "open"):
                 findings.append((i, "progress"))
     return findings
 
@@ -138,3 +151,4 @@ def scenario_actions():
     yield from product(ACTIONS, repeat=2)
     yield ("retrieve_valid", "write_memory", "adapt", "release")
     yield ("retrieve_valid", "retrieve_conflict", "release")
+

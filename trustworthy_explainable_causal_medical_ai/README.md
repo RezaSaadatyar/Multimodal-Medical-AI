@@ -2,7 +2,7 @@
 
 MMAI12 | Presented by Reza Saadatyar (2026).
 
-**Status:** Initial scientific implementation for an independent synthetic teaching route. Full notebook execution, assessment of generated evidence and optional real-data/model integration are pending. No clinical results are claimed.
+**Status:** Implemented and reviewed at source level for an independent synthetic teaching route. Notebook execution, test execution and assessment of generated evidence are pending. No clinical results are claimed.
 
 ![MMAI12 conceptual overview](images/00_mmai12_overview.svg)
 
@@ -43,7 +43,7 @@ No full notebook execution or scientific validation has been performed. Figures 
 
 - [code/notebooks/](code/notebooks/): eight numbered scientific notebooks.
 - [code/src/](code/src/): reusable scientific modules.
-- [images/](images/): overview, eight notebook-opening SVGs and the supplementary controlled token-model diagram.
+- [images/](images/): overview, eight notebook-opening SVGs, eight explanations of individual methods and the controlled token-model architecture.
 - [output/](output/): stage-owned flat files produced on execution. Every stage writes `NN_metrics.csv` and `NN_config.json`; other artefacts are listed in the scientific document.
 
 Reruns replace owned current files. No experimental outputs, restricted data or weights are distributed.
