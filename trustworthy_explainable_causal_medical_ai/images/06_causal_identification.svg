@@ -1,37 +1,184 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="335" viewBox="0 0 1220 335" role="img" aria-labelledby="title desc">
-  <title id="title">Synthetic treatment-effect identification</title>
-  <desc id="desc">The generator retains a known individual effect for evaluation. Time zero. Baseline X precedes exposure A. Measure fixed endpoint Y later. Cross-fitting. Fit nuisances outside the fold. Combine via g-computation/IPW/AIPW. Known-truth comparison. Check bias, balance and overlap. Assess CATE on independent units. Hidden confounding and weak overlap alter identification or precision even with the same estimators.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">SYNTHETIC TREATMENT-EFFECT IDENTIFICATION</title>
+  <desc id="figure-description">MMAI12.06 | Time zero, cross-fitting and known-truth comparisons. Compare identified and sensitivity scenarios against simulator truth and keep ATE and CATE assessments distinct. Design schematic. Identification depends on consistency, exchangeability and positivity in the stated simulation.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D" />
+    </marker>
+  </defs>
   <style>
-    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #233956; }
-    .title { font-size: 34px; font-weight: 700; fill: #102544; }
-    .intro { font-size: 18px; }
-    .card { font-size: 20px; font-weight: 700; fill: #102544; }
-    .body { font-size: 16px; }
-    .note { font-size: 16px; fill: #234264; }
-  </style>
-  <rect width="1220" height="335" rx="16" fill="#fff"/>
-  <rect x="1" y="1" width="1218" height="333" rx="15" fill="none" stroke="#bacbdd"/>
-  <rect x="42" y="30" width="38" height="5" rx="2.5" fill="#007b71"/>
-  <text x="42" y="77" class="title">Synthetic treatment-effect identification</text>
-  <text x="42" y="106" class="intro">The generator retains a known individual effect for evaluation.</text>
-  <g>
-    <rect x="42" y="135" width="352" height="125" rx="12" fill="#edf5fc" stroke="#bdcfdf"/>
-    <text x="62" y="168" class="card">Time zero</text>
-    <text x="62" y="203" class="body">Baseline X precedes exposure A</text>
-    <text x="62" y="229" class="body">Measure fixed endpoint Y later</text>
-    <rect x="434" y="135" width="352" height="125" rx="12" fill="#ecf8f6" stroke="#b1d5ce"/>
-    <text x="454" y="168" class="card">Cross-fitting</text>
-    <text x="454" y="203" class="body">Fit nuisances outside the fold</text>
-    <text x="454" y="229" class="body">Combine via g-computation/IPW/AIPW</text>
-    <rect x="826" y="135" width="352" height="125" rx="12" fill="#f2f6fc" stroke="#cbd6e7"/>
-    <text x="846" y="168" class="card">Known-truth comparison</text>
-    <text x="846" y="203" class="body">Check bias, balance and overlap</text>
-    <text x="846" y="229" class="body">Assess CATE on independent units</text>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; }
+    .main-title { font-size: 23px; font-weight: 700; fill: #173453; }
+    .subtitle { font-size: 15px; font-weight: 400; fill: #54738A; }
+    .source-heading { font-size: 11.5px; font-weight: 700; fill: #53738A; }
+    .source-label { font-size: 13px; font-weight: 400; fill: #173453; }
+    .context-heading { font-size: 15px; font-weight: 700; fill: #173453; }
+    .context-body { font-size: 13.5px; font-weight: 400; fill: #506C7E; }
+    .section-label { font-size: 13.2px; font-weight: 700; fill: #FFFFFF; }
+    .focus-heading { font-size: 16.5px; font-weight: 700; fill: #173453; }
+    .focus-body { font-size: 13.1px; font-weight: 400; fill: #506C7E; }
+    .qualification { font-size: 11.5px; font-weight: 700; fill: #506C7E; }
+    .card-heading { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+    .card-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .chart-label { font-size: 11.8px; font-weight: 400; fill: #506C7E; }
+    .note { font-size: 12.1px; font-weight: 700; fill: #173453; }
+    .note-icon { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    .step-id { font-size: 12.5px; font-weight: 700; fill: #506C7E; }
+    .step-title { font-size: 15px; font-weight: 700; fill: #173453; }
+    .step-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .terminal-id { font-size: 12.5px; font-weight: 700; fill: #DBF2EF; }
+    .terminal-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+    .terminal-body { font-size: 12.1px; font-weight: 400; fill: #DBF2EF; }
+    .footer { font-size: 13.3px; font-weight: 400; fill: #54738A; }
+</style>
+  <g id="band-0-header">
+    <rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0" id="canvas" />
+    <text id="text-001" x="30" y="38" text-anchor="start" class="main-title">SYNTHETIC TREATMENT-EFFECT IDENTIFICATION</text>
+    <text id="text-002" x="30" y="67" text-anchor="start" class="subtitle">MMAI12.06 | Time zero, cross-fitting and known-truth comparisons</text>
   </g>
-  <g fill="none" stroke="#346e80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M 400 198 H 423 M 417 191 L 424 198 L 417 205"/>
-    <path d="M 792 198 H 815 M 809 191 L 816 198 L 809 205"/>
+  <g id="band-1-context">
+    <rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="context-container" />
+    <g id="source-schematic">
+      <path d="M84 124h23v23H84z M60 179h23v23H60z M110 179h23v23h-23z" fill="#D9E7F1" stroke="#7298B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M91 148l-16 30 M102 148l18 30 M84 190h25" fill="none" stroke="#7298B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="text-003" x="153" y="110" text-anchor="start" class="source-heading">SYNTHETIC SOURCE</text>
+      <text id="text-004" x="153" y="157" text-anchor="start" class="source-label">Synthetic exposure units</text>
+      <text id="text-005" x="153" y="182" text-anchor="start" class="source-label">Known effect function</text>
+      <text id="text-006" x="153" y="207" text-anchor="start" class="source-label">One observation per unit</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" text-anchor="start" class="context-heading">Target question</text>
+      <text id="text-008" x="358" y="148" text-anchor="start" class="context-body">Baseline precedes exposure</text>
+      <text id="text-009" x="358" y="174" text-anchor="start" class="context-body">Outcome is measured later</text>
+      <text id="text-010" x="358" y="200" text-anchor="start" class="context-body">Sample average treatment effect</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="798" y="115" text-anchor="start" class="context-heading">Estimation</text>
+      <text id="text-012" x="798" y="148" text-anchor="start" class="context-body">Five-fold cross-fitting</text>
+      <text id="text-013" x="798" y="174" text-anchor="start" class="context-body">Clip propensities to [0.03, 0.97]</text>
+      <text id="text-014" x="798" y="200" text-anchor="start" class="context-body">Compare g-computation, IPW, AIPW</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1238" y="115" text-anchor="start" class="context-heading">Sensitivity</text>
+      <text id="text-016" x="1238" y="148" text-anchor="start" class="context-body">Simulate hidden confounding</text>
+      <text id="text-017" x="1238" y="174" text-anchor="start" class="context-body">Stress weak overlap</text>
+      <text id="text-018" x="1238" y="200" text-anchor="start" class="context-body">Compare held-out conditional effects</text>
+    </g>
   </g>
-  <line x1="42" x2="1178" y1="283" y2="283" stroke="#cdd9e6"/>
-  <text x="42" y="308" class="note">Hidden confounding and weak overlap alter identification or precision even with the same estimators.</text>
+  <g id="band-2-analysis">
+    <rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5" id="analysis-container" />
+    <g id="analysis-focus">
+      <rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5" id="analysis-label" />
+      <text id="text-019" x="157" y="293" text-anchor="middle" class="section-label">CAUSAL IDENTIFICATION</text>
+      <rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5" id="focus-card" />
+      <text id="text-020" x="54" y="344" text-anchor="start" class="focus-heading">Analysis focus</text>
+      <text id="text-021" x="54" y="389" text-anchor="start" class="focus-body">Define time zero up front</text>
+      <text id="text-022" x="54" y="416" text-anchor="start" class="focus-body">Fit outcome and exposure</text>
+      <text id="text-023" x="54" y="443" text-anchor="start" class="focus-body">Compare with simulator truth</text>
+      <text id="text-024" x="54" y="470" text-anchor="start" class="focus-body">Audit overlap and balance</text>
+      <text id="text-025" x="54" y="508" text-anchor="start" class="qualification">Known-effect simulation</text>
+    </g>
+    <g id="evidence-panel-1">
+      <rect x="292" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 292 305 V 284 Q 292 272 304 272 H 727.333 Q 739.333 272 739.333 284 V 305 Z" fill="#174B70" />
+      <text id="text-026" x="515.667" y="294" text-anchor="middle" class="card-heading">Baseline confounding structure</text>
+      <path d="M 479.667 377 L 407.667 406" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="344.667" y="412" width="126" height="44" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-027" x="407.667" y="438" text-anchor="middle" class="qualification">Exposure A</text>
+      <path d="M 551.667 377 L 623.667 406" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="560.667" y="412" width="126" height="44" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-028" x="623.667" y="438" text-anchor="middle" class="qualification">Outcome Y</text>
+      <rect x="442.667" y="329" width="146" height="44" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-029" x="515.667" y="355" text-anchor="middle" class="qualification">Baseline X</text>
+      <path d="M 475.667 434 H 554.667" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <text id="text-030" x="307" y="481" text-anchor="start" class="card-body">Shown for the identified scenario.</text>
+      <text id="text-031" x="307" y="501" text-anchor="start" class="card-body">The hidden scenario adds an unobserved common cause.</text>
+    </g>
+    <g id="evidence-panel-2">
+      <rect x="753.333" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 753.333 305 V 284 Q 753.333 272 765.333 272 H 1188.67 Q 1200.67 272 1200.67 284 V 305 Z" fill="#174B70" />
+      <text id="text-032" x="977" y="294" text-anchor="middle" class="card-heading">Cross-fitted nuisance estimation</text>
+      <rect x="767.333" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-033" x="830.556" y="380.5" text-anchor="middle" class="qualification">Fit folds</text>
+      <text id="text-034" x="830.556" y="398.5" text-anchor="middle" class="chart-label">Fit nuisances</text>
+      <path d="M 897.778 385.5 H 909.778" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="913.778" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-035" x="977" y="380.5" text-anchor="middle" class="qualification">Held-out fold</text>
+      <text id="text-036" x="977" y="398.5" text-anchor="middle" class="chart-label">Score nuisances</text>
+      <path d="M 1044.22 385.5 H 1056.22" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1060.22" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-037" x="1123.44" y="380.5" text-anchor="middle" class="qualification">Pool scores</text>
+      <text id="text-038" x="1123.44" y="398.5" text-anchor="middle" class="chart-label">Sample ATE</text>
+      <text id="text-039" x="768.333" y="463" text-anchor="start" class="card-body">Every unit is scored out of its own fitting fold.</text>
+      <text id="text-040" x="768.333" y="483" text-anchor="start" class="card-body">The simulator truth is reserved for assessment.</text>
+    </g>
+    <g id="evidence-panel-3">
+      <rect x="1214.67" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 1214.67 305 V 284 Q 1214.67 272 1226.67 272 H 1650 Q 1662 272 1662 284 V 305 Z" fill="#174B70" />
+      <text id="text-041" x="1438.33" y="294" text-anchor="middle" class="card-heading">Diagnostics and scope</text>
+      <rect x="1228.67" y="328" width="419.333" height="31" rx="3" fill="#F7FAFD" stroke="none" stroke-width="0" />
+      <text id="text-042" x="1238.67" y="348" text-anchor="start" class="qualification">Overlap</text>
+      <text id="text-043" x="1373.67" y="348" text-anchor="start" class="card-body">Propensity and effective sample size</text>
+      <rect x="1228.67" y="360" width="419.333" height="31" rx="3" fill="#EDF6FB" stroke="none" stroke-width="0" />
+      <text id="text-044" x="1238.67" y="380" text-anchor="start" class="qualification">Balance</text>
+      <text id="text-045" x="1373.67" y="380" text-anchor="start" class="card-body">Covariate differences after weighting</text>
+      <rect x="1228.67" y="392" width="419.333" height="31" rx="3" fill="#F7FAFD" stroke="none" stroke-width="0" />
+      <text id="text-046" x="1238.67" y="412" text-anchor="start" class="qualification">Sensitivity</text>
+      <text id="text-047" x="1373.67" y="412" text-anchor="start" class="card-body">Hidden confounding and weak overlap</text>
+      <rect x="1228.67" y="424" width="419.333" height="31" rx="3" fill="#EDF6FB" stroke="none" stroke-width="0" />
+      <text id="text-048" x="1238.67" y="444" text-anchor="start" class="qualification">Heterogeneity</text>
+      <text id="text-049" x="1373.67" y="444" text-anchor="start" class="card-body">T- and DR-learner CATE on held-out units</text>
+      <text id="text-050" x="1229.67" y="487" text-anchor="start" class="card-body">CATE denotes a conditional average treatment effect.</text>
+    </g>
+    <g id="scientific-note">
+      <rect x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5" />
+      <circle cx="324" cy="552" r="9" fill="#23749A" />
+      <text id="text-051" x="324" y="556" text-anchor="middle" class="note-icon">i</text>
+      <text id="text-052" x="342" y="556" text-anchor="start" class="note">Design schematic. Identification depends on consistency, exchangeability and positivity in the stated simulation.</text>
+    </g>
+  </g>
+  <g id="band-3-workflow">
+    <rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="workflow-container" />
+    <g id="workflow-connectors">
+      <path d="M 346.4 679 H 360.4" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 676.8 679 H 690.8" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1007.2 679 H 1021.2" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1337.6 679 H 1351.6" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+    </g>
+    <g id="workflow-nodes">
+      <g id="workflow-node-1">
+        <rect x="38" y="613" width="302.4" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8" />
+        <text id="text-053" x="189.2" y="636" text-anchor="middle" class="terminal-id">INPUT</text>
+        <text id="text-054" x="189.2" y="662" text-anchor="middle" class="terminal-title">Synthetic cohort</text>
+        <text id="text-055" x="189.2" y="684" text-anchor="middle" class="terminal-body">Baseline, exposure and outcome</text>
+      </g>
+      <g id="workflow-node-2">
+        <rect x="368.4" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-056" x="519.6" y="636" text-anchor="middle" class="step-id">01</text>
+        <text id="text-057" x="519.6" y="662" text-anchor="middle" class="step-title">Define estimand</text>
+        <text id="text-058" x="519.6" y="684" text-anchor="middle" class="step-body">Fix the exposure and time zero</text>
+      </g>
+      <g id="workflow-node-3">
+        <rect x="698.8" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-059" x="850" y="636" text-anchor="middle" class="step-id">02</text>
+        <text id="text-060" x="850" y="662" text-anchor="middle" class="step-title">Cross-fit</text>
+        <text id="text-061" x="850" y="684" text-anchor="middle" class="step-body">Train nuisance functions</text>
+      </g>
+      <g id="workflow-node-4">
+        <rect x="1029.2" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-062" x="1180.4" y="636" text-anchor="middle" class="step-id">03</text>
+        <text id="text-063" x="1180.4" y="662" text-anchor="middle" class="step-title">Compare with truth</text>
+        <text id="text-064" x="1180.4" y="684" text-anchor="middle" class="step-body">Effect recovery and sensitivity</text>
+      </g>
+      <g id="workflow-node-5">
+        <rect x="1359.6" y="613" width="302.4" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8" />
+        <text id="text-065" x="1510.8" y="636" text-anchor="middle" class="terminal-id">OUTPUT</text>
+        <text id="text-066" x="1510.8" y="662" text-anchor="middle" class="terminal-title">Causal evidence</text>
+        <text id="text-067" x="1510.8" y="684" text-anchor="middle" class="terminal-body">Effect and balance summaries</text>
+      </g>
+    </g>
+  </g>
+  <g id="band-4-summary">
+    <text id="text-068" x="30" y="792" text-anchor="start" class="footer">Compare identified and sensitivity scenarios against simulator truth and keep ATE and CATE assessments distinct.</text>
+  </g>
 </svg>

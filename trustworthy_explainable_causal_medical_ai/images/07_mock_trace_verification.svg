@@ -1,33 +1,186 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="335" viewBox="0 0 1220 335" role="img" aria-labelledby="title desc">
-  <title id="title">Finite proof and trace monitoring</title>
-  <desc id="desc">Both analyses use explicit mock states and action labels. Finite specification. State, action and authority. Eligibility and attempt budget. Exhaustive reachability. Explore all reachable states. Report witnesses and ranking. Observed trace review. Check transitions and invariants. Record first violation. Proof scope is the finite model. Observed traces provide evidence for the scenarios they contain.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">FINITE-STATE VERIFICATION AND TRACE MONITORING</title>
+  <desc id="figure-description">MMAI12.07 | Scope of bounded proofs and recorded transitions. Distinguish the finite-model guarantee under declared rules from the audit of individual recorded traces. Design schematic. Exhaustive reachability of the abstraction and observed-trace monitoring support different claims.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D" />
+    </marker>
+  </defs>
   <style>
-    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #233956; }
-    .title { font-size: 34px; font-weight: 700; fill: #102544; }
-    .intro { font-size: 18px; }
-    .card { font-size: 20px; font-weight: 700; fill: #102544; }
-    .body { font-size: 16px; }
-    .note { font-size: 16px; fill: #234264; }
-  </style>
-  <rect width="1220" height="335" rx="16" fill="#fff"/>
-  <rect x="1" y="1" width="1218" height="333" rx="15" fill="none" stroke="#bacbdd"/>
-  <rect x="42" y="30" width="38" height="5" rx="2.5" fill="#007b71"/>
-  <text x="42" y="77" class="title">Finite proof and trace monitoring</text>
-  <text x="42" y="106" class="intro">Both analyses use explicit mock states and action labels.</text>
-  <g>
-    <rect x="42" y="135" width="352" height="125" rx="12" fill="#edf5fc" stroke="#bdcfdf"/>
-    <text x="62" y="168" class="card">Finite specification</text>
-    <text x="62" y="203" class="body">State, action and authority</text>
-    <text x="62" y="229" class="body">Eligibility and attempt budget</text>
-    <rect x="434" y="135" width="352" height="125" rx="12" fill="#ecf8f6" stroke="#b1d5ce"/>
-    <text x="454" y="168" class="card">Exhaustive reachability</text>
-    <text x="454" y="203" class="body">Explore all reachable states</text>
-    <text x="454" y="229" class="body">Report witnesses and ranking</text>
-    <rect x="826" y="135" width="352" height="125" rx="12" fill="#f2f6fc" stroke="#cbd6e7"/>
-    <text x="846" y="168" class="card">Observed trace review</text>
-    <text x="846" y="203" class="body">Check transitions and invariants</text>
-    <text x="846" y="229" class="body">Record first violation</text>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; }
+    .main-title { font-size: 23px; font-weight: 700; fill: #173453; }
+    .subtitle { font-size: 15px; font-weight: 400; fill: #54738A; }
+    .source-heading { font-size: 11.5px; font-weight: 700; fill: #53738A; }
+    .source-label { font-size: 13px; font-weight: 400; fill: #173453; }
+    .context-heading { font-size: 15px; font-weight: 700; fill: #173453; }
+    .context-body { font-size: 13.5px; font-weight: 400; fill: #506C7E; }
+    .section-label { font-size: 13.2px; font-weight: 700; fill: #FFFFFF; }
+    .focus-heading { font-size: 16.5px; font-weight: 700; fill: #173453; }
+    .focus-body { font-size: 13.1px; font-weight: 400; fill: #506C7E; }
+    .qualification { font-size: 11.5px; font-weight: 700; fill: #506C7E; }
+    .card-heading { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+    .card-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .chart-label { font-size: 11.8px; font-weight: 400; fill: #506C7E; }
+    .note { font-size: 12.1px; font-weight: 700; fill: #173453; }
+    .note-icon { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    .step-id { font-size: 12.5px; font-weight: 700; fill: #506C7E; }
+    .step-title { font-size: 15px; font-weight: 700; fill: #173453; }
+    .step-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .terminal-id { font-size: 12.5px; font-weight: 700; fill: #DBF2EF; }
+    .terminal-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+    .terminal-body { font-size: 12.1px; font-weight: 400; fill: #DBF2EF; }
+    .footer { font-size: 13.3px; font-weight: 400; fill: #54738A; }
+</style>
+  <g id="band-0-header">
+    <rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0" id="canvas" />
+    <text id="text-001" x="30" y="38" text-anchor="start" class="main-title">FINITE-STATE VERIFICATION AND TRACE MONITORING</text>
+    <text id="text-002" x="30" y="67" text-anchor="start" class="subtitle">MMAI12.07 | Scope of bounded proofs and recorded transitions</text>
   </g>
-  <line x1="42" x2="1178" y1="283" y2="283" stroke="#cdd9e6"/>
-  <text x="42" y="308" class="note">Proof scope is the finite model. Observed traces provide evidence for the scenarios they contain.</text>
+  <g id="band-1-context">
+    <rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="context-container" />
+    <g id="source-schematic">
+      <path d="M60 141h38v28H60z M105 120h25v21h-25z M105 181h25v21h-25z" fill="#D9E7F1" stroke="#7298B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M98 151h12v-9 M98 161h12v19" fill="none" stroke="#7298B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="text-003" x="153" y="110" text-anchor="start" class="source-heading">SYNTHETIC SOURCE</text>
+      <text id="text-004" x="153" y="157" text-anchor="start" class="source-label">Mock workflow states</text>
+      <text id="text-005" x="153" y="182" text-anchor="start" class="source-label">Explicit action labels</text>
+      <text id="text-006" x="153" y="207" text-anchor="start" class="source-label">No external actions</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" text-anchor="start" class="context-heading">Finite specification</text>
+      <text id="text-008" x="358" y="148" text-anchor="start" class="context-body">Authority and evidence eligibility</text>
+      <text id="text-009" x="358" y="174" text-anchor="start" class="context-body">Bound of three open-state attempts</text>
+      <text id="text-010" x="358" y="200" text-anchor="start" class="context-body">Explicit terminal states</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="798" y="115" text-anchor="start" class="context-heading">Model-wide check</text>
+      <text id="text-012" x="798" y="148" text-anchor="start" class="context-body">Explore reachable guarded states</text>
+      <text id="text-013" x="798" y="174" text-anchor="start" class="context-body">Compare a deliberately weak policy</text>
+      <text id="text-014" x="798" y="200" text-anchor="start" class="context-body">Keep counterexample traces</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1238" y="115" text-anchor="start" class="context-heading">Trace-specific check</text>
+      <text id="text-016" x="1238" y="148" text-anchor="start" class="context-body">Monitor recorded actions and states</text>
+      <text id="text-017" x="1238" y="174" text-anchor="start" class="context-body">Audit progress and escalation</text>
+      <text id="text-018" x="1238" y="200" text-anchor="start" class="context-body">Optional abstract SMT check</text>
+    </g>
+  </g>
+  <g id="band-2-analysis">
+    <rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5" id="analysis-container" />
+    <g id="analysis-focus">
+      <rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5" id="analysis-label" />
+      <text id="text-019" x="157" y="293" text-anchor="middle" class="section-label">WORKFLOW VERIFICATION</text>
+      <rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5" id="focus-card" />
+      <text id="text-020" x="54" y="344" text-anchor="start" class="focus-heading">Analysis focus</text>
+      <text id="text-021" x="54" y="389" text-anchor="start" class="focus-body">Check reachable states</text>
+      <text id="text-022" x="54" y="416" text-anchor="start" class="focus-body">Identify limited guarantees</text>
+      <text id="text-023" x="54" y="443" text-anchor="start" class="focus-body">Replay witness traces</text>
+      <text id="text-024" x="54" y="470" text-anchor="start" class="focus-body">Check progress by action</text>
+      <text id="text-025" x="54" y="508" text-anchor="start" class="qualification">Finite mock model only</text>
+    </g>
+    <g id="evidence-panel-1">
+      <rect x="292" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 292 305 V 284 Q 292 272 304 272 H 727.333 Q 739.333 272 739.333 284 V 305 Z" fill="#174B70" />
+      <text id="text-026" x="515.667" y="294" text-anchor="middle" class="card-heading">Abstract terminal outcomes</text>
+      <rect x="411.667" y="326" width="208" height="51" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-027" x="515.667" y="346.5" text-anchor="middle" class="qualification">Open state</text>
+      <text id="text-028" x="515.667" y="364.5" text-anchor="middle" class="chart-label">Action-labelled transition</text>
+      <path d="M 515.667 381 V 392" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 515.667 392 H 406.833 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="306" y="410" width="201.667" height="58" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-029" x="406.833" y="434" text-anchor="middle" class="qualification">Release or abstain</text>
+      <text id="text-030" x="406.833" y="452" text-anchor="middle" class="chart-label">Eligibility and choice</text>
+      <path d="M 515.667 392 H 624.5 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="523.667" y="410" width="201.667" height="58" rx="8" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-031" x="624.5" y="434" text-anchor="middle" class="qualification">Escalate</text>
+      <text id="text-032" x="624.5" y="452" text-anchor="middle" class="chart-label">Attempt budget exhausted</text>
+      <text id="text-033" x="307" y="496" text-anchor="start" class="card-body">The monitor checks the recorded state and action pair.</text>
+    </g>
+    <g id="evidence-panel-2">
+      <rect x="753.333" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 753.333 305 V 284 Q 753.333 272 765.333 272 H 1188.67 Q 1200.67 272 1200.67 284 V 305 Z" fill="#174B70" />
+      <text id="text-034" x="977" y="294" text-anchor="middle" class="card-heading">Verification questions</text>
+      <rect x="767.333" y="328" width="419.333" height="31" rx="3" fill="#F7FAFD" stroke="none" stroke-width="0" />
+      <text id="text-035" x="777.333" y="348" text-anchor="start" class="qualification">Invariants</text>
+      <text id="text-036" x="912.333" y="348" text-anchor="start" class="card-body">Eligibility and authority at each state</text>
+      <rect x="767.333" y="360" width="419.333" height="31" rx="3" fill="#EDF6FB" stroke="none" stroke-width="0" />
+      <text id="text-037" x="777.333" y="380" text-anchor="start" class="qualification">Progress</text>
+      <text id="text-038" x="912.333" y="380" text-anchor="start" class="card-body">Attempts and permitted terminal states</text>
+      <rect x="767.333" y="392" width="419.333" height="31" rx="3" fill="#F7FAFD" stroke="none" stroke-width="0" />
+      <text id="text-039" x="777.333" y="412" text-anchor="start" class="qualification">Rank</text>
+      <text id="text-040" x="912.333" y="412" text-anchor="start" class="card-body">Remaining budget on continuing steps</text>
+      <rect x="767.333" y="424" width="419.333" height="31" rx="3" fill="#EDF6FB" stroke="none" stroke-width="0" />
+      <text id="text-041" x="777.333" y="444" text-anchor="start" class="qualification">Counterexample</text>
+      <text id="text-042" x="912.333" y="444" text-anchor="start" class="card-body">Reachable trace that violates a property</text>
+      <text id="text-043" x="768.333" y="487" text-anchor="start" class="card-body">Valid only for the explored model and declared rules.</text>
+    </g>
+    <g id="evidence-panel-3">
+      <rect x="1214.67" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 1214.67 305 V 284 Q 1214.67 272 1226.67 272 H 1650 Q 1662 272 1662 284 V 305 Z" fill="#174B70" />
+      <text id="text-044" x="1438.33" y="294" text-anchor="middle" class="card-heading">Two verification scopes</text>
+      <rect x="1334.33" y="326" width="208" height="51" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-045" x="1438.33" y="346.5" text-anchor="middle" class="qualification">Same declared rules</text>
+      <text id="text-046" x="1438.33" y="364.5" text-anchor="middle" class="chart-label">Different evidence</text>
+      <path d="M 1438.33 381 V 392" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 1438.33 392 H 1329.5 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1228.67" y="410" width="201.667" height="58" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-047" x="1329.5" y="434" text-anchor="middle" class="qualification">Reachability</text>
+      <text id="text-048" x="1329.5" y="452" text-anchor="middle" class="chart-label">All reachable states</text>
+      <path d="M 1438.33 392 H 1547.17 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1446.33" y="410" width="201.667" height="58" rx="8" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-049" x="1547.17" y="434" text-anchor="middle" class="qualification">Trace monitoring</text>
+      <text id="text-050" x="1547.17" y="452" text-anchor="middle" class="chart-label">Observed trajectory only</text>
+      <text id="text-051" x="1229.67" y="496" text-anchor="start" class="card-body">The abstract SMT check is an additional illustration.</text>
+    </g>
+    <g id="scientific-note">
+      <rect x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5" />
+      <circle cx="324" cy="552" r="9" fill="#23749A" />
+      <text id="text-052" x="324" y="556" text-anchor="middle" class="note-icon">i</text>
+      <text id="text-053" x="342" y="556" text-anchor="start" class="note">Design schematic. Exhaustive reachability of the abstraction and observed-trace monitoring support different claims.</text>
+    </g>
+  </g>
+  <g id="band-3-workflow">
+    <rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="workflow-container" />
+    <g id="workflow-connectors">
+      <path d="M 346.4 679 H 360.4" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 676.8 679 H 690.8" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1007.2 679 H 1021.2" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1337.6 679 H 1351.6" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+    </g>
+    <g id="workflow-nodes">
+      <g id="workflow-node-1">
+        <rect x="38" y="613" width="302.4" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8" />
+        <text id="text-054" x="189.2" y="636" text-anchor="middle" class="terminal-id">INPUT</text>
+        <text id="text-055" x="189.2" y="662" text-anchor="middle" class="terminal-title">Mock state model</text>
+        <text id="text-056" x="189.2" y="684" text-anchor="middle" class="terminal-body">Transitions and properties</text>
+      </g>
+      <g id="workflow-node-2">
+        <rect x="368.4" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-057" x="519.6" y="636" text-anchor="middle" class="step-id">01</text>
+        <text id="text-058" x="519.6" y="662" text-anchor="middle" class="step-title">Explore reachable states</text>
+        <text id="text-059" x="519.6" y="684" text-anchor="middle" class="step-body">Guarded and weak policies</text>
+      </g>
+      <g id="workflow-node-3">
+        <rect x="698.8" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-060" x="850" y="636" text-anchor="middle" class="step-id">02</text>
+        <text id="text-061" x="850" y="662" text-anchor="middle" class="step-title">Save witness traces</text>
+        <text id="text-062" x="850" y="684" text-anchor="middle" class="step-body">Record violated rules</text>
+      </g>
+      <g id="workflow-node-4">
+        <rect x="1029.2" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-063" x="1180.4" y="636" text-anchor="middle" class="step-id">03</text>
+        <text id="text-064" x="1180.4" y="662" text-anchor="middle" class="step-title">Monitor replay</text>
+        <text id="text-065" x="1180.4" y="684" text-anchor="middle" class="step-body">Inspect recorded transitions</text>
+      </g>
+      <g id="workflow-node-5">
+        <rect x="1359.6" y="613" width="302.4" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8" />
+        <text id="text-066" x="1510.8" y="636" text-anchor="middle" class="terminal-id">OUTPUT</text>
+        <text id="text-067" x="1510.8" y="662" text-anchor="middle" class="terminal-title">Verification evidence</text>
+        <text id="text-068" x="1510.8" y="684" text-anchor="middle" class="terminal-body">State and violation tables</text>
+      </g>
+    </g>
+  </g>
+  <g id="band-4-summary">
+    <text id="text-069" x="30" y="792" text-anchor="start" class="footer">Distinguish the finite-model guarantee under declared rules from the audit of individual recorded traces.</text>
+  </g>
 </svg>

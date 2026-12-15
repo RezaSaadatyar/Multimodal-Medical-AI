@@ -1,37 +1,187 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="335" viewBox="0 0 1220 335" role="img" aria-labelledby="title desc">
-  <title id="title">Group-disjoint evaluation</title>
-  <desc id="desc">One split assigns all rows from a fictional group to the same role. Training. Fit scaler and models. Estimate baseline prevalence. Validation. Compare Brier scores. Primary model prespecified. Held-out Test. Audit class and subgroup errors. Resample paired group differences. Calibration has a reserved independent role. Shortcut reversal is a separate stress cohort.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="816" viewBox="0 0 1700 816" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">GROUP-DISJOINT EVALUATION</title>
+  <desc id="figure-description">MMAI12.01 | Split roles, paired inference and shortcut stress. Use shared Test groups for paired comparisons and a separate synthetic cohort for shortcut sensitivity. Design schematic. The group bootstrap estimates uncertainty in the paired Brier comparison.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#245E9D" />
+    </marker>
+  </defs>
   <style>
-    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #233956; }
-    .title { font-size: 34px; font-weight: 700; fill: #102544; }
-    .intro { font-size: 18px; }
-    .card { font-size: 20px; font-weight: 700; fill: #102544; }
-    .body { font-size: 16px; }
-    .note { font-size: 16px; fill: #234264; }
-  </style>
-  <rect width="1220" height="335" rx="16" fill="#fff"/>
-  <rect x="1" y="1" width="1218" height="333" rx="15" fill="none" stroke="#bacbdd"/>
-  <rect x="42" y="30" width="38" height="5" rx="2.5" fill="#007b71"/>
-  <text x="42" y="77" class="title">Group-disjoint evaluation</text>
-  <text x="42" y="106" class="intro">One split assigns all rows from a fictional group to the same role.</text>
-  <g>
-    <rect x="42" y="135" width="352" height="125" rx="12" fill="#edf5fc" stroke="#bdcfdf"/>
-    <text x="62" y="168" class="card">Training</text>
-    <text x="62" y="203" class="body">Fit scaler and models</text>
-    <text x="62" y="229" class="body">Estimate baseline prevalence</text>
-    <rect x="434" y="135" width="352" height="125" rx="12" fill="#ecf8f6" stroke="#b1d5ce"/>
-    <text x="454" y="168" class="card">Validation</text>
-    <text x="454" y="203" class="body">Compare Brier scores</text>
-    <text x="454" y="229" class="body">Primary model prespecified</text>
-    <rect x="826" y="135" width="352" height="125" rx="12" fill="#f2f6fc" stroke="#cbd6e7"/>
-    <text x="846" y="168" class="card">Held-out Test</text>
-    <text x="846" y="203" class="body">Audit class and subgroup errors</text>
-    <text x="846" y="229" class="body">Resample paired group differences</text>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; }
+    .main-title { font-size: 23px; font-weight: 700; fill: #173453; }
+    .subtitle { font-size: 15px; font-weight: 400; fill: #54738A; }
+    .source-heading { font-size: 11.5px; font-weight: 700; fill: #53738A; }
+    .source-label { font-size: 13px; font-weight: 400; fill: #173453; }
+    .context-heading { font-size: 15px; font-weight: 700; fill: #173453; }
+    .context-body { font-size: 13.5px; font-weight: 400; fill: #506C7E; }
+    .section-label { font-size: 13.2px; font-weight: 700; fill: #FFFFFF; }
+    .focus-heading { font-size: 16.5px; font-weight: 700; fill: #173453; }
+    .focus-body { font-size: 13.1px; font-weight: 400; fill: #506C7E; }
+    .qualification { font-size: 11.5px; font-weight: 700; fill: #506C7E; }
+    .card-heading { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+    .card-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .chart-label { font-size: 11.8px; font-weight: 400; fill: #506C7E; }
+    .note { font-size: 12.1px; font-weight: 700; fill: #173453; }
+    .note-icon { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    .step-id { font-size: 12.5px; font-weight: 700; fill: #506C7E; }
+    .step-title { font-size: 15px; font-weight: 700; fill: #173453; }
+    .step-body { font-size: 12.1px; font-weight: 400; fill: #506C7E; }
+    .terminal-id { font-size: 12.5px; font-weight: 700; fill: #DBF2EF; }
+    .terminal-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+    .terminal-body { font-size: 12.1px; font-weight: 400; fill: #DBF2EF; }
+    .footer { font-size: 13.3px; font-weight: 400; fill: #54738A; }
+</style>
+  <g id="band-0-header">
+    <rect x="0" y="0" width="1700" height="816" rx="20" fill="#F4F9FD" stroke="none" stroke-width="0" id="canvas" />
+    <text id="text-001" x="30" y="38" text-anchor="start" class="main-title">GROUP-DISJOINT EVALUATION</text>
+    <text id="text-002" x="30" y="67" text-anchor="start" class="subtitle">MMAI12.01 | Split roles, paired inference and shortcut stress</text>
   </g>
-  <g fill="none" stroke="#346e80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M 400 198 H 423 M 417 191 L 424 198 L 417 205"/>
-    <path d="M 792 198 H 815 M 809 191 L 816 198 L 809 205"/>
+  <g id="band-1-context">
+    <rect x="24" y="84" width="1652" height="160" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="context-container" />
+    <g id="source-schematic">
+      <path d="M61 135h57v72H61z M73 122h57v72h-12" fill="#D9E7F1" stroke="#7298B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M72 152h35 M72 165h35 M72 178h35" fill="none" stroke="#7298B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="text-003" x="153" y="110" text-anchor="start" class="source-heading">SYNTHETIC SOURCE</text>
+      <text id="text-004" x="153" y="157" text-anchor="start" class="source-label">Fictional groups</text>
+      <text id="text-005" x="153" y="182" text-anchor="start" class="source-label">Two rows per group</text>
+      <text id="text-006" x="153" y="207" text-anchor="start" class="source-label">Shared binary label</text>
+    </g>
+    <g id="context-module-1">
+      <text id="text-007" x="358" y="115" text-anchor="start" class="context-heading">Independent unit</text>
+      <text id="text-008" x="358" y="148" text-anchor="start" class="context-body">Repeated rows belong to one group</text>
+      <text id="text-009" x="358" y="174" text-anchor="start" class="context-body">Group membership fixes its split</text>
+      <text id="text-010" x="358" y="200" text-anchor="start" class="context-body">Resample groups as units</text>
+    </g>
+    <g id="context-module-2">
+      <text id="text-011" x="798" y="115" text-anchor="start" class="context-heading">Model comparison</text>
+      <text id="text-012" x="798" y="148" text-anchor="start" class="context-body">Training prevalence baseline</text>
+      <text id="text-013" x="798" y="174" text-anchor="start" class="context-body">Signal and record logistic model</text>
+      <text id="text-014" x="798" y="200" text-anchor="start" class="context-body">Shortcut model as a control</text>
+    </g>
+    <g id="context-module-3">
+      <text id="text-015" x="1238" y="115" text-anchor="start" class="context-heading">Evaluation roles</text>
+      <text id="text-016" x="1238" y="148" text-anchor="start" class="context-body">Validation Brier comparison</text>
+      <text id="text-017" x="1238" y="174" text-anchor="start" class="context-body">Primary model prespecified</text>
+      <text id="text-018" x="1238" y="200" text-anchor="start" class="context-body">Held-out class and subgroup audits</text>
+    </g>
   </g>
-  <line x1="42" x2="1178" y1="283" y2="283" stroke="#cdd9e6"/>
-  <text x="42" y="308" class="note">Calibration has a reserved independent role. Shortcut reversal is a separate stress cohort.</text>
+  <g id="band-2-analysis">
+    <rect x="24" y="258" width="1652" height="314" rx="16" fill="#EDF6FB" stroke="#B4CFE0" stroke-width="1.5" id="analysis-container" />
+    <g id="analysis-focus">
+      <rect x="38" y="272" width="238" height="32" rx="9" fill="#173453" stroke="#173453" stroke-width="1.5" id="analysis-label" />
+      <text id="text-019" x="157" y="293" text-anchor="middle" class="section-label">STATISTICAL EVALUATION</text>
+      <rect x="38" y="312" width="238" height="215" rx="10" fill="#F7FAFD" stroke="#DFEAF0" stroke-width="1.5" id="focus-card" />
+      <text id="text-020" x="54" y="344" text-anchor="start" class="focus-heading">Analysis focus</text>
+      <text id="text-021" x="54" y="389" text-anchor="start" class="focus-body">Keep related rows together</text>
+      <text id="text-022" x="54" y="416" text-anchor="start" class="focus-body">Compare matched units</text>
+      <text id="text-023" x="54" y="443" text-anchor="start" class="focus-body">Preserve class support</text>
+      <text id="text-024" x="54" y="470" text-anchor="start" class="focus-body">Stress the shortcut separately</text>
+      <text id="text-025" x="54" y="508" text-anchor="start" class="qualification">Synthetic evaluation protocol</text>
+    </g>
+    <g id="evidence-panel-1">
+      <rect x="292" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 292 305 V 284 Q 292 272 304 272 H 727.333 Q 739.333 272 739.333 284 V 305 Z" fill="#174B70" />
+      <text id="text-026" x="515.667" y="294" text-anchor="middle" class="card-heading">Group-disjoint split</text>
+      <rect x="306" y="352" width="217.433" height="49" rx="7" fill="#D9E7F1" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-027" x="414.717" y="382" text-anchor="middle" class="qualification">55%</text>
+      <text id="text-028" x="414.717" y="425" text-anchor="middle" class="chart-label">Train</text>
+      <rect x="531.433" y="352" width="59.3" height="49" rx="7" fill="#EAF3FA" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-029" x="561.083" y="382" text-anchor="middle" class="qualification">15%</text>
+      <text id="text-030" x="561.083" y="425" text-anchor="middle" class="chart-label">Validate</text>
+      <rect x="598.733" y="352" width="59.3" height="49" rx="7" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-031" x="628.383" y="382" text-anchor="middle" class="qualification">15%</text>
+      <text id="text-032" x="628.383" y="425" text-anchor="middle" class="chart-label">Calibrate</text>
+      <rect x="666.033" y="352" width="59.3" height="49" rx="7" fill="#EDF6FB" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-033" x="695.683" y="382" text-anchor="middle" class="qualification">15%</text>
+      <text id="text-034" x="695.683" y="425" text-anchor="middle" class="chart-label">Test</text>
+      <text id="text-035" x="307" y="467" text-anchor="start" class="card-body">Percentages are the configured split proportions.</text>
+      <text id="text-036" x="307" y="487" text-anchor="start" class="card-body">Calibration is reserved for a separate role.</text>
+    </g>
+    <g id="evidence-panel-2">
+      <rect x="753.333" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 753.333 305 V 284 Q 753.333 272 765.333 272 H 1188.67 Q 1200.67 272 1200.67 284 V 305 Z" fill="#174B70" />
+      <text id="text-037" x="977" y="294" text-anchor="middle" class="card-heading">Paired Brier comparison</text>
+      <rect x="767.333" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-038" x="830.556" y="380.5" text-anchor="middle" class="qualification">Same Test units</text>
+      <text id="text-039" x="830.556" y="398.5" text-anchor="middle" class="chart-label">Two predictions</text>
+      <path d="M 897.778 385.5 H 909.778" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="913.778" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-040" x="977" y="380.5" text-anchor="middle" class="qualification">Within group</text>
+      <text id="text-041" x="977" y="398.5" text-anchor="middle" class="chart-label">Mean loss contrast</text>
+      <path d="M 1044.22 385.5 H 1056.22" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1060.22" y="352" width="126.444" height="67" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-042" x="1123.44" y="380.5" text-anchor="middle" class="qualification">Across groups</text>
+      <text id="text-043" x="1123.44" y="398.5" text-anchor="middle" class="chart-label">Paired bootstrap</text>
+      <text id="text-044" x="768.333" y="463" text-anchor="start" class="card-body">Preserve both predictions when resampling.</text>
+      <text id="text-045" x="768.333" y="483" text-anchor="start" class="card-body">Class and subgroup metrics have separate denominators.</text>
+    </g>
+    <g id="evidence-panel-3">
+      <rect x="1214.67" y="272" width="447.333" height="254" rx="12" fill="#FFFFFF" stroke="#B6CFDE" stroke-width="1.5" />
+      <path d="M 1214.67 305 V 284 Q 1214.67 272 1226.67 272 H 1650 Q 1662 272 1662 284 V 305 Z" fill="#174B70" />
+      <text id="text-046" x="1438.33" y="294" text-anchor="middle" class="card-heading">Shortcut reversal control</text>
+      <rect x="1334.33" y="326" width="208" height="51" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-047" x="1438.33" y="346.5" text-anchor="middle" class="qualification">Fixed label mechanism</text>
+      <text id="text-048" x="1438.33" y="364.5" text-anchor="middle" class="chart-label">Synthetic stress design</text>
+      <path d="M 1438.33 381 V 392" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 1438.33 392 H 1329.5 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1228.67" y="410" width="201.667" height="58" rx="8" fill="#F7FAFD" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-049" x="1329.5" y="434" text-anchor="middle" class="qualification">Development</text>
+      <text id="text-050" x="1329.5" y="452" text-anchor="middle" class="chart-label">Label-associated cue</text>
+      <path d="M 1438.33 392 H 1547.17 V 404" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <rect x="1446.33" y="410" width="201.667" height="58" rx="8" fill="#E0F2EC" stroke="#B6CFDE" stroke-width="1.2" />
+      <text id="text-051" x="1547.17" y="434" text-anchor="middle" class="qualification">Shifted cohort</text>
+      <text id="text-052" x="1547.17" y="452" text-anchor="middle" class="chart-label">Cue association reversed</text>
+      <text id="text-053" x="1229.67" y="496" text-anchor="start" class="card-body">Feature perturbation is distinct from external validation.</text>
+    </g>
+    <g id="scientific-note">
+      <rect x="301" y="540" width="1064" height="25" rx="12" fill="#E0F2EC" stroke="#D3EAE2" stroke-width="1.5" />
+      <circle cx="324" cy="552" r="9" fill="#23749A" />
+      <text id="text-054" x="324" y="556" text-anchor="middle" class="note-icon">i</text>
+      <text id="text-055" x="342" y="556" text-anchor="start" class="note">Design schematic. The group bootstrap estimates uncertainty in the paired Brier comparison.</text>
+    </g>
+  </g>
+  <g id="band-3-workflow">
+    <rect x="24" y="588" width="1652" height="174" rx="16" fill="#EAF3FA" stroke="#C7D9E6" stroke-width="2" id="workflow-container" />
+    <g id="workflow-connectors">
+      <path d="M 346.4 679 H 360.4" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 676.8 679 H 690.8" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1007.2 679 H 1021.2" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+      <path d="M 1337.6 679 H 1351.6" fill="none" stroke="#245E9D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" />
+    </g>
+    <g id="workflow-nodes">
+      <g id="workflow-node-1">
+        <rect x="38" y="613" width="302.4" height="132" rx="15" fill="#173453" stroke="#173453" stroke-width="1.8" />
+        <text id="text-056" x="189.2" y="636" text-anchor="middle" class="terminal-id">INPUT</text>
+        <text id="text-057" x="189.2" y="662" text-anchor="middle" class="terminal-title">Grouped records</text>
+        <text id="text-058" x="189.2" y="684" text-anchor="middle" class="terminal-body">Features and binary labels</text>
+      </g>
+      <g id="workflow-node-2">
+        <rect x="368.4" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-059" x="519.6" y="636" text-anchor="middle" class="step-id">01</text>
+        <text id="text-060" x="519.6" y="662" text-anchor="middle" class="step-title">Split groups</text>
+        <text id="text-061" x="519.6" y="684" text-anchor="middle" class="step-body">Assign four disjoint roles</text>
+      </g>
+      <g id="workflow-node-3">
+        <rect x="698.8" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-062" x="850" y="636" text-anchor="middle" class="step-id">02</text>
+        <text id="text-063" x="850" y="662" text-anchor="middle" class="step-title">Fit comparators</text>
+        <text id="text-064" x="850" y="684" text-anchor="middle" class="step-body">Training-only preprocessing</text>
+      </g>
+      <g id="workflow-node-4">
+        <rect x="1029.2" y="613" width="302.4" height="132" rx="15" fill="#FFFFFF" stroke="#B8CFDE" stroke-width="1.8" />
+        <text id="text-065" x="1180.4" y="636" text-anchor="middle" class="step-id">03</text>
+        <text id="text-066" x="1180.4" y="662" text-anchor="middle" class="step-title">Evaluate</text>
+        <text id="text-067" x="1180.4" y="684" text-anchor="middle" class="step-body">Paired Brier and shift stress</text>
+      </g>
+      <g id="workflow-node-5">
+        <rect x="1359.6" y="613" width="302.4" height="132" rx="15" fill="#176363" stroke="#176363" stroke-width="1.8" />
+        <text id="text-068" x="1510.8" y="636" text-anchor="middle" class="terminal-id">OUTPUT</text>
+        <text id="text-069" x="1510.8" y="662" text-anchor="middle" class="terminal-title">Evaluation evidence</text>
+        <text id="text-070" x="1510.8" y="684" text-anchor="middle" class="terminal-body">Scores and group-level comparison</text>
+      </g>
+    </g>
+  </g>
+  <g id="band-4-summary">
+    <text id="text-071" x="30" y="792" text-anchor="start" class="footer">Use shared Test groups for paired comparisons and a separate synthetic cohort for shortcut sensitivity.</text>
+  </g>
 </svg>
