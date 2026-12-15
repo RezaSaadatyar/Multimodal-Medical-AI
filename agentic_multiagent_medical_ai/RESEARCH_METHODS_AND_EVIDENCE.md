@@ -34,7 +34,7 @@ The evidence contract includes observed_at, available_at, source_id, revision, e
 
 The default shared budget is 12 attempted actions, 20 synthetic cost units, one retry where a policy uses retry and an uncertainty limit of 0.25. Primary calls cost 2 and archive calls cost 1. Each policy receives fresh equivalent local fixtures; tool execution failures are retained, and retries consume attempts and cost. A denied call consumes an attempt but not a tool cost. Review/rollback/escalation are simulated local events. No write or external side effect is possible through the provided registry.
 
-Development stages compare the fixed and single policies, add fixed multiagent, compare context-blind versus context-aware control, then compare fixed and adaptive routing. Stage 05 prespecifies verify-second-source and efficient candidates; select on development task success, then lower mean cost, then candidate name. Save the selected rule and actual budget, registry and revision. Stage 06 compares the four architectures on the disjoint held-out groups using the same frozen budget. No Test-based selection. The stage 02 and 03 comparison configurations are checked before reuse so earlier records with changed tasks or budgets are not silently combined.
+Development stages compare the fixed and single policies, add fixed multiagent, compare context-blind versus context-aware control, then compare fixed and adaptive routing. Stage 05 prespecifies verify-second-source and efficient candidates; select on development task success, then lower mean cost, then candidate name. Save the selected rule and actual budget, registry and revision. Stage 06 compares the four architectures on the disjoint held-out groups using the same frozen budget. No Test-based selection. The stage 02 and 03 comparison configurations are checked before reuse. For each current or restored episode, the benchmark reconciles scenario, split, event order, calls, charges and terminal state with the recorded case.
 
 ### Metric definitions
 
@@ -60,7 +60,7 @@ The paired percentile bootstrap compares each method against the deterministic b
 
 ### 5.1 Task and execution contracts
 
-[agent_contracts.py](code/src/agent_contracts.py) defines immutable Task, Capability, Budget and ToolSpec contracts; strict JSON parsing, argument and observation checks; episode state; guarded dispatch; and bounded retry/proposal entrypoints. State consists of task, observations, successful tool/modality pairs, attempts, cost, termination and observable event history. The transition is determined by a validated action and its local tool outcome. Duplicate successful calls are blocked. No arbitrary generated code, network request or shell command is executed by the runtime. The JSON proposal adapter is intentionally model-agnostic; the implemented experiments use scripted or rule-based proposals, not neural generation.
+[agent_contracts.py](code/src/agent_contracts.py) defines immutable Task, Capability, Budget and ToolSpec contracts; strict JSON parsing, argument and observation checks; episode state; guarded dispatch; and bounded retry/proposal entrypoints. State consists of task, observations, successful tool/modality pairs, attempts, cost, termination and observable event history. The transition is determined by a validated action and its local tool outcome. Duplicate successful calls are blocked. Capability collections are frozen when created. Each accepted response is copied so a caller's copy cannot alter the stored evidence. No arbitrary generated code, network request or shell command is executed by the runtime. The JSON proposal adapter is intentionally model-agnostic; the implemented experiments use scripted or rule-based proposals, not neural generation.
 
 ### 5.2 Orchestration policies
 
@@ -83,11 +83,11 @@ The optional wrappers accept the actual inspected MMAI09 callables:
 - rag_graph.patient_query(graph, patient_id, encounter_id, index_time)
 - rag_graph.surgical_lookup(table, case_id, phase, index_time)
 
-The caller supplies permitted source objects and an existing callable; wrappers check exact source flags, returned scope, time and uniqueness. They do not duplicate the graph, retrieval pipeline or claim clinical entailment. No optional real adapter or model execution is assumed. Local pretrained-model proposals may enter strict JSON validation only after independent model revision, licence and capability checks; the current sandbox is intentionally independent of external models.
+The caller supplies permitted source objects and an existing callable; wrappers check the complete evidence roster, non-missing verifier flags, returned scope, time and uniqueness. They do not duplicate the graph, retrieval pipeline or claim clinical entailment. No optional real adapter or model execution is assumed. Local pretrained-model proposals may enter strict JSON validation only after independent model revision, licence and capability checks; the current sandbox is intentionally independent of external models.
 
 ### 5.4 Evaluation and current artefacts
 
-[agent_evaluation.py](code/src/agent_evaluation.py) compares scenario status and marker references, captures observed traces, checks matched rosters, computes denominator-aware summaries and paired group intervals, and atomically replaces owned CSV/JSON artefacts. The primary code uses CPU and existing common requirements. No trainable neural network is necessary for the selected interpretable rule-based router. No TensorFlow, Keras, JAX or Flax is introduced.
+[agent_evaluation.py](code/src/agent_evaluation.py) compares scenario status and marker references, captures observed traces, checks matched rosters, computes denominator-aware summaries and paired group intervals, and atomically replaces owned CSV/JSON artefacts. The primary code uses CPU and existing common requirements. The notebook and Python structures were checked statically, and the three new teaching diagrams were rendered for visual review. No trainable neural network is necessary for the selected interpretable rule-based router. No TensorFlow, Keras, JAX or Flax is introduced.
 
 ## 6. Results and Comparative Analysis
 

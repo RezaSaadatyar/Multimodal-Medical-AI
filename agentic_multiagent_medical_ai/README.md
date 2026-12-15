@@ -4,7 +4,7 @@ MMAI10 | Presented by Reza Saadatyar (2026).
 
 An educational study of bounded agent orchestration, from typed tool calling and finite-state workflows to scoped multiagent coordination, context-aware routing, secure delegation and failure recovery. The objective is to compare orchestration policies while keeping task references, available tools and execution constraints explicit.
 
-**Status:** Initial implementation. Six scientific notebooks, five study modules, seven conceptual SVGs and focused tests are included. Full notebook execution, actual results, optional real-tool/model integration and scientific validation are pending. No clinical claims are made.
+**Status:** Revised research and evaluation notebooks. Six notebooks, five study modules, ten conceptual SVGs and focused tests are included. Full notebook execution, actual results, optional real-tool/model integration and scientific validation are pending. No clinical claims are made.
 
 ![MMAI10 conceptual learning and execution programme](images/00_mmai10_overview.svg)
 
@@ -31,11 +31,11 @@ The deterministic workflow, observation-dependent single-agent policy, fixed chi
 
 ## 3. Main Results
 
-No full experiment has been executed and no result tables are distributed. Generated metrics will distinguish task success, coverage, accepted accuracy, exact source support, reference-inconsistent releases, attempted versus executed invalid calls, conditional recovery and resource cost. Held-out paired group intervals will be interpreted as conditional software-benchmark uncertainty, not clinical population evidence.
+No full experiment has been executed and no result tables are distributed. The benchmark checks each episode's trace against its scenario, terminal outcome, attempt limit and cost. Generated metrics will distinguish task success, coverage, accepted accuracy, exact source support, reference-inconsistent releases, attempted versus executed invalid calls, conditional recovery and resource cost. Held-out paired group intervals will be interpreted as conditional software-benchmark uncertainty, not clinical population evidence.
 
 ## 4. Running and Reviewing the Study
 
-Use Google Colab (including VS Code connected to Colab) and the repository's existing [common environment](../requirements.txt). The mandatory route uses CPU, Python, pandas, NumPy and Matplotlib; no extra dependency file, paid API, clinical data or GPU is necessary. Install only missing compatible packages. Begin with [Notebook 01](code/notebooks/01_agent_foundations_planning_tool_calling.ipynb) and execute in order. Each notebook has separate checkout and shared environment setup. Use the current output ZIP from the relevant producer when starting a fresh runtime. The final stage uses fetch-only shared synchronisation and records its code revision.
+Use Google Colab (including VS Code connected to Colab) and the repository's existing [common environment](../requirements.txt). The mandatory route uses CPU, Python, pandas, NumPy and Matplotlib; no extra dependency file, paid API, clinical data or GPU is necessary. Install only missing compatible packages. Begin with [Notebook 01](code/notebooks/01_agent_foundations_planning_tool_calling.ipynb) and execute in order. Each notebook has separate checkout and shared environment setup. Use the current output ZIP from the relevant producer when starting a fresh runtime. The final stage uses fetch-only shared synchronisation, restores the development-selected rule and records its code revision. The revised notebooks and Python sources were checked statically.
 
 Optional permitted local feature interfaces are documented in Notebook 04 and [the scientific document](RESEARCH_METHODS_AND_EVIDENCE.md). They require actual source identity, schema, time and permission correspondence; the prior studies need not be executed for the default route.
 
@@ -47,8 +47,8 @@ Focused tests: from a checkout root, run `python -m pytest tests/test_mmai10_age
 | --- | --- |
 | [code/notebooks/](code/notebooks/) | Six numbered scientific notebooks |
 | [code/src/](code/src/) | Task/tool contracts, fixtures, runtime, adapters and evaluation |
-| [images/](images/) | Seven editable conceptual SVGs |
-| [output/](output/) | Stage-owned current CSV, JSON and PNG artefacts after execution |
+| [images/](images/) | Ten editable conceptual SVGs |
+| `output/` | Stage-owned current CSV, JSON and PNG artefacts after execution |
 | [RESEARCH_METHODS_AND_EVIDENCE.md](RESEARCH_METHODS_AND_EVIDENCE.md) | Detailed methods, evaluation, limitations |
 | [Targeted tests](../tests/test_mmai10_agents.py) | Bounded local behaviour and interface checks |
 

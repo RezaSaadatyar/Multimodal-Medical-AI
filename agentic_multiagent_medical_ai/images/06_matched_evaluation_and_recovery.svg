@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="382" viewBox="0 0 1220 382" role="img" aria-labelledby="title description">
+<title id="title">Pair each outcome with its complete execution trace</title>
+<desc id="description">All four policies see equivalent held-out fixtures. A separate verifier inspects observed evidence before releasing a fictional answer. The benchmark reconciles the episode trace and independently scores the result against the fixture reference.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="368" rx="18"/>
+<text x="28" y="45" class="title">Pair each outcome with its complete execution trace</text>
+<text x="28" y="72" class="sub">MMAI10.06 | Independent reference, rule-based release and failure recovery</text>
+<path class="arrow" d="M316 181 H347 V125 H376"/>
+<path class="arrow" d="M316 181 H347 V259 H376"/>
+<path class="arrow" d="M744 125 H787"/>
+<path class="arrow" d="M744 259 H787"/>
+<rect x="28" y="130" width="288" height="108" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="156" class="label">Equivalent held-out fixtures</text>
+<text x="43" y="181" class="body">One roster for all four policies</text>
+<text x="43" y="201" class="body">Fresh read-only tools per episode</text>
+<text x="43" y="221" class="body">Same attempt and cost limits</text>
+<rect x="376" y="86" width="368" height="100" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="391" y="112" class="label">Verify observed evidence</text>
+<text x="391" y="137" class="body">Check required modalities and citations</text>
+<text x="391" y="157" class="body">Abstain for conflicts or required review</text>
+<rect x="787" y="86" width="405" height="100" rx="10" fill="#fff" stroke="#adc8df"/>
+<text x="802" y="112" class="label">Release or abstain</text>
+<text x="802" y="137" class="body">Record terminal status and reason</text>
+<text x="802" y="157" class="body">Log rollback and escalation when appropriate</text>
+<rect x="376" y="220" width="368" height="101" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="391" y="246" class="label">Reconcile case and trace</text>
+<text x="391" y="271" class="body">Match identity, order, attempts and charges</text>
+<text x="391" y="291" class="body">Score against the independent fixture reference</text>
+<rect x="787" y="220" width="405" height="101" rx="10" fill="#fff" stroke="#adc8df"/>
+<text x="802" y="246" class="label">Report separate benchmark endpoints</text>
+<text x="802" y="271" class="body">Task success, coverage and evidence support</text>
+<text x="802" y="291" class="body">Conditional recovery and paired group intervals</text>
+<path d="M28 334 H1192" stroke="#c5dbec"/>
+<text x="28" y="358" class="note">Abstention clears a provisional answer and records a simulated escalation. Every episode ends in one terminal record.</text>
+</svg>

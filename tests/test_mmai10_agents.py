@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
 from agent_cases import make_roster, scenarios
 from agent_contracts import (Budget, Capability, Episode, TOOL_NAMES, call_args,
                              dispatch, proposal_call)
-from agent_runtime import METHODS, run_episode, verify_release
-from agent_evaluation import benchmark, summarise, paired_group_bootstrap
+from agent_runtime import METHODS, run_episode, validate_router, verify_release
+from agent_evaluation import benchmark, summarise, paired_group_bootstrap, validate_benchmark
 
 
 def fixture(fault):
@@ -156,3 +156,47 @@ def test_authorised_feature_contract(tmp_path):
         pd.DataFrame([dict(row, **change)]).to_csv(path, index=False)
         with pytest.raises(ValueError):
             read_authorised_feature(path, context, column_map=mapping, permitted=True)
+
+
+
+def test_delegated_scope_and_dispatched_observation_are_independent_copies():
+    task, env, _ = fixture("clean")
+    modality = task.modalities[0]
+    primary = f"read_{modality}"
+    granted = {primary}
+    cap = Capability("specialist", granted)
+    granted.add("read_archive")
+    assert "read_archive" not in cap.tools
+    ep = Episode(task, Budget())
+    outcome = dispatch(ep, env.registry, cap, primary, call_args(task, modality))
+    assert outcome["status"] == "ok"
+    outcome["observation"]["source_id"] = "changed"
+    assert ep.observations[0]["source_id"] != "changed"
+
+
+def test_trace_reconciliation_rejects_a_mismatched_terminal_state():
+    budget = Budget()
+    cases, traces = benchmark(make_roster(5), "development", ("deterministic",),
+                              budget, faults=("clean",))
+    terminal = traces.index[traces.event.eq("terminal")][0]
+    traces.loc[terminal, "attempts"] += 1
+    with pytest.raises(ValueError, match="Trace disagrees"):
+        validate_benchmark(cases, traces, budget, methods=("deterministic",), partition="development")
+
+
+def test_optional_context_adapter_requires_complete_verified_roster():
+    from agent_adapters import verified_rag_context
+
+    inputs = pd.DataFrame([dict(query_id="q1", variant="retrieve", chunk_id="c1")])
+    approved = inputs.assign(exact_source=True, eligible=True, valid=True)
+    checked = verified_rag_context(None, None, inputs, lambda *_: approved, permitted=True)
+    pd.testing.assert_frame_equal(approved, checked)
+    with pytest.raises(ValueError, match="evidence roster"):
+        verified_rag_context(None, None, inputs, lambda *_: approved.iloc[:0], permitted=True)
+
+
+def test_frozen_router_requires_explicit_boolean_flag():
+    valid = dict(uncertainty_weight=10., cost_weight=.2, verify_second_source=False)
+    assert validate_router(valid) == valid
+    with pytest.raises(ValueError, match="corroboration"):
+        validate_router(dict(valid, verify_second_source="false"))
