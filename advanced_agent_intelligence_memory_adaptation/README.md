@@ -8,7 +8,7 @@ MMAI11 | Presented by Reza Saadatyar (2026).
 
 This study develops persistent agent memory, sequential decision-making, observable self-monitoring, bounded continual learning, scientific experiment selection and compact action-language policies. It separates retrieval quality, decision quality, adaptation, resource use and failure handling. The default route is an offline, CPU-oriented educational research programme using fictional data and known simulator references.
 
-**Status:** Initial scientific implementation; all seven notebooks, study modules and workflow diagrams are present. Full notebook execution, main training, final benchmark and scientific validation are pending. No experimental result or clinical capability is claimed.
+**Status:** Revised research notebooks, policy comparisons and audit checks. All seven notebooks, seven study modules and twelve conceptual SVGs are present. Full notebook execution, main training, final benchmark and scientific validation are pending. No experimental result or clinical capability is claimed.
 
 **Detailed methods and evidence:** [RESEARCH_METHODS_AND_EVIDENCE.md](RESEARCH_METHODS_AND_EVIDENCE.md) · [Programme overview](../README.md).
 
@@ -41,7 +41,7 @@ The learning sequence is 01–07. Notebooks 01–06 run independently; Notebook 
 
 ## 3. Main Results
 
-No research outcomes have been generated. The source implements the planned comparisons; the full experiments and held-out evaluation must be executed and reviewed before reporting any numerical finding. CPU timing, quantised backend availability and model performance are unmeasured at this stage.
+No research outcomes have been generated. Notebook structure, Python source and figure links passed static review. The planned comparisons, full training and held-out experiments still require execution before numerical findings can be reported. CPU timing, quantised backend availability and model performance are unmeasured at this stage.
 
 ## 4. Running and Reviewing the Study
 
@@ -78,8 +78,8 @@ Run focused implementation tests from the repository root with `python -m pytest
 | --- | --- |
 | [code/notebooks/](code/notebooks/) | Seven research stages with theory, code and generated evaluation |
 | [code/src/](code/src/) | Seven study-specific modules: shared data/output/evaluation, memory, planning, monitoring, adaptation, scientific selection and compact language policy |
-| [images/](images/) | Overview, seven notebook-opening SVGs and the supplementary compact action-token model diagram |
-| [output/](output/) | Local, current stage-prefixed CSV, JSON, JSONL, NPZ and PNG files after execution |
+| [images/](images/) | Overview, seven notebook-opening SVGs, the compact action-token architecture and three supplementary protocol figures |
+| `output/` | Local, current stage-prefixed CSV, JSON, JSONL, NPZ and PNG files after execution |
 | [RESEARCH_METHODS_AND_EVIDENCE.md](RESEARCH_METHODS_AND_EVIDENCE.md) | Protocol, models, evidence boundaries and limitations |
 | [Focused tests](../tests/test_mmai11_adaptive_agents.py) | Small synthetic contract checks |
 

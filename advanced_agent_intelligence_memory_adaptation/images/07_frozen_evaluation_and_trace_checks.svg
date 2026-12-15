@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="384" viewBox="0 0 1220 384" role="img" aria-labelledby="title description">
+<title id="title">Audit the frozen benchmark within each task family</title>
+<desc id="description">Restore producer configurations and the saved active adaptation and compact student arrays. Generate independent Test cases by task family and reconcile exact method-by-task records. Audit planning and science traces, then report uncertainty and retention separately.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#316494"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172c42}
+.title{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#48637a}
+.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#48637a}
+.arrow{fill:none;stroke:#316494;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+.frame{fill:#f4f8fc;stroke:#adc8df;stroke-width:1.3}</style>
+<rect class="frame" x="7" y="7" width="1206" height="370" rx="18"/>
+<text x="28" y="45" class="title">Audit the frozen benchmark within each task family</text>
+<text x="28" y="72" class="sub">MMAI11.07 | Independent Test streams, matched traces and separate metrics</text>
+<path d="M340 140 H384" class="arrow"/>
+<path d="M749 140 H792" class="arrow"/>
+<path d="M340 267 H384" class="arrow"/>
+<path d="M749 267 H792" class="arrow"/>
+<rect x="28" y="91" width="312" height="103" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="116" class="label">Frozen producer artefacts</text>
+<text x="43" y="139" class="body">Six current stage configurations</text>
+<text x="43" y="159" class="body">Active adaptation and student arrays</text>
+<rect x="384" y="91" width="365" height="103" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="399" y="116" class="label">Check the protocol and snapshots</text>
+<text x="399" y="139" class="body">Match method catalogue and model shapes</text>
+<text x="399" y="159" class="body">Keep the saved source revisions visible</text>
+<rect x="792" y="91" width="400" height="103" rx="10" fill="#e3f4f0" stroke="#adc8df"/>
+<text x="807" y="116" class="label">Use independent Test streams</text>
+<text x="807" y="139" class="body">Generate held-out tasks by family</text>
+<text x="807" y="159" class="body">Score fixed states and settings</text>
+<rect x="28" y="220" width="312" height="104" rx="10" fill="#e7f1f8" stroke="#adc8df"/>
+<text x="43" y="245" class="label">Matched policy outputs</text>
+<text x="43" y="268" class="body">One row per declared task and method</text>
+<text x="43" y="288" class="body">Keep task groups and references paired</text>
+<rect x="384" y="220" width="365" height="104" rx="10" fill="#fbede8" stroke="#adc8df"/>
+<text x="399" y="245" class="label">Audit recorded action traces</text>
+<text x="399" y="268" class="body">Verify planning transitions and bounds</text>
+<text x="399" y="288" class="body">Match scientific experiments and cost</text>
+<rect x="792" y="220" width="400" height="104" rx="10" fill="#fff" stroke="#adc8df"/>
+<text x="807" y="245" class="label">Report separate outcomes</text>
+<text x="807" y="268" class="body">Pair success within task family</text>
+<text x="807" y="288" class="body">Report retention, efficiency and failures</text>
+<path d="M28 336 H1192" stroke="#c5dbec"/>
+<text x="28" y="360" class="note">The test stage evaluates the supplied configurations and arrays. It performs no training or validation-based promotion.</text>
+</svg>

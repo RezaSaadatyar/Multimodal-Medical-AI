@@ -1,5 +1,6 @@
 # ==================== Presented by: Reza Saadatyar (2026) ====================
 """Shared synthetic-study data contracts and current-output utilities."""
+
 from __future__ import annotations
 
 import json
@@ -36,7 +37,7 @@ def require_partition(frame, partition):
         raise ValueError("Empty or unknown partition")
     if not frame["split"].eq(partition).all():
         raise ValueError("Mixed or incorrect partition")
-    if not frame["group_id"].str.startswith(partition + "-").all():
+    if not frame["group_id"].str.startswith(partition + "-", na=False).all():
         raise ValueError("Incompatible group identity")
 
 
@@ -60,16 +61,21 @@ def save_table(path, frame):
 
 
 def save_json(path, data):
-    _replace(path, lambda p: p.write_text(
-        json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
-    ))
+    _replace(
+        path,
+        lambda p: p.write_text(
+            json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        ),
+    )
 
 
 def save_jsonl(path, records):
-    _replace(path, lambda p: p.write_text(
-        "".join(json.dumps(r, allow_nan=False) + "\n" for r in records),
-        encoding="utf-8"
-    ))
+    _replace(
+        path,
+        lambda p: p.write_text(
+            "".join(json.dumps(r, allow_nan=False) + "\n" for r in records), encoding="utf-8"
+        ),
+    )
 
 
 def read_json(path):
@@ -90,30 +96,46 @@ def rate(numerator, denominator):
 
 
 # ========================= 03. Evaluation Utilities ==========================
-def assert_matched(frame, methods, key="task_id"):
-    """Every named method must have exactly one row per task."""
-    if frame.empty or frame.duplicated([key, "method"]).any():
-        raise ValueError("Missing or duplicate task-method rows")
+def assert_matched(frame, methods, key="task_id", *, tasks=None):
+    """Check method coverage and shared identities against the task manifest."""
+    if frame.empty or frame[[key, "method", "group_id", "split"]].isna().any().any():
+        raise ValueError("Missing task, group, split or method identity")
+    if frame.duplicated([key, "method"]).any():
+        raise ValueError("Duplicate task-method rows")
     expected = set(methods)
     if set(frame.method) != expected:
         raise ValueError("Unexpected method")
-    for _, group in frame.groupby(key):
-        if set(group.method) != expected:
-            raise ValueError("Unmatched policy comparison")
+    if not frame.groupby(key).size().eq(len(expected)).all():
+        raise ValueError("Unmatched policy comparison")
+    fields = ["group_id", "split", "fault", "reference", "horizon", "budget"]
+    shared = [field for field in fields if field in frame]
+    if frame.groupby(key)[shared].nunique(dropna=False).gt(1).any().any():
+        raise ValueError("Task identity or reference differs across policies")
+    if tasks is not None:
+        columns = [key, "group_id", "split"]
+        want = {tuple(task[column] for column in columns) for task in tasks}
+        actual = set(frame[columns].itertuples(index=False, name=None))
+        if actual != want:
+            raise ValueError("Evaluation differs from the declared task manifest")
 
 
 def summarise(frame, metrics, by=("method",)):
-    return frame.groupby(list(by), dropna=False).agg(
-        tasks=("task_id", "size"),
-        groups=("group_id", "nunique"),
-        **{metric: (metric, "mean") for metric in metrics}
-    ).reset_index()
+    return (
+        frame.groupby(list(by), dropna=False)
+        .agg(
+            tasks=("task_id", "size"),
+            groups=("group_id", "nunique"),
+            **{metric: (metric, "mean") for metric in metrics},
+        )
+        .reset_index()
+    )
 
 
 def paired_group_ci(frame, metric, baseline, draws=500, seed=71):
     """Paired group bootstrap of mean group differences; no row pseudo-replication."""
     if draws < 1:
         raise ValueError("Positive draw count required")
+    assert_matched(frame, frame.method.unique())
     wide = frame.pivot(index=["group_id", "task_id"], columns="method", values=metric)
     if baseline not in wide or wide.isna().any().any():
         raise ValueError("Incomplete or undefined paired outcome")
@@ -122,9 +144,18 @@ def paired_group_ci(frame, metric, baseline, draws=500, seed=71):
     for method in wide:
         differences = (wide[method] - wide[baseline]).groupby(level=0).mean().to_numpy()
         n = len(differences)
+        if n < 2:
+            raise ValueError("At least two independent groups are required")
         sample = differences[random.integers(0, n, size=(draws, n))].mean(axis=1)
-        rows.append(dict(method=method, baseline=baseline, metric=metric, groups=n,
-                         difference=float(differences.mean()),
-                         lower=float(np.quantile(sample, .025)),
-                         upper=float(np.quantile(sample, .975))))
+        rows.append(
+            dict(
+                method=method,
+                baseline=baseline,
+                metric=metric,
+                groups=n,
+                difference=float(differences.mean()),
+                lower=float(np.quantile(sample, 0.025)),
+                upper=float(np.quantile(sample, 0.975)),
+            )
+        )
     return pd.DataFrame(rows)

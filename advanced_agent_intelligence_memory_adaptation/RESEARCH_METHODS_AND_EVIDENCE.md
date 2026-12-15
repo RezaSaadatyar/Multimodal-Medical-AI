@@ -54,7 +54,7 @@ Monitoring generates independent additive noise on the primary and corroborating
 
 Validation is the development role for non-fitted policies. Settings are prespecified; no final test result is used to select them. Training examples are confined to the train partition in 04 and 06. In 04 the validation set is the candidate-promotion reference, and current/past task accuracies alone determine the decision. Separate test streams are created in 07; the frozen model arrays are loaded rather than fitted. Forward-transfer probes on later validation tasks are descriptive and do not enter promotion.
 
-The paired task comparison requires one row per task and method. Bootstrap confidence intervals use the mean paired success difference within each task group, then resample independent groups. The intervals are conditional on the simulated generator, configured policies and fitted weights; they are not population or retraining uncertainty. Adaptation reports its task-by-update matrix and forgetting separately, without treating task indices as independent participants.
+The paired task comparison requires one row per declared task and method, with matching group, partition and available references. The planning and science benchmarks also reconcile recorded transitions, experiment counts and charges with case-level outcomes. Bootstrap confidence intervals use the mean paired success difference within each task group, then resample independent groups. The intervals are conditional on the simulated generator, configured policies and fitted weights; they are not population or retraining uncertainty. Adaptation reports its task-by-update matrix and forgetting separately, without treating task indices as independent participants.
 
 | Family | Baseline and comparison | Outcomes |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ A finite-horizon process has state, action, transition, observation and reward; 
 
 A static prediction is the sign of the primary measurement. Heuristic confidence is the maximum of the two logistic scores using slope two; it is not calibrated by construction. Reflection can flag invalid/low-confidence input and withhold the result without inventing a new observation. An independent checker uses separate corroboration and inverse-variance-weighted evidence, with assumed standard deviations 0.8 and 0.45. Shift and sign-flipped sham evidence challenge the measurement assumptions. The threshold is 0.65 and the checker is limited to one extra observation.
 
-The evaluation retains initial and final decisions, flags, reasons and correctness before/after review. Reliability bins compare mean confidence and observed correctness only for released predictions. No verbal self-report is used as proof of consciousness or faithful reasoning.
+The evaluation retains initial and final decisions, flags, reasons and correctness before and after review. An inconclusive independent check is flagged, and false reassurance counts unflagged wrong responses that were released. Reliability bins compare mean confidence and observed correctness only for released predictions. No verbal self-report is used as proof of consciousness or faithful reasoning.
 
 ### 5.3. Continual learning and versioned adaptation (04)
 
@@ -87,7 +87,7 @@ The target for task j is the indicator that cos(1.25j)x1 + sin(1.25j)x2 + 0.35x3
 
 For task t, accept a candidate if the current-task validation gain is at least 0.01 and the largest previous-task validation regression is at most 0.05. These are instructional tolerances, not clinical thresholds. On rejection, return the previous immutable state. Save candidate versions and active state arrays; no source-code rewrite, permission expansion or unrestricted self-modification occurs. A policy change is limited to an explicitly coded candidate family, not arbitrary generated code. Replay uses more examples than sequential fitting, so comparisons are matched on task streams, not exact compute.
 
-For accuracy A(i,j) after update i on task j, forgetting is max over updates i >= j of A(i,j) minus final A(T−1,j). Backward transfer is final accuracy minus the accuracy immediately after learning task j. The held-out matrix is evaluated from active snapshots only; candidate decisions remain validation evidence. EWC/regularisation are discussed as alternative method families; rehearsal is the implemented learning baseline.
+For accuracy A(i,j) after update i on task j, forgetting is max over updates i >= j of A(i,j) minus final A(T−1,j). Backward transfer is final accuracy minus the accuracy immediately after learning task j. The held-out matrix is evaluated from complete active snapshots with checked weight shapes and finite values. Forgetting requires a complete task-by-update accuracy matrix. Candidate decisions remain validation evidence. EWC/regularisation are discussed as alternative method families; rehearsal is the implemented learning baseline.
 
 ### 5.4. Scientific experiment selection (05)
 
@@ -109,7 +109,7 @@ Notebook 07 consumes six current configuration files and the model arrays from 0
 
 ## 6. Results and Comparative Analysis
 
-No main experiment or final evaluation has been executed for the initial delivery. There are no compatible recorded numerical outputs. The stage metrics, retention matrices, resource tables and plots are generated when the reader executes the notebooks. Report negative results, missing metrics and unsupported optional routes without post-hoc changes to the test protocol.
+This revision used static notebook and source checks and visual inspection of the three additional protocol figures. No notebook, focused test, main training run or held-out evaluation was executed. There are no compatible recorded numerical outputs. The stage metrics, retention matrices, resource tables and plots are generated when the reader executes the notebooks. Report negative results, missing metrics and unsupported optional routes without post-hoc changes to the test protocol.
 
 ## 7. Robustness, Uncertainty and Additional Analyses
 

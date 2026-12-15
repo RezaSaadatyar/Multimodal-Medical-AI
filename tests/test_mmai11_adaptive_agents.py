@@ -16,12 +16,12 @@ from mmai11_common import (assert_matched, paired_group_ci, save_arrays,
                           load_arrays, save_table, require_partition)
 from mmai11_memory import (MemoryStore, MemoryRecord, MemoryQuery,
                           make_memory_tasks, memory_benchmark)
-from mmai11_planning import make_plan_tasks, run_plan, PLAN_METHODS
+from mmai11_planning import PLAN_METHODS, make_plan_tasks, run_plan, verify_plan_traces
 from mmai11_monitor import make_monitor_tasks, monitor_one, risk_coverage
 from mmai11_adaptation import (make_sequence, promote_candidate, forgetting,
                               develop_adaptation, TinyClassifier, snapshot, restore)
 from mmai11_science import (information_gain, update, make_science_tasks,
-                           run_scientific_agent, SCIENCE_METHODS, measure)
+                           run_scientific_agent, SCIENCE_METHODS, measure, verify_experiment_traces)
 from mmai11_compact import (make_compact_tasks, build_teacher_traces, verify_trace,
                            encode_task, CompactActionLM, apply_harness,
                            train_students, state_arrays, load_student)
@@ -156,3 +156,51 @@ def test_current_outputs(tmp_path):
     save_table(table,pd.DataFrame({"n":[1,2]}))
     save_table(table,pd.DataFrame({"n":[3]}))
     assert pd.read_csv(table).n.tolist() == [3]
+
+
+
+def test_matched_roster_rejects_shared_task_loss_and_changed_groups():
+    tasks = make_memory_tasks("test", groups=2, faults=("clean",))
+    cases, _ = memory_benchmark(tasks, methods=("none", "structured"))
+    assert_matched(cases, ("none", "structured"), tasks=tasks)
+    with pytest.raises(ValueError, match="declared task manifest"):
+        assert_matched(cases[cases.task_id.eq(tasks[0]["task_id"])],
+                       ("none", "structured"), tasks=tasks)
+    changed = cases.copy()
+    changed.loc[changed.index[0], "group_id"] = "test-incorrect"
+    with pytest.raises(ValueError, match="differs across policies"):
+        assert_matched(changed, ("none", "structured"), tasks=tasks)
+
+
+def test_failed_independent_review_is_flagged_without_false_reassurance():
+    case = dict(make_monitor_tasks("validation", groups=1)[0], primary=1., secondary=.01,
+                schema_valid=True, reference=0)
+    row = monitor_one(case, "independent", threshold=.65)
+    assert row["reason"] == "check_uncertain"
+    assert row["flagged"] == 1 and row["coverage"] == 0 and row["false_reassurance"] == 0
+
+
+def test_planning_and_experiment_traces_must_match_cases():
+    task = make_plan_tasks("validation", groups=1)[0]
+    plan, steps = run_plan(task, "fixed")
+    verify_plan_traces(pd.DataFrame([plan]), steps)
+    with pytest.raises(ValueError, match="transitions disagree"):
+        verify_plan_traces(pd.DataFrame([plan]), steps[:-1])
+
+    task = make_science_tasks("validation", groups=1)[0]
+    result, experiments = run_scientific_agent(task, "fixed")
+    verify_experiment_traces(pd.DataFrame([result]), experiments)
+    altered = [dict(step) for step in experiments]
+    altered[0]["cost"] += 1
+    with pytest.raises(ValueError, match="charges or outcomes"):
+        verify_experiment_traces(pd.DataFrame([result]), altered)
+
+
+def test_retention_requires_a_complete_matrix():
+    matrix = pd.DataFrame([
+        dict(method="m", update=0, task=0, accuracy=.75),
+        dict(method="m", update=1, task=0, accuracy=.65),
+        dict(method="m", update=1, task=1, accuracy=.8),
+    ])
+    with pytest.raises(ValueError, match="Incomplete retention"):
+        forgetting(matrix)
